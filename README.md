@@ -139,5 +139,4 @@ O motor numérico `simulacao_mercado_2.py` exporta 15 figuras analíticas para a
 1. **Yakovenko, V. M., & Rosser, J. B. (2009).** *Colloquium: Statistical mechanics of money, wealth, and income.* Reviews of Modern Physics, 81(4), 1703-1725. DOI: [10.1103/RevModPhys.81.1703](https://doi.org/10.1103/RevModPhys.81.1703)
 2. **Fiedor, P. (2014).** *Frequency effects on predictability of stock returns.* IEEE Conference on Computational Intelligence for Financial Engineering & Economics (CIFEr), 257-264. DOI: [10.1109/CIFEr.2014.6924080](https://doi.org/10.1109/CIFEr.2014.6924080)
 3. **Bornholdt, S. (2001).** *Expectation bubbles in a spin model of markets: a rough guide to volatility.* International Journal of Modern Physics C, 12(05), 667-674. DOI: [10.1142/S0129183101001845](https://doi.org/10.1142/S0129183101001845)
-4. **Metzler, R., & Klafter, J. (2000).** *The random walk's guide to anomalous diffusion: a fractional dynamics approach.* Physics Reports, 339(1), 1-77. DOI: [10.1016/S0370-1573(00)00079-0](https://doi.org/10.1016/S0370-1573(00)00079-0)
-5. **Patrício, P. (2026).** *Física Estatística Computacional.* Instituto Superior de Engenharia de Lisboa (ISEL).
+4. **Patrício, P. (2026).** *Física Estatística Computacional.* Instituto Superior de Engenharia de Lisboa (ISEL).
