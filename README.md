@@ -34,7 +34,9 @@ O parâmetro de Hurst deforma a métrica espacial e define a autocorrelação mi
 ### 2.3. Tempo Crítico de Transição ($t^*$)
 A transição entre o domínio estocástico (ruído) e o domínio determinístico (sinal advectivo $\mu_{\text{efetivo}} = |\mu - 0.5\sigma^2|$) dita o Tempo Crítico:
 
-$$\mu_{\text{efetivo}} \cdot t^* = \sigma (t^*)^H \implies t^* = \left( \frac{\sigma}{\mu_{\text{efetivo}}} \right)^{\frac{1}{1-H}}$$
+$$
+\mu_{\text{efetivo}} \cdot t^{*} = \sigma (t^{*})^{H} \implies t^{*} = \left( \frac{\sigma}{\mu_{\text{efetivo}}} \right)^{\frac{1}{1-H}}
+$$
 
 ### 2.4. Deslocamento Quadrático Médio (MSD), Kramers e Entropia
 * **MSD:** A variância estocástica obedece à lei de potência $\langle x^2(t) \rangle \propto t^{2H}$.
