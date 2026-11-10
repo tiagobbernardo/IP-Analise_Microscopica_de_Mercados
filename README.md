@@ -32,10 +32,16 @@ O parâmetro de Hurst deforma a métrica espacial e define a autocorrelação mi
 * **Superdifusão ($H = 0.75$):** Autocorrelação positiva ($\approx +0.37$). Domínio da inércia cinética e do efeito de manada, gerando trajetórias balísticas.
 
 ### 2.3. Tempo Crítico de Transição ($t^*$)
-A transição entre o domínio estocástico (ruído) e o domínio determinístico dita o Tempo Crítico. Definindo $a = |\mu - \frac{1}{2}\sigma^2|$ como a magnitude do drift efetivo, igualam-se as magnitudes do sinal e do ruído:
+A transição entre o domínio estocástico (ruído) e o domínio determinístico dita o Tempo Crítico. Definindo $a = |\mu - \frac{1}{2}\sigma^2|$ como a magnitude do drift efetivo:
 
 $$
-a t^* = \sigma (t^*)^H \quad \Rightarrow \quad t^* = (\sigma/a)^{1/(1-H)}
+a t^* = \sigma (t^*)^H
+$$
+
+Isolando $t^*$:
+
+$$
+t^* = \exp(\ln(\sigma/a)/(1-H))
 $$
 
 ### 2.4. Deslocamento Quadrático Médio (MSD), Kramers e Entropia
