@@ -1,22 +1,32 @@
-import yfinance as yf
 import numpy as np
+import yfinance as yf
 
-# 1. Extrair os dados do Yahoo Finance (ex: S&P 500 ETF, últimos 5 anos)
-ticker = "VWCE.DE"
-dados = yf.download(ticker, period="5y")
-precos_fecho = dados['Close'].values
 
-# 2. Calcular os microestados (retornos logarítmicos diários)
-retornos = np.log(precos_fecho[1:] / precos_fecho[:-1])
+def calcular_termodinamica_mercado(ticker="VWCE.DE", periodo="5y"):
+    """Extrai preços do Yahoo Finance e devolve drift e volatilidade anualizados."""
+    dados = yf.download(ticker, period=periodo, progress=False)
+    if dados.empty or 'Close' not in dados:
+        raise ValueError(f"Não foi possível obter dados para o ticker '{ticker}'.")
 
-# 3. Calcular a Termodinâmica Anualizada (252 dias úteis)
-sigma_diario = np.std(retornos)
-mu_diario = np.mean(retornos)
+    precos_fecho = dados['Close'].dropna().to_numpy()
+    if len(precos_fecho) < 2:
+        raise ValueError(f"Não há dados suficientes para o ticker '{ticker}'.")
 
-# Escalar para o macroestado anual
-sigma_anual = sigma_diario * np.sqrt(252)
-mu_anual = (mu_diario + 0.5 * sigma_diario**2) * 252 # Drift de Itô
+    retornos = np.log(precos_fecho[1:] / precos_fecho[:-1])
+    sigma_diario = np.std(retornos)
+    mu_diario = np.mean(retornos)
 
-print(f"Ativo: {ticker}")
-print(f"Advecção / Drift (\u03bc): {mu_anual:.6f} ({mu_anual*100:.2f}% ao ano)")
-print(f"Volatilidade (\u03c3): {sigma_anual:.6f} ({sigma_anual*100:.2f}% ao ano)")
+    sigma_anual = sigma_diario * np.sqrt(252)
+    mu_anual = (mu_diario + 0.5 * sigma_diario**2) * 252
+    return ticker, mu_anual, sigma_anual
+
+
+def main():
+    ticker, mu_anual, sigma_anual = calcular_termodinamica_mercado()
+    print(f"Ativo: {ticker}")
+    print(f"Advecção / Drift (\u03bc): {mu_anual:.6f} ({mu_anual*100:.2f}% ao ano)")
+    print(f"Volatilidade (\u03c3): {sigma_anual:.6f} ({sigma_anual*100:.2f}% ao ano)")
+
+
+if __name__ == "__main__":
+    main()

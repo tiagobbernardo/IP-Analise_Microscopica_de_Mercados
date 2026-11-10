@@ -1,7 +1,10 @@
+import os
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy.stats import norm
 from scipy.stats import entropy
+
+os.makedirs('Gráficos', exist_ok=True)
 
 plt.rcParams.update({
     "axes.titlesize": 21.6,
@@ -761,7 +764,6 @@ def gerar_graficos():
     gerar_grafico_14()
     gerar_grafico_15()
 
-#gerar_graficos()
-gerar_grafico_15()
+gerar_graficos()
 
 print("Simulação Concluída")

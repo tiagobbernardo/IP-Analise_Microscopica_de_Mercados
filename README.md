@@ -35,11 +35,10 @@ O parâmetro de Hurst deforma a métrica espacial e define a autocorrelação mi
 A transição entre o domínio estocástico (ruído) e o domínio determinístico dita o Tempo Crítico. Definindo $a = |\mu - \frac{1}{2}\sigma^2|$ como a magnitude do drift efetivo:
 
 $$
-a t^* = \sigma (t^*)^H
-$$
-
-$$
-t^* = \exp(\ln(\sigma/a)/(1-H))
+\begin{aligned}
+a\,t^* &= \sigma (t^*)^H \\
+t^* &= \left(\frac{\sigma}{a}\right)^{\frac{1}{1-H}}
+\end{aligned}
 $$
 
 ### 2.4. Deslocamento Quadrático Médio (MSD), Kramers e Entropia
