@@ -35,7 +35,7 @@ O parâmetro de Hurst deforma a métrica espacial e define a autocorrelação mi
 A transição entre o domínio estocástico (ruído) e o domínio determinístico (sinal advectivo $\mu_{\text{efetivo}} = |\mu - 0.5\sigma^2|$) dita o Tempo Crítico:
 
 $$
-\mu_{\text{efetivo}} \cdot t^{*} = \sigma (t^{*})^{H} \implies t^{*} = \left( \frac{\sigma}{\mu_{\text{efetivo}}} \right)^{\frac{1}{1-H}}
+\mu_{\mathrm{efetivo}} \, t^* = \sigma (t^*)^H \implies t^* = \left( \frac{\sigma}{\mu_{\mathrm{efetivo}}} \right)^{1/(1-H)}
 $$
 
 ### 2.4. Deslocamento Quadrático Médio (MSD), Kramers e Entropia
