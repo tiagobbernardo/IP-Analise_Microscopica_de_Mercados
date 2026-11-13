@@ -1,0 +1,224 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{fontspec}
+\usepackage[english,portuguese]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{cite}
+
+\renewcommand{\IEEEkeywordsname}{Palavras-chave}
+\pagestyle{empty}
+
+\begin{document}
+
+\title{A Termodinâmica do Day Trading à Escala Microscópica: Limites Informacionais, Fricção de Landauer e Dinâmica Coletiva}
+
+\author{\IEEEauthorblockN{Tiago Bernardo (53117)}
+\IEEEauthorblockA{Licenciatura em Engenharia Física Aplicada\\
+Instituto Superior de Engenharia de Lisboa (ISEL)\\
+Lisboa, Portugal}}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+Este artigo aplica os formalismos da Mecânica Estatística, da Termodinâmica de Não-Equilíbrio e da Teoria da Informação para demonstrar a inviabilidade física da extração sistemática de capital em operações financeiras de alta frequência (\textit{day trading}). Partindo de uma base estocástica fracionária que caracteriza a transição entre regimes difusivos e o Problema de Fuga de Kramers, a análise foca-se no limite microscópico ($\Delta t \to 0$). Utilizando simulações de Monte Carlo e séries temporais reais ao minuto do índice S\&P 500 (\texttt{SPY}), demonstra-se que a tentativa de extrair flutuações térmicas atua como um Demónio de Maxwell sujeito à dissipação irreversível do Princípio de Landauer. Através da termodinâmica de fluxo contínuo de informação, estabelece-se um limiar crítico de precisão preditiva ($p^{\ast} = 67.8\%$) para superar o atrito transacional, provando que mesmo agentes com vantagem informacional sofrem quebra de ergodicidade e ruína típica sob alavancagem. Por fim, um modelo de Ising bidimensional assíncrono confirma que, mesmo na presença de bolhas especulativas endógenas, a rotação de posições drena o capital coletivo para a distribuição exponencial de Boltzmann-Gibbs.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Econofísica, Termodinâmica da Informação, Princípio de Landauer, Demónio de Maxwell, Modelo de Ising, Difusão Fracionária.
+\end{IEEEkeywords}
+
+\section{Introdução}
+A modelação clássica dos mercados financeiros assenta na hipótese de eficiência informacional e na representação da evolução dos preços como processos de Markov sem memória. Contudo, a análise empírica de séries financeiras revela desvios persistentes face à difusão Browniana normal, manifestados através de correlações de longo alcance, caudas pesadas e agregação de volatilidade~\cite{yakovenko2009,fiedor2014}. A Econofísica aborda estas propriedades tratando os mercados como sistemas termodinâmicos abertos fora do equilíbrio, nos quais a dinâmica macroscópica emerge da interação estocástica de um grande número de agentes.
+
+O presente trabalho investiga os limites físicos impostos às estratégias de negociação intradiária de alta frequência (\textit{day trading}). Enquanto o investimento de longo prazo beneficia da advecção determinística do crescimento económico, a redução da janela temporal ($\Delta t \to 0$) submerge o sinal estrutural na agitação térmica do mercado. Nesta escala microscópica, o operador financeiro atua de forma análoga a um Demónio de Maxwell~\cite{horowitz2014}, tentando medir flutuações locais e reconfigurar posições para extrair trabalho útil (lucro).
+
+Para testar a viabilidade termodinâmica desta operação, o estudo articula uma síntese macroscópica de difusão fracionária (Secção~II) com três provas microscópicas centrais: a dissipação irreversível imposta pelo Princípio de Landauer em dados reais do índice S\&P 500 e a quebra de ergodicidade de agentes clarividentes (Secção~III), e a emergência de bolhas especulativas e relaxação para a distribuição de Boltzmann-Gibbs num reticulado de Ising bidimensional (Secção~IV).
+
+\section{Enquadramento Macroscópico: Difusão Fracionária e Fuga de Kramers}
+Para estabelecer a linha de base termodinâmica do ativo subjacente, modela-se a evolução do preço $S_t$ através de uma Equação Diferencial Estocástica de Langevin generalizada pelo Movimento Browniano Fracionário (fBM)~\cite{patricio2026}:
+\begin{equation}
+dS_t = \mu S_t\,dt + \sigma S_t\,dW_t^H,
+\label{eq:langevin_fbm}
+\end{equation}
+onde $\mu = 0.111338\text{ ano}^{-1}$ é o coeficiente de advecção (\textit{drift}), $\sigma = 0.137911\text{ ano}^{-1}$ representa o coeficiente de difusão (temperatura do banho térmico) e $dW_t^H$ designa o incremento de Wiener fracionário governado pelo expoente de Hurst $H \in (0,1)$. A solução analítica martingala de (\ref{eq:langevin_fbm}) é dada por
+\begin{equation}
+S_t = S_0 \exp\left(\mu t - \frac{1}{2}\sigma^2 t^{2H} + \sigma W_t^H\right),
+\label{eq:solucao_fbm}
+\end{equation}
+com condição inicial $S_0 = 171.32$. Utilizando fatorização de Cholesky da matriz de covariância exata~\cite{patricio2026}, simularam-se $N = 5000$ trajetórias ao longo de $T = 1.0\text{ ano}$ ($252$ passos diários) em três regimes: subdifusão ($H = 0.25$, reversão à média com elevada fricção), difusão normal ($H = 0.50$, passeio de Markov, ilustrada na Fig.~\ref{fig:01_trajetorias}) e superdifusão ($H = 0.75$, inércia direcional).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.90\columnwidth]{../Gráficos/01_trajetorias_mercado.png}
+\caption{Simulação de Monte Carlo do Movimento Browniano Geométrico ($H = 0.50$): dispersão de realizações estocásticas individuais em torno da trajetória média esperada ao longo de $T = 1.0\text{ ano}$.}
+\label{fig:01_trajetorias}
+\end{figure}
+
+Definindo a magnitude do sinal efetivo como ${a = \lvert \mu - \sigma^2/2 \rvert}$, o instante em que a força advectiva iguala o envelope de ruído difusivo dita o tempo crítico de transição $t^{\ast}$:
+\begin{equation}
+a t^{\ast} = \sigma (t^{\ast})^H \implies t^{\ast} = \left(\frac{\sigma}{a}\right)^{\frac{1}{1-H}}.
+\label{eq:tempo_critico}
+\end{equation}
+Conforme evidenciado na Fig.~\ref{fig:06_sinal_ruido}, para horizontes inferiores a $t^{\ast}$ ($1.5\text{ anos}$ na subdifusão, $1.8\text{ anos}$ no regime normal e $3.4\text{ anos}$ na superdifusão), a dinâmica é integralmente dominada pelo ruído estocástico.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.90\columnwidth]{../Gráficos/06_sinal_vs_ruido.png}
+\caption{Análise em escala log-log da magnitude do sinal advectivo face ao ruído fracionário e respetivos tempos críticos $t^{\ast}$ nos três regimes de Hurst.}
+\label{fig:06_sinal_ruido}
+\end{figure}
+
+Adicionalmente, a imposição de fronteiras absorventes de lucro ($1.30\,S_0$) e perda ($0.80\,S_0$) configura um Problema de Fuga de Kramers~\cite{patricio2026}. A Fig.~\ref{fig:08_kramers} e a Tabela~\ref{tab:regimes_macro} sintetizam o Paradoxo do Atrito Subdifusivo: embora a subdifusão restrinja desvios de longo prazo, a elevada viscosidade microscópica impõe flutuações locais violentas que maximizam a queda máxima (\textit{drawdown}) e expulsam $47.0\%$ das partículas antes do fim do horizonte.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.90\columnwidth]{../Gráficos/08_fuga_kramers.png}
+\caption{Distribuição dos tempos de primeira passagem no Problema de Fuga de Kramers para barreiras absorventes assimétricas ($+30\%$ e $-20\%$).}
+\label{fig:08_kramers}
+\end{figure}
+
+\begin{table}[t]
+\caption{Síntese das Métricas Macroscópicas nos Três Regimes de Difusão ($N = 5000$, $T = 1.0\text{ ano}$)}
+\label{tab:regimes_macro}
+\centering
+\begin{tabular}{lccc}
+\toprule
+\textbf{Métrica Física} & \textbf{Subdifusão} & \textbf{Normal} & \textbf{Superdifusão} \\
+\midrule
+Expoente de Hurst ($H$) & $0.25$ & $0.50$ & $0.75$ \\
+Autocorrelação Lag-1 & $-0.29$ & $0.00$ & $+0.37$ \\
+Tempo Crítico $t^{\ast}$ (Anos) & $1.5$ & $1.8$ & $3.4$ \\
+\textit{Drawdown} Máximo Médio & $-23.0\%$ & $-11.9\%$ & $-5.5\%$ \\
+Sobrevivência de Kramers & $53.0\%$ & $79.5\%$ & $86.6\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Microestrutura de Alta Frequência e Termodinâmica da Informação}
+
+\subsection{Colapso Sinal-Ruído e Fricção de Landauer}
+Ao comprimir a resolução temporal para a escala intradiária ao minuto ($\Delta t = 1\text{ min}$, correspondente a $dt_{\text{hf}} = 1/(252 \times 390)\text{ anos}$), a razão entre a componente determinística e a agitação térmica anula-se assintoticamente:
+\begin{equation}
+\lim_{\Delta t \to 0} \frac{\text{Sinal}}{\text{Ruído}} = \lim_{\Delta t \to 0} \frac{\mu \Delta t}{\sigma \sqrt{\Delta t}} = 0.
+\label{eq:colapso_hf}
+\end{equation}
+Neste limite, o operador de \textit{day trading} atua como um Demónio de Maxwell que tenta extrair energia térmica das flutuações de preço. Contudo, pelo Princípio de Landauer, cada ciclo de medição, execução e reconfiguração de estado exige uma dissipação irreversível de energia, materializada no diferencial de compra e venda (\textit{bid-ask spread}) e nas comissões de corretagem ($\gamma_{\text{Landauer}}$). A evolução do capital $C_t$ de cada agente em função do retorno bruto da operação $R_t$ obedece à dinâmica multiplicativa não conservativa:
+\begin{equation}
+C_{t+\Delta t} = C_t \left(1 + R_t - \gamma_{\text{Landauer}}\right).
+\label{eq:capital_landauer}
+\end{equation}
+
+Simulando um ensamble de $5000$ agentes dotados de capital inicial $E_0 = 1000$ durante uma sessão sintética de $390\text{ minutos}$ com fricção $\gamma_{\text{Landauer}} = 0.015\%$ (Fig.~\ref{fig:13_landauer_sint}) e validando o mesmo ensamble sobre $5\text{ dias}$ de cotações reais ao minuto do fundo negociado em bolsa \texttt{SPY} (S\&P 500) com spread institucional mínimo de $0.010\%$ (Fig.~\ref{fig:14_landauer_spy}), observa-se a drenagem sistemática da energia média do ensamble devido à acumulação irreversível do atrito transacional.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.90\columnwidth]{../Gráficos/13_termodinamica_day_trading.png}
+\caption{Distribuição final do capital do ensamble ($E_0 = 1000$) numa sessão sintética de alta frequência ao minuto ($390\text{ passos}$, $\gamma_{\text{Landauer}} = 0.015\%$).}
+\label{fig:13_landauer_sint}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.90\columnwidth]{../Gráficos/14_prova_empirica_SPY.png}
+\caption{Validação empírica da dissipação termodinâmica utilizando microestados reais ao minuto do índice S\&P 500 (\texttt{SPY}, $\gamma_{\text{Landauer}} = 0.010\%$).}
+\label{fig:14_landauer_spy}
+\end{figure}
+
+\subsection{Limite de Informação Contínua e Quebra de Ergodicidade}
+Para responder à objeção de que um Demónio de Maxwell genuíno possui vantagem preditiva ($p > 0.50$), recorre-se à termodinâmica de fluxo contínuo de informação formulada por Horowitz e Esposito~\cite{horowitz2014}. O trabalho líquido extraível de um processo estocástico sob retroalimentação contínua é limitado pela taxa de informação mútua adquirida menos a dissipação mínima de Landauer.
+
+Num intervalo $\Delta t$, um agente que acerte a direção do retorno $r_{\Delta t}$ com probabilidade $p$ obtém um ganho bruto esperado de $(2p - 1)\mathbb{E}[\lvert r_{\Delta t} \rvert]$. Para superar o custo irreversível $\gamma_{\text{Landauer}}$ de abertura e fecho de posição, a probabilidade de acerto tem de exceder o limiar termodinâmico crítico $p^{\ast}(\Delta t)$:
+\begin{equation}
+(2p - 1)\,\mathbb{E}[\lvert r_{\Delta t} \rvert] > \gamma_{\text{Landauer}} \implies p^{\ast}(\Delta t) = \frac{1}{2} + \frac{\gamma_{\text{Landauer}}}{2\,\mathbb{E}[\lvert r_{\Delta t} \rvert]}.
+\label{eq:limiar_critico_p}
+\end{equation}
+
+Nos dados empíricos do \texttt{SPY} a $1\text{ minuto}$, (\ref{eq:limiar_critico_p}) fixa a barreira crítica em $p^{\ast} = 67.8\%$. Simulando agentes sob alavancagem típica de contratos por diferença (CFD, $L = 20\times$) para níveis de clarividência $p \in \{0.50, 0.55, 0.62, 0.70\}$, verifica-se que mesmo operadores com precisão preditiva extraordinária ($p = 55\%$ e $p = 62\%$) colapsam exponencialmente para a ruína (Fig.~\ref{fig:16a_demonio_derrota}). Além disso, para $p = 70\%$ (Fig.~\ref{fig:16b_quebra_ergodicidade}), o arrasto geométrico da variância ($\frac{1}{2}L^2\sigma^2 t$) induz uma acentuada quebra de ergodicidade: a média do ensamble ascende a $\approx 1600$, enquanto a mediana (trajetória típica) fica penalizada em $\approx 1490$ e o percentil $10\%$ cai para $\approx 880 < E_0$, terminando em prejuízo líquido.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.90\columnwidth]{../Gráficos/16a_demonio_derrota.png}
+\caption{Prova empírica no S\&P 500 sob alavancagem CFD $20:1$: derrota de agentes com vantagem informacional abaixo do limiar crítico $p^{\ast} = 67.8\%$.}
+\label{fig:16a_demonio_derrota}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.90\columnwidth]{../Gráficos/16b_quebra_ergodicidade.png}
+\caption{Quebra de ergodicidade para $p = 70\%$: divergência estrutural entre a média do ensamble e a trajetória mediana típica.}
+\label{fig:16b_quebra_ergodicidade}
+\end{figure}
+
+\subsection{Espectro Multiescala Simbólico}
+Em conformidade com a metodologia de entropia multiescala de Fiedor~\cite{fiedor2014}, filtraram-se os saltos noturnos da série intradiária do \texttt{SPY} e discretizaram-se os retornos em $K = 4$ estados quantílicos equiprováveis para escalas $\Delta t \in [1, 60]\text{ minutos}$. A taxa de entropia condicional normalizada,
+\begin{equation}
+\frac{h(\Delta t)}{H_{\max}} = \frac{H(X_t, X_{t-1}) - H(X_{t-1})}{\log_2 K},
+\label{eq:entropia_simbolica}
+\end{equation}
+permite cruzar no mesmo espectro a imprevisibilidade estrutural e a barreira de fricção $p^{\ast}(\Delta t)$ (Fig.~\ref{fig:17_multiescala}). À escala de $\Delta t = 1\text{ min}$, a entropia atinge o máximo ($h/H_{\max} \approx 0.995$, ausência de memória explorável) precisamente onde o atrito exige $p^{\ast} \approx 68.8\%$; apenas para horizontes superiores a $30\text{ minutos}$ emerge estrutura estatística ($h/H_{\max} \to 0.81$) e o limiar crítico recua para $52.6\%$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.90\columnwidth]{../Gráficos/17_espectro_multiescala_SPY.png}
+\caption{Espectro multiescala empírico do \texttt{SPY}: acoplamento entre a precisão crítica exigida $p^{\ast}(\Delta t)$ e a taxa de entropia condicional simbólica $h(\Delta t)/H_{\max}$.}
+\label{fig:17_multiescala}
+\end{figure}
+
+\section{Dinâmica Coletiva de Agentes: Modelo de Ising 2D de Bornholdt}
+Para testar se a existência de tendências endógenas geradas por comportamento de manada permite contornar a dissipação de Landauer, modelou-se o mercado como um reticulado bidimensional periódico de dimensão $70 \times 70$ ($N = 4900$ agentes), seguindo a formulação de Bornholdt~\cite{bornholdt2001,patricio2026}. Cada agente assume uma posição discreta de compra ou venda $S_{i,j} \in \{-1, +1\}$, atualizada assincronamente ($30\%$ dos agentes por passo) segundo a dinâmica térmica de Glauber:
+\begin{equation}
+P(S_{i,j} \to +1) = \frac{1}{1 + \exp\left(-2\beta h_{i,j}\right)},
+\label{eq:glauber}
+\end{equation}
+onde $\beta = 0.54$ representa o inverso da temperatura do mercado (próximo do ponto crítico de Onsager $\beta_c \approx 0.4407$) e o campo magnético local $h_{i,j}$ resulta da competição entre a imitação dos quatro vizinhos mais próximos ($J = 1.0$) e a aversão global a bolhas extremas ($\alpha = 10.0$):
+\begin{equation}
+h_{i,j}(t) = J \sum_{\langle k,l \rangle} S_{k,l}(t) - \alpha S_{i,j}(t)\,\lvert M_t \rvert,
+\label{eq:campo_bornholdt}
+\end{equation}
+sendo $M_t = \frac{1}{N}\sum S_{i,j}(t)$ a magnetização líquida. Sem qualquer deriva fundamental externa ($\mu = 0$), o retorno do ativo é governado pelo fluxo líquido de ordens $\Delta M_t = M_t - M_{t-1}$ e por ruído térmico residual ($\kappa = 1.15$, $\sigma_{\text{exo}} = 0.004$):
+\begin{equation}
+r_t = \kappa \Delta M_t + \sigma_{\text{exo}}\varepsilon_t.
+\label{eq:retorno_ising}
+\end{equation}
+
+Conforme ilustrado na Fig.~\ref{fig:15a_ising_preco}, a nucleação de aglomerados locais produz expansões especulativas seguidas de correções abruptas quando $\lvert M_t \rvert$ dispara a reversão contrariadora. No cálculo do capital (exposição $3\times$), impôs-se uma câmara de compensação fechada de soma nula ponderada pelo capital antes das comissões (conservação monetária de Yakovenko~\cite{yakovenko2009}), aplicando a fricção dinâmica $\gamma(t) = \gamma_0(1 + 3\lvert M_t \rvert)$ ($\gamma_0 = 0.03\%$) exclusivamente aos agentes que invertem a sua posição ($\Delta S_{i,j} \neq 0$). Mesmo neste mercado com tendências locais acentuadas, a rotação contínua de posições drena $76.0$ unidades monetárias de capital médio (reduzindo a média de $1000$ para $924.0$) e força a distribuição de riqueza a relaxar para a lei exponencial de Boltzmann-Gibbs~\cite{yakovenko2009} (Fig.~\ref{fig:15b_ising_capital}), concentrando a densidade máxima de operadores junto à ruína.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.90\columnwidth]{../Gráficos/15a_ising_preco.png}
+\caption{Trajetória do preço sintético no Modelo de Ising 2D assíncrono de Bornholdt ($70 \times 70$, $\beta = 0.54$, $\alpha = 10.0$): nucleação espontânea de bolhas especulativas e colapsos por efeito de manada.}
+\label{fig:15a_ising_preco}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.90\columnwidth]{../Gráficos/15b_ising_capital.png}
+\caption{Distribuição final do capital dos agentes no reticulado de Ising: relaxação para a lei exponencial de Boltzmann-Gibbs sob fricção dinâmica de Landauer.}
+\label{fig:15b_ising_capital}
+\end{figure}
+
+\section{Conclusão}
+A integração entre processos estocásticos fracionários, termodinâmica da informação e modelos de spins demonstra que a ruína típica no \textit{day trading} decorre de restrições físicas fundamentais e não apenas de falhas comportamentais individuais. A análise multiescala empírica do S\&P 500 comprova que a redução da janela temporal para a escala do minuto anula a vantagem advectiva e eleva a entropia simbólica para o seu limite máximo, enquanto o piso irreversível do \textit{spread} exige uma taxa de acerto crítica ($p^{\ast} = 67.8\%$) inacessível em regimes de ruído térmico. Mesmo em mercados endógenos dotados de fortes tendências coletivas (Modelo de Ising 2D), a conservação de capital em trocas fechadas combinada com a fricção de Landauer nas mudanças de posição conduz inevitavelmente à distribuição exponencial de Boltzmann-Gibbs, condenando a maioria dos participantes à dissipação do seu capital.
+
+\begin{thebibliography}{5}
+
+\bibitem{yakovenko2009}
+V. M. Yakovenko and J. B. Rosser, ``Colloquium: Statistical mechanics of money, wealth, and income,'' \textit{Rev. Mod. Phys.}, vol. 81, no. 4, pp. 1703--1725, Dec. 2009.
+
+\bibitem{fiedor2014}
+P. Fiedor, ``Frequency effects on predictability of stock returns,'' in \textit{Proc. IEEE Conf. Comput. Intell. Financial Eng. Econ. (CIFEr)}, London, U.K., Mar. 2014, pp. 257--264.
+
+\bibitem{horowitz2014}
+J. M. Horowitz and M. Esposito, ``Thermodynamics with continuous information flow,'' \textit{Phys. Rev. X}, vol. 4, no. 3, p. 031015, Jul. 2014.
+
+\bibitem{bornholdt2001}
+S. Bornholdt, ``Expectation bubbles in a spin model of markets: A rough guide to volatility,'' \textit{Int. J. Mod. Phys. C}, vol. 12, no. 5, pp. 667--674, Aug. 2001.
+
+\bibitem{patricio2026}
+P. Patrício, \textit{Física Estatística Computacional}. Lisboa, Portugal: Instituto Superior de Engenharia de Lisboa (ISEL), 2026.
+
+\end{thebibliography}
+
+\end{document}

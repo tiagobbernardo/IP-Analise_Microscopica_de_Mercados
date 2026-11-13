@@ -815,77 +815,81 @@ def gerar_grafico_14():
     print("      -> Exportado como '14_prova_empirica_SPY.png'.\n")
 
 
-# Gráfico 15: Modelo de Ising de Bornholdt (Manada vs Fricção)
+# Gráfico 15 (Separado em 15a e 15b para coluna única IEEE)
 def gerar_grafico_15():
-    print("[16/18] A gerar Gráfico 15 (Modelo de Ising e Bolhas Especulativas)...")
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 6))
+    print("[16/18] A gerar Gráficos 15a e 15b (Modelo de Ising e Bolhas Especulativas)...")
 
-    # Subplot 1: O Preço Gerado (Efeito Manada e Bolhas)
-    ax1.plot(range(passos_ising), precos_ising, color=escuro, lw=2)
-    ax1.set_title('Mecânica Estatística: Preço Gerado por Spins', fontsize=15)
-    ax1.set_xlabel('Tempo Estocástico (Passos de Monte Carlo)')
-    ax1.set_ylabel('Preço Sintético ($S_t$)')
-    ax1.grid(alpha=0.3)
-
-    # Subplot 2: Distribuição de Capital e Princípio de Landauer
-    ax2.hist(capital_sobreviventes_ising, bins=50, density=True, alpha=0.7, color=base, edgecolor=negro)
-    ax2.axvline(capital_inicial, color=negro, linestyle='--', lw=2, label='Capital Inicial ($E_0$)')
-    ax2.axvline(media_ising_final, color=claro, lw=2.5,
-                label=f'Média Final (Dissipação: {dissipacao_ising:.1f})')
-    ax2.set_title('Distribuição de Capital (Termodinâmica de Portefólio)', fontsize=15)
-    ax2.set_xlabel('Capital Acumulado dos Agentes')
-    ax2.set_ylabel('Densidade')
-    ax2.legend(loc='upper right')
-    ax2.grid(alpha=0.3)
-
-    plt.tight_layout()
-    plt.savefig('Gráficos/15_ising_bornholdt.png', dpi=300, bbox_inches='tight')
+    # 15a: Preço Gerado por Spins (Efeito Manada e Bolhas)
+    plt.figure(figsize=(10, 6))
+    plt.plot(range(passos_ising), precos_ising, color=escuro, lw=2)
+    plt.title('Mecânica Estatística: Preço Gerado por Spins')
+    plt.xlabel('Tempo Estocástico (Passos de Monte Carlo)')
+    plt.ylabel('Preço Sintético ($S_t$)')
+    plt.grid(alpha=0.3)
+    plt.savefig('Gráficos/15a_ising_preco.png', dpi=300, bbox_inches='tight')
     plt.close()
-    print("      -> Exportado como '15_ising_bornholdt.png'.\n")
+
+    # 15b: Distribuição de Capital e Princípio de Landauer
+    plt.figure(figsize=(10, 6))
+    plt.hist(capital_sobreviventes_ising, bins=50, density=True, alpha=0.7, color=base, edgecolor=negro)
+    plt.axvline(capital_inicial, color=negro, linestyle='--', lw=2, label='Capital Inicial ($E_0$)')
+    plt.axvline(media_ising_final, color=claro, lw=2.5,
+                label=f'Média Final (Dissipação: {dissipacao_ising:.1f})')
+    plt.title('Distribuição de Capital (Termodinâmica de Portefólio)')
+    plt.xlabel('Capital Acumulado dos Agentes')
+    plt.ylabel('Densidade')
+    plt.legend(loc='upper right')
+    plt.grid(alpha=0.3)
+    plt.savefig('Gráficos/15b_ising_capital.png', dpi=300, bbox_inches='tight')
+    plt.close()
+
+    print("      -> Exportados como '15a_ising_preco.png' e '15b_ising_capital.png'.\n")
 
 
-# Gráfico 16: O Demónio de Maxwell Clarividente e a Quebra de Ergodicidade
+# Gráfico 16 (Separado em 16a e 16b para coluna única IEEE)
 def gerar_grafico_16():
-    print("[17/18] A gerar Gráfico 16 (Demónio Clarividente e Quebra de Ergodicidade)...")
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 6))
+    print("[17/18] A gerar Gráficos 16a e 16b (Demónio Clarividente e Ergodicidade)...")
     tempo_min = np.arange(minutos_totais + 1)
     cores_p = [claro, base, escuro, negro]
 
-    # Painel Esquerdo: Evolução da Mediana sob Alavancagem (CFD 20:1)
+    # 16a: Evolução da Mediana sob Alavancagem (CFD 20:1)
+    plt.figure(figsize=(10, 6))
     for p_acerto, cor in zip(niveis_clarividencia, cores_p):
         label_txt = rf'Acerto $p = {p_acerto*100:.0f}\%$'
         if p_acerto == 0.50:
             label_txt += ' (Ruído)'
-        ax1.plot(tempo_min, trajetorias_mediana_demonio[p_acerto], color=cor, lw=2.5, label=label_txt)
+        plt.plot(tempo_min, trajetorias_mediana_demonio[p_acerto], color=cor, lw=2.5, label=label_txt)
 
-    ax1.axhline(capital_inicial, color=negro, linestyle=':', alpha=0.7, label='Capital Inicial ($E_0$)')
-    ax1.set_title(rf'Derrota do Demónio (Limiar $p^* = {p_critico_teorico*100:.1f}\%$, CFD 20x)', fontsize=15)
-    ax1.set_xlabel('Tempo de Negociação (Minutos Reais SPY)')
-    ax1.set_ylabel('Capital Mediano do Ensamble (Agente Típico)')
-    ax1.legend(loc='upper left')
-    ax1.grid(alpha=0.3)
-
-    # Painel Direito: Quebra de Ergodicidade para um Demónio no Limiar (p = 70%)
-    p_destaque = 0.70
-    ax2.plot(tempo_min, trajetorias_media_demonio[p_destaque], color=escuro, lw=2.5,
-             label=rf'Média do Ensamble ($p={p_destaque*100:.0f}\%$)')
-    ax2.plot(tempo_min, trajetorias_mediana_demonio[p_destaque], color=base, lw=2.5, linestyle='--',
-             label=rf'Mediana / Trajetória Típica ($p={p_destaque*100:.0f}\%$)')
-    ax2.fill_between(tempo_min, trajetorias_p10_demonio[p_destaque],
-                     trajetorias_p90_demonio[p_destaque], color=claro, alpha=0.25,
-                     label='Dispersão do Ensamble (Percentis 10%–90%)')
-
-    ax2.axhline(capital_inicial, color=negro, linestyle=':', alpha=0.7)
-    ax2.set_title('Quebra de Ergodicidade: Média vs. Destino Típico (CFD 20x)', fontsize=15)
-    ax2.set_xlabel('Tempo de Negociação (Minutos Reais SPY)')
-    ax2.set_ylabel('Capital Acumulado')
-    ax2.legend(loc='upper left')
-    ax2.grid(alpha=0.3)
-
-    plt.tight_layout()
-    plt.savefig('Gráficos/16_demonio_clarividente_ergodicidade.png', dpi=300, bbox_inches='tight')
+    plt.axhline(capital_inicial, color=negro, linestyle=':', alpha=0.7, label='Capital Inicial ($E_0$)')
+    plt.title(rf'Derrota do Demónio (Limiar $p^* = {p_critico_teorico*100:.1f}\%$, CFD 20x)')
+    plt.xlabel('Tempo de Negociação (Minutos Reais SPY)')
+    plt.ylabel('Capital Mediano do Ensamble')
+    plt.legend(loc='upper left')
+    plt.grid(alpha=0.3)
+    plt.savefig('Gráficos/16a_demonio_derrota.png', dpi=300, bbox_inches='tight')
     plt.close()
-    print("      -> Exportado como '16_demonio_clarividente_ergodicidade.png'.\n")
+
+    # 16b: Quebra de Ergodicidade para um Demónio no Limiar (p = 70%)
+    p_destaque = 0.70
+    plt.figure(figsize=(10, 6))
+    plt.plot(tempo_min, trajetorias_media_demonio[p_destaque], color=escuro, lw=2.5,
+             label=rf'Média do Ensamble ($p={p_destaque*100:.0f}\%$)')
+    plt.plot(tempo_min, trajetorias_mediana_demonio[p_destaque], color=base, lw=2.5, linestyle='--',
+             label=rf'Mediana / Típica ($p={p_destaque*100:.0f}\%$)')
+    plt.fill_between(tempo_min, trajetorias_p10_demonio[p_destaque],
+                     trajetorias_p90_demonio[p_destaque], color=claro, alpha=0.25,
+                     label='Dispersão (10%–90%)')
+
+    plt.axhline(capital_inicial, color=negro, linestyle=':', alpha=0.7)
+    plt.title('Quebra de Ergodicidade: Média vs. Destino Típico (CFD 20x)')
+    plt.xlabel('Tempo de Negociação (Minutos Reais SPY)')
+    plt.ylabel('Capital Acumulado')
+    plt.legend(loc='upper left')
+    plt.grid(alpha=0.3)
+    plt.savefig('Gráficos/16b_quebra_ergodicidade.png', dpi=300, bbox_inches='tight')
+    plt.close()
+
+    print("      -> Exportados como '16a_demonio_derrota.png' e '16b_quebra_ergodicidade.png'.\n")
 
 
 # Gráfico 17: Espectro Multiescala Empírico no S&P 500 (Fiedor, 2014)
@@ -935,10 +939,10 @@ def gerar_graficos():
     #gerar_grafico_10()
     #gerar_grafico_11()
     #gerar_grafico_12()
-    #gerar_grafico_13()
-    #gerar_grafico_14()
-    #gerar_grafico_15()
-    #gerar_grafico_16()
+    gerar_grafico_13()
+    gerar_grafico_14()
+    gerar_grafico_15()
+    gerar_grafico_16()
     #gerar_grafico_17()
     pass
 
