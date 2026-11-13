@@ -332,56 +332,152 @@ media_final_real = np.mean(capital_agentes_real)
 dissipacao_real = capital_inicial - media_final_real
 concluir_calculo("3.11")
 
-# 3.12. Modelação de Agentes via Modelo de Ising (Bornholdt, 2001)
-print("[3.12] A processar Modelo de Ising (Efeito Manada e Bolhas)...")
-N_ising = 5000
+# 3.12. Modelação de Agentes via Modelo de Ising 2D Assíncrono (Bornholdt, 2001)
+iniciar_calculo("3.12", "modelo de Ising 2D assíncrono (bolhas, crashes e Landauer)")
+L_grid = 70
+N_ising = L_grid * L_grid   # 4900 agentes numa rede 2D com fronteiras periódicas
 passos_ising = 1000
 
-# Parâmetros Termodinâmicos de Bornholdt
-J_ising = 1.0       # Força de imitação (Alinhamento Ferromagnético)
-alpha_ising = 4.0   # Medo da bolha (Força Contrariadora se |M| for alto)
-beta_T = 0.8        # 1/Temperatura (Quão suscetíveis os agentes são ao ruído)
-friccao_ising = 0.0001 # Custo de "flip" (mudança de spin / execução de ordem)
-c_escala = 0.01     # Sensibilidade do preço à magnetização
+J_ising = 1.0               # Acoplamento ferromagnético local (imitação entre vizinhos)
+alpha_ising = 10.0          # Força contrariadora global (medo de bolha / reversão)
+beta_T = 0.54               # Inverso da temperatura (regime crítico de Bornholdt: beta > beta_c ~ 0.44)
+taxa_atualizacao = 0.30     # Atualização assíncrona (30% dos agentes por passo)
+alavancagem_ising = 3.0     # Exposição do capital por posição
+friccao_base_ising = 0.0003 # Custo base de Landauer por mudança de posição (flip)
+gamma_liquidez = 3.0        # Alargamento do spread em momentos de pânico (|M| alto)
+kappa_fluxo = 1.15          # Sensibilidade do preço ao fluxo líquido de ordens (Delta M)
+ruido_exogeno = 0.004       # Ruído térmico externo de alta frequência
 
-S_ising = rng.choice([-1, 1], size=N_ising)
+S_grid = rng.choice([-1, 1], size=(L_grid, L_grid))
 magnetizacao = np.zeros(passos_ising)
 precos_ising = np.zeros(passos_ising)
 precos_ising[0] = S0
 
-capital_ising = np.full(N_ising, 1000.0)
+capital_ising = np.full(N_ising, capital_inicial)
+M_anterior = np.mean(S_grid)
 
 for t in range(1, passos_ising):
-    # Magnetização Média (Sentimento de Mercado)
-    M = np.mean(S_ising)
-    magnetizacao[t] = M
-    
-    # Campo local de Bornholdt: Imitação (J*M) - Reversão (alpha * S_i * |M|)
-    h_local = J_ising * M - alpha_ising * S_ising * np.abs(M)
-    
-    # Probabilidade de transição de Glauber (Spin -> +1)
-    prob_up = 1 / (1 + np.exp(-2 * beta_T * h_local))
-    
-    # Atualização paralela dos microestados
-    S_novos = np.where(rng.uniform(size=N_ising) < prob_up, 1, -1)
-    
-    # O preço macroscópico é movido pelo sentimento do ensamble
-    retorno_t = c_escala * M
-    precos_ising[t] = precos_ising[t-1] * np.exp(retorno_t)
-    
-    # Custos Termodinâmicos: Só há dissipação de Landauer se o agente MUDAR de estado
-    flips = np.abs(S_novos - S_ising) / 2  # Resulta em 1 se mudou, 0 se manteve
-    
-    # Atualização do capital: PnL da posição assumida deduzida do atrito das mudanças
-    capital_ising = capital_ising * (1 + S_ising * retorno_t - flips * friccao_ising)
-    
-    # Transição para o instante seguinte
-    S_ising = S_novos
+    M_atual = np.mean(S_grid)
+    magnetizacao[t] = M_atual
 
-# Métricas preparadas para o Gráfico 15
+    # Soma dos 4 vizinhos mais próximos na rede 2D (interação local de Ising)
+    vizinhos = (
+        np.roll(S_grid, 1, axis=0) + np.roll(S_grid, -1, axis=0) +
+        np.roll(S_grid, 1, axis=1) + np.roll(S_grid, -1, axis=1)
+    )
+
+    # Campo local de Bornholdt (2001): imitação local - reversão global
+    h_local = J_ising * vizinhos - alpha_ising * S_grid * np.abs(M_atual)
+    prob_up = 1 / (1 + np.exp(-2 * beta_T * h_local))
+
+    mascara_ativos = rng.uniform(size=(L_grid, L_grid)) < taxa_atualizacao
+    proposta_spins = np.where(rng.uniform(size=(L_grid, L_grid)) < prob_up, 1, -1)
+    S_grid_novo = np.where(mascara_ativos, proposta_spins, S_grid)
+
+    M_novo = np.mean(S_grid_novo)
+    delta_M = M_novo - M_anterior
+
+    # Retorno movido exclusivamente pelo fluxo líquido de ordens (Delta M) e ruído térmico
+    retorno_t = kappa_fluxo * delta_M + ruido_exogeno * rng.standard_normal()
+    precos_ising[t] = precos_ising[t-1] * np.exp(retorno_t)
+
+    # Fricção dinâmica de Landauer aplicada apenas a quem altera o spin
+    S_flat = S_grid.ravel()
+    S_novo_flat = S_grid_novo.ravel()
+    friccao_dinamica = friccao_base_ising * (1 + gamma_liquidez * np.abs(M_novo))
+    flips = np.abs(S_novo_flat - S_flat) / 2
+
+    # Câmara de compensação de soma nula ponderada pelo capital (1.ª Lei / Yakovenko)
+    retornos_brutos = alavancagem_ising * S_novo_flat * retorno_t
+    capital_total = np.sum(capital_ising)
+    if capital_total > 0:
+        retorno_medio_ponderado = np.sum(capital_ising * retornos_brutos) / capital_total
+    else:
+        retorno_medio_ponderado = 0.0
+
+    pnl_liquido = (retornos_brutos - retorno_medio_ponderado) - flips * friccao_dinamica * alavancagem_ising
+    capital_ising = np.maximum(capital_ising * (1 + pnl_liquido), 0.0)
+
+    S_grid = S_grid_novo
+    M_anterior = M_novo
+
 capital_sobreviventes_ising = capital_ising[capital_ising > 10]
 media_ising_final = np.mean(capital_ising)
-print("      -> Concluído.\n")
+dissipacao_ising = capital_inicial - media_ising_final
+concluir_calculo("3.12")
+
+# 3.13. O Demónio de Maxwell Clarividente & Quebra de Ergodicidade (Sagawa-Ueda)
+iniciar_calculo("3.13", "demónio de Maxwell com vantagem informacional e ergodicidade")
+niveis_clarividencia = [0.50, 0.55, 0.62, 0.70] # Probabilidade p de acertar o próximo minuto
+alavancagem_cfd = 20.0  # Alavancagem típica de CFDs sobre índices (20:1)
+trajetorias_media_demonio = {}
+trajetorias_mediana_demonio = {}
+trajetorias_p10_demonio = {}
+trajetorias_p90_demonio = {}
+
+sinais_reais = np.sign(retornos_reais).reshape(-1, 1)
+magnitudes_reais = np.abs(retornos_reais).reshape(-1, 1)
+
+for p_acerto in niveis_clarividencia:
+    cap_temp = np.full((minutos_totais + 1, N_simulacoes), capital_inicial)
+    direcao_prevista = np.where(
+        rng.uniform(size=(minutos_totais, N_simulacoes)) < p_acerto,
+        sinais_reais,
+        -sinais_reais
+    )
+    # Sob alavancagem L, retorno e spread escalam com L, mas a variância escala com L^2
+    pnl_passo = alavancagem_cfd * ((direcao_prevista * sinais_reais) * magnitudes_reais - friccao_empirica)
+    
+    fatores_crescimento = np.maximum(1.0 + pnl_passo, 0.0)
+    cap_temp[1:] = capital_inicial * np.cumprod(fatores_crescimento, axis=0)
+    
+    trajetorias_media_demonio[p_acerto] = np.mean(cap_temp, axis=1)
+    trajetorias_mediana_demonio[p_acerto] = np.median(cap_temp, axis=1)
+    trajetorias_p10_demonio[p_acerto] = np.percentile(cap_temp, 10, axis=1)
+    trajetorias_p90_demonio[p_acerto] = np.percentile(cap_temp, 90, axis=1)
+
+# Limiar teórico crítico de probabilidade p* para vencer Landauer a 1 minuto
+amplitude_media_1m = np.mean(magnitudes_reais)
+p_critico_teorico = 0.5 + (friccao_empirica / (2 * amplitude_media_1m))
+concluir_calculo("3.13")
+
+# 3.14. Espectro Multiescala Empírico no S&P 500 (Fiedor, 2014)
+iniciar_calculo("3.14", "entropia multiescala simbólica e limiar p* no SPY")
+# Filtrar saltos noturnos (> 0.25% num minuto) para isolar a microestrutura intradiária pura
+retornos_intraday_1m = retornos_reais[np.abs(retornos_reais) < 0.0025]
+precos_intraday = S0 * np.exp(np.insert(np.cumsum(retornos_intraday_1m), 0, 0.0))
+
+escalas_minutos = [1, 2, 3, 5, 10, 15, 30, 60]
+taxa_entropia_condicional = []
+p_critico_escalas = []
+K_estados = 4  # Alfabeto simbólico de 4 quartis (Fiedor, 2014)
+
+for k in escalas_minutos:
+    precos_escala = precos_intraday[::k]
+    ret_escala = np.diff(np.log(precos_escala))
+    
+    # 1. Limiar crítico p*(Delta t) exigido para vencer o spread nessa escala
+    p_crit_k = 0.5 + (friccao_empirica / (2 * np.mean(np.abs(ret_escala))))
+    p_critico_escalas.append(p_crit_k * 100)
+    
+    # 2. Discretização simbólica em K quartis equiprováveis (elimina distorção de escala/outliers)
+    quartis = np.quantile(ret_escala, np.linspace(0, 1, K_estados + 1))
+    simbolos = np.digitize(ret_escala, quartis[1:-1])
+    
+    # Entropia marginal H(X_t) e conjunta H(X_t, X_{t-1}) para obter Taxa de Entropia h = H(X_t | X_{t-1})
+    _, cont_marg = np.unique(simbolos, return_counts=True)
+    H_marg = entropy(cont_marg, base=2)
+    
+    pares = simbolos[:-1] * K_estados + simbolos[1:]
+    _, cont_conj = np.unique(pares, return_counts=True)
+    H_conj = entropy(cont_conj, base=2)
+    
+    h_normalizada = (H_conj - H_marg) / np.log2(K_estados)
+    taxa_entropia_condicional.append(h_normalizada)
+
+taxa_entropia_condicional = np.array(taxa_entropia_condicional)
+p_critico_escalas = np.array(p_critico_escalas)
+concluir_calculo("3.14")
 
 # ==========================================
 # 4. GERAÇÃO OPCIONAL DOS GRÁFICOS
@@ -694,7 +790,7 @@ def gerar_grafico_13():
     plt.legend(loc='upper right')
     plt.grid(alpha=0.3)
 
-    plt.savefig('Gráficos/14_termodinamica_day_trading.png', dpi=300, bbox_inches='tight')
+    plt.savefig('Gráficos/13_termodinamica_day_trading.png', dpi=300, bbox_inches='tight')
     plt.close()
     print("      -> Exportado como '13_termodinamica_day_trading.png'.\n")
 
@@ -721,48 +817,130 @@ def gerar_grafico_14():
 
 # Gráfico 15: Modelo de Ising de Bornholdt (Manada vs Fricção)
 def gerar_grafico_15():
-    print("[16/16] A gerar Gráfico 15 (Modelo de Ising e Bolhas Especulativas)...")
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 6))
-    
+    print("[16/18] A gerar Gráfico 15 (Modelo de Ising e Bolhas Especulativas)...")
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 6))
+
     # Subplot 1: O Preço Gerado (Efeito Manada e Bolhas)
     ax1.plot(range(passos_ising), precos_ising, color=escuro, lw=2)
-    ax1.set_title('Mecânica Estatística: Preço Gerado por Spins')
+    ax1.set_title('Mecânica Estatística: Preço Gerado por Spins', fontsize=15)
     ax1.set_xlabel('Tempo Estocástico (Passos de Monte Carlo)')
     ax1.set_ylabel('Preço Sintético ($S_t$)')
     ax1.grid(alpha=0.3)
-    
+
     # Subplot 2: Distribuição de Capital e Princípio de Landauer
     ax2.hist(capital_sobreviventes_ising, bins=50, density=True, alpha=0.7, color=base, edgecolor=negro)
-    ax2.axvline(1000.0, color=negro, linestyle='--', lw=2, label='Capital Inicial ($E_0$)')
-    ax2.axvline(media_ising_final, color=claro, lw=2.5, label=f'Média Final (Dissipação: {1000.0 - media_ising_final:.1f})')
-    ax2.set_title('Distribuição de Capital (Termodinâmica de Portefólio)')
+    ax2.axvline(capital_inicial, color=negro, linestyle='--', lw=2, label='Capital Inicial ($E_0$)')
+    ax2.axvline(media_ising_final, color=claro, lw=2.5,
+                label=f'Média Final (Dissipação: {dissipacao_ising:.1f})')
+    ax2.set_title('Distribuição de Capital (Termodinâmica de Portefólio)', fontsize=15)
     ax2.set_xlabel('Capital Acumulado dos Agentes')
     ax2.set_ylabel('Densidade')
-    ax2.legend()
+    ax2.legend(loc='upper right')
     ax2.grid(alpha=0.3)
-    
+
     plt.tight_layout()
     plt.savefig('Gráficos/15_ising_bornholdt.png', dpi=300, bbox_inches='tight')
     plt.close()
     print("      -> Exportado como '15_ising_bornholdt.png'.\n")
 
-    
+
+# Gráfico 16: O Demónio de Maxwell Clarividente e a Quebra de Ergodicidade
+def gerar_grafico_16():
+    print("[17/18] A gerar Gráfico 16 (Demónio Clarividente e Quebra de Ergodicidade)...")
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 6))
+    tempo_min = np.arange(minutos_totais + 1)
+    cores_p = [claro, base, escuro, negro]
+
+    # Painel Esquerdo: Evolução da Mediana sob Alavancagem (CFD 20:1)
+    for p_acerto, cor in zip(niveis_clarividencia, cores_p):
+        label_txt = rf'Acerto $p = {p_acerto*100:.0f}\%$'
+        if p_acerto == 0.50:
+            label_txt += ' (Ruído)'
+        ax1.plot(tempo_min, trajetorias_mediana_demonio[p_acerto], color=cor, lw=2.5, label=label_txt)
+
+    ax1.axhline(capital_inicial, color=negro, linestyle=':', alpha=0.7, label='Capital Inicial ($E_0$)')
+    ax1.set_title(rf'Derrota do Demónio (Limiar $p^* = {p_critico_teorico*100:.1f}\%$, CFD 20x)', fontsize=15)
+    ax1.set_xlabel('Tempo de Negociação (Minutos Reais SPY)')
+    ax1.set_ylabel('Capital Mediano do Ensamble (Agente Típico)')
+    ax1.legend(loc='upper left')
+    ax1.grid(alpha=0.3)
+
+    # Painel Direito: Quebra de Ergodicidade para um Demónio no Limiar (p = 70%)
+    p_destaque = 0.70
+    ax2.plot(tempo_min, trajetorias_media_demonio[p_destaque], color=escuro, lw=2.5,
+             label=rf'Média do Ensamble ($p={p_destaque*100:.0f}\%$)')
+    ax2.plot(tempo_min, trajetorias_mediana_demonio[p_destaque], color=base, lw=2.5, linestyle='--',
+             label=rf'Mediana / Trajetória Típica ($p={p_destaque*100:.0f}\%$)')
+    ax2.fill_between(tempo_min, trajetorias_p10_demonio[p_destaque],
+                     trajetorias_p90_demonio[p_destaque], color=claro, alpha=0.25,
+                     label='Dispersão do Ensamble (Percentis 10%–90%)')
+
+    ax2.axhline(capital_inicial, color=negro, linestyle=':', alpha=0.7)
+    ax2.set_title('Quebra de Ergodicidade: Média vs. Destino Típico (CFD 20x)', fontsize=15)
+    ax2.set_xlabel('Tempo de Negociação (Minutos Reais SPY)')
+    ax2.set_ylabel('Capital Acumulado')
+    ax2.legend(loc='upper left')
+    ax2.grid(alpha=0.3)
+
+    plt.tight_layout()
+    plt.savefig('Gráficos/16_demonio_clarividente_ergodicidade.png', dpi=300, bbox_inches='tight')
+    plt.close()
+    print("      -> Exportado como '16_demonio_clarividente_ergodicidade.png'.\n")
+
+
+# Gráfico 17: Espectro Multiescala Empírico no S&P 500 (Fiedor, 2014)
+def gerar_grafico_17():
+    print("[18/18] A gerar Gráfico 17 (Entropia Multiescala e Limiar Crítico p*)...")
+    fig, ax1 = plt.subplots(figsize=(10, 6))
+
+    # Eixo Esquerdo: Taxa de Acerto Crítica Exigida p*(Delta t)
+    linha1 = ax1.plot(escalas_minutos, p_critico_escalas, color=escuro, marker='o', lw=2.5,
+                      label=r'Precisão Crítica Exigida $p^*(\Delta t)$ (%)')
+    ax1.axhline(50.0, color=negro, linestyle='--', lw=1.5, label=r'Limite de Mercado Eficiente ($p = 50\%$)')
+    ax1.set_xscale('log')
+    ax1.set_xlabel(r'Escala Temporal $\Delta t$ (Minutos Intradiários - Escala Log)')
+    ax1.set_ylabel(r'Taxa de Acerto Mínima $p^*(\Delta t)$ (%)', color=escuro)
+    ax1.tick_params(axis='y', labelcolor=escuro)
+    ax1.grid(alpha=0.3, which='both')
+
+    # Eixo Direito: Taxa de Entropia Condicional Normalizada (Fiedor, 2014)
+    ax2 = ax1.twinx()
+    linha2 = ax2.plot(escalas_minutos, taxa_entropia_condicional, color=base, marker='s', lw=2.5, linestyle='-.',
+                      label=r'Taxa de Entropia Simbólica $h(\Delta t) / H_{\max}$')
+    ax2.set_ylabel(r'Taxa de Entropia Normalizada ($h / H_{\max}$)', color=base)
+    ax2.tick_params(axis='y', labelcolor=base)
+    ax2.set_ylim(0.80, 1.02)
+
+    linhas = linha1 + linha2
+    labels = [l.get_label() for l in linhas]
+    ax1.legend(linhas, labels, loc='center right')
+
+    plt.title(r'Colapso Microscópico Empírico (SPY): Entropia e Limiar $p^*$ vs. $\Delta t$')
+    plt.tight_layout()
+    plt.savefig('Gráficos/17_espectro_multiescala_SPY.png', dpi=300, bbox_inches='tight')
+    plt.close()
+    print("      -> Exportado como '17_espectro_multiescala_SPY.png'.\n")
+
+
 def gerar_graficos():
-    gerar_grafico_01()
-    gerar_grafico_02()
-    gerar_grafico_03()
-    gerar_grafico_04()
-    gerar_grafico_05()
-    gerar_grafico_06()
-    gerar_grafico_07()
-    gerar_grafico_08()
-    gerar_grafico_09()
-    gerar_grafico_10()
-    gerar_grafico_11()
-    gerar_grafico_12()
-    gerar_grafico_13()
-    gerar_grafico_14()
-    gerar_grafico_15()
+    #gerar_grafico_01()
+    #gerar_grafico_02()
+    #gerar_grafico_03()
+    #gerar_grafico_04()
+    #gerar_grafico_05()
+    #gerar_grafico_06()
+    #gerar_grafico_07()
+    #gerar_grafico_08()
+    #gerar_grafico_09()
+    #gerar_grafico_10()
+    #gerar_grafico_11()
+    #gerar_grafico_12()
+    #gerar_grafico_13()
+    #gerar_grafico_14()
+    #gerar_grafico_15()
+    #gerar_grafico_16()
+    #gerar_grafico_17()
+    pass
 
 gerar_graficos()
 
