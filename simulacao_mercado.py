@@ -299,25 +299,26 @@ media_capital_final = np.mean(capital_agentes)
 dissipacao_total = capital_inicial - media_capital_final
 concluir_calculo("3.10")
 
-# 3.11. Prova Empírica com Dados Reais (S&P 500 a 1 Minuto)
+# 3.11. Prova Empírica com Dados Reais (NVIDIA - NVDA a 1 Minuto)
 import yfinance as yf
 import pandas as pd
 
-iniciar_calculo("3.11", "prova empírica com dados reais (SPY a 1 minuto)")
+iniciar_calculo("3.11", "prova empírica com dados reais (NVDA a 1 minuto)")
 
-# Download dos microestados reais (últimos 5 dias de mercado)
-spy_df = yf.download('SPY', period='5d', interval='1m', progress=False)
+spy_df = yf.download('NVDA', period='5d', interval='1m', progress=False)
 
 if isinstance(spy_df.columns, pd.MultiIndex):
     precos_reais = spy_df['Close'].squeeze().values
 else:
     precos_reais = spy_df['Close'].values
 
-retornos_reais = precos_reais[1:] / precos_reais[:-1] - 1
+retornos_brutos_nvda = precos_reais[1:] / precos_reais[:-1] - 1
+# Remover saltos noturnos entre sessões (> 1.5% num minuto) para isolar o day trading intradiário
+retornos_reais = retornos_brutos_nvda[np.abs(retornos_brutos_nvda) < 0.015]
 minutos_totais = len(retornos_reais)
 
-# Simulação do Ensamble sobre o mercado real
-friccao_empirica = 0.0001  # 0.01% por transação (Spread institucional mínimo)
+# Fricção empírica realista em ações individuais (spread + slippage + taxa = 0.04%)
+friccao_empirica = 0.0004
 capital_agentes_real = np.full(N_simulacoes, capital_inicial)
 
 acertos_real = rng.choice([-1, 1], size=(minutos_totais, N_simulacoes))
@@ -326,7 +327,6 @@ pnl_trades_real = acertos_real * np.abs(retornos_reais).reshape(-1, 1)
 for t in range(minutos_totais):
     capital_agentes_real = capital_agentes_real * (1 + pnl_trades_real[t] - friccao_empirica)
 
-# Métricas empíricas tratadas para visualização posterior
 capital_sobreviventes_real = capital_agentes_real[capital_agentes_real > 5]
 media_final_real = np.mean(capital_agentes_real)
 dissipacao_real = capital_inicial - media_final_real
@@ -406,10 +406,10 @@ media_ising_final = np.mean(capital_ising)
 dissipacao_ising = capital_inicial - media_ising_final
 concluir_calculo("3.12")
 
-# 3.13. O Demónio de Maxwell Clarividente & Quebra de Ergodicidade (Sagawa-Ueda)
+# 3.13. O Demónio de Maxwell Clarividente & Quebra de Ergodicidade (Horowitz-Esposito)
 iniciar_calculo("3.13", "demónio de Maxwell com vantagem informacional e ergodicidade")
-niveis_clarividencia = [0.50, 0.55, 0.62, 0.70] # Probabilidade p de acertar o próximo minuto
-alavancagem_cfd = 20.0  # Alavancagem típica de CFDs sobre índices (20:1)
+niveis_clarividencia = [0.50, 0.55, 0.62, 0.70]
+alavancagem_cfd = 5.0   # Alavancagem regulada típica para CFDs sobre ações individuais (5:1)
 trajetorias_media_demonio = {}
 trajetorias_mediana_demonio = {}
 trajetorias_p10_demonio = {}
@@ -425,10 +425,9 @@ for p_acerto in niveis_clarividencia:
         sinais_reais,
         -sinais_reais
     )
-    # Sob alavancagem L, retorno e spread escalam com L, mas a variância escala com L^2
     pnl_passo = alavancagem_cfd * ((direcao_prevista * sinais_reais) * magnitudes_reais - friccao_empirica)
     
-    fatores_crescimento = np.maximum(1.0 + pnl_passo, 0.0)
+    fatores_crescimento = np.maximum(1.0 + pnl_passo, 1e-6)
     cap_temp[1:] = capital_inicial * np.cumprod(fatores_crescimento, axis=0)
     
     trajetorias_media_demonio[p_acerto] = np.mean(cap_temp, axis=1)
@@ -436,7 +435,6 @@ for p_acerto in niveis_clarividencia:
     trajetorias_p10_demonio[p_acerto] = np.percentile(cap_temp, 10, axis=1)
     trajetorias_p90_demonio[p_acerto] = np.percentile(cap_temp, 90, axis=1)
 
-# Limiar teórico crítico de probabilidade p* para vencer Landauer a 1 minuto
 amplitude_media_1m = np.mean(magnitudes_reais)
 p_critico_teorico = 0.5 + (friccao_empirica / (2 * amplitude_media_1m))
 concluir_calculo("3.13")
@@ -795,24 +793,24 @@ def gerar_grafico_13():
     print("      -> Exportado como '13_termodinamica_day_trading.png'.\n")
 
 
-# Gráfico 14: Prova Empírica com Dados Reais (S&P 500)
+# Gráfico 14: Prova Empírica com Dados Reais (NVIDIA)
 def gerar_grafico_14():
-    print("[15/15] A gerar Gráfico 14 (Prova Empírica S&P 500)...")
+    print("[15/15] A gerar Gráfico 14 (Prova Empírica NVIDIA)...")
     plt.figure(figsize=(10, 6))
 
     plt.hist(capital_sobreviventes_real, bins=60, density=True, alpha=0.7, color=base, edgecolor=escuro)
     plt.axvline(capital_inicial, color=negro, linestyle='--', lw=2, label=f'Capital Inicial (Energia $E_0$)')
     plt.axvline(media_final_real, color=claro, lw=2.5, label=f'Média Final (Dissipação: {dissipacao_real:.1f})')
 
-    plt.title('Prova Empírica (S&P 500): Termodinâmica do Day Trading a 1 Minuto')
+    plt.title('Prova Empírica (NVIDIA): Termodinâmica do Day Trading a 1 Minuto')
     plt.xlabel('Capital Acumulado dos Agentes (Energia do Ensamble)')
     plt.ylabel('Densidade de Agentes')
     plt.legend(loc='upper right')
     plt.grid(alpha=0.3)
 
-    plt.savefig('Gráficos/14_prova_empirica_SPY.png', dpi=300, bbox_inches='tight')
+    plt.savefig('Gráficos/14_prova_empirica_NVDA.png', dpi=300, bbox_inches='tight')
     plt.close()
-    print("      -> Exportado como '14_prova_empirica_SPY.png'.\n")
+    print("      -> Exportado como '14_prova_empirica_NVDA.png'.\n")
 
 
 # Gráfico 15 (Separado em 15a e 15b para coluna única IEEE)
@@ -846,13 +844,13 @@ def gerar_grafico_15():
     print("      -> Exportados como '15a_ising_preco.png' e '15b_ising_capital.png'.\n")
 
 
-# Gráfico 16 (Separado em 16a e 16b para coluna única IEEE)
+# Gráfico 16 (Separado em 16a e 16b com escala logarítmica para NVDA)
 def gerar_grafico_16():
-    print("[17/18] A gerar Gráficos 16a e 16b (Demónio Clarividente e Ergodicidade)...")
+    print("[17/18] A gerar Gráficos 16a e 16b (Demónio Clarividente e Ergodicidade - NVDA)...")
     tempo_min = np.arange(minutos_totais + 1)
     cores_p = [claro, base, escuro, negro]
 
-    # 16a: Evolução da Mediana sob Alavancagem (CFD 20:1)
+    # 16a: Evolução da Mediana sob Alavancagem (CFD 5:1)
     plt.figure(figsize=(10, 6))
     for p_acerto, cor in zip(niveis_clarividencia, cores_p):
         label_txt = rf'Acerto $p = {p_acerto*100:.0f}\%$'
@@ -861,15 +859,16 @@ def gerar_grafico_16():
         plt.plot(tempo_min, trajetorias_mediana_demonio[p_acerto], color=cor, lw=2.5, label=label_txt)
 
     plt.axhline(capital_inicial, color=negro, linestyle=':', alpha=0.7, label='Capital Inicial ($E_0$)')
-    plt.title(rf'Derrota do Demónio (Limiar $p^* = {p_critico_teorico*100:.1f}\%$, CFD 20x)')
-    plt.xlabel('Tempo de Negociação (Minutos Reais SPY)')
-    plt.ylabel('Capital Mediano do Ensamble')
-    plt.legend(loc='upper left')
-    plt.grid(alpha=0.3)
+    plt.yscale('log')
+    plt.title(rf'Derrota do Demónio NVDA (Limiar $p^* = {p_critico_teorico*100:.1f}\%$, CFD 5x)')
+    plt.xlabel('Tempo de Negociação (Minutos Intradiários NVDA)')
+    plt.ylabel('Capital Mediano (Escala Log)')
+    plt.legend(loc='lower left')
+    plt.grid(alpha=0.3, which='both')
     plt.savefig('Gráficos/16a_demonio_derrota.png', dpi=300, bbox_inches='tight')
     plt.close()
 
-    # 16b: Quebra de Ergodicidade para um Demónio no Limiar (p = 70%)
+    # 16b: Quebra de Ergodicidade para um Demónio acima do Limiar (p = 70%)
     p_destaque = 0.70
     plt.figure(figsize=(10, 6))
     plt.plot(tempo_min, trajetorias_media_demonio[p_destaque], color=escuro, lw=2.5,
@@ -881,11 +880,12 @@ def gerar_grafico_16():
                      label='Dispersão (10%–90%)')
 
     plt.axhline(capital_inicial, color=negro, linestyle=':', alpha=0.7)
-    plt.title('Quebra de Ergodicidade: Média vs. Destino Típico (CFD 20x)')
-    plt.xlabel('Tempo de Negociação (Minutos Reais SPY)')
-    plt.ylabel('Capital Acumulado')
+    plt.yscale('log')
+    plt.title('Quebra de Ergodicidade NVDA: Média vs. Destino Típico (CFD 5x)')
+    plt.xlabel('Tempo de Negociação (Minutos Intradiários NVDA)')
+    plt.ylabel('Capital Acumulado (Escala Log)')
     plt.legend(loc='upper left')
-    plt.grid(alpha=0.3)
+    plt.grid(alpha=0.3, which='both')
     plt.savefig('Gráficos/16b_quebra_ergodicidade.png', dpi=300, bbox_inches='tight')
     plt.close()
 
@@ -919,11 +919,11 @@ def gerar_grafico_17():
     labels = [l.get_label() for l in linhas]
     ax1.legend(linhas, labels, loc='center right')
 
-    plt.title(r'Colapso Microscópico Empírico (SPY): Entropia e Limiar $p^*$ vs. $\Delta t$')
+    plt.title(r'Colapso Microscópico Empírico (NVDA): Entropia e Limiar $p^*$ vs. $\Delta t$')
     plt.tight_layout()
-    plt.savefig('Gráficos/17_espectro_multiescala_SPY.png', dpi=300, bbox_inches='tight')
+    plt.savefig('Gráficos/17_espectro_multiescala_NVDA.png', dpi=300, bbox_inches='tight')
     plt.close()
-    print("      -> Exportado como '17_espectro_multiescala_SPY.png'.\n")
+    print("      -> Exportado como '17_espectro_multiescala_NVDA.png'.\n")
 
 
 def gerar_graficos():
@@ -943,7 +943,7 @@ def gerar_graficos():
     gerar_grafico_14()
     gerar_grafico_15()
     gerar_grafico_16()
-    #gerar_grafico_17()
+    gerar_grafico_17()
     pass
 
 gerar_graficos()

@@ -1,20 +1,20 @@
 # Fdb version 4
-["xdvipdfmx"] 1794584163.07147 "artigo_ieee_termodin_mica_do_day_trading.xdv" "artigo_ieee_termodin_mica_do_day_trading.pdf" "artigo_ieee_termodin_mica_do_day_trading" 1794584171.28694 0
-  "artigo_ieee_termodin_mica_do_day_trading.xdv" 1794584162.8954 140972 48cbdf93bf2136d36a1390826c4dd487 "xelatex"
+["xdvipdfmx"] 1794603762.04638 "artigo_ieee_termodin_mica_do_day_trading.xdv" "artigo_ieee_termodin_mica_do_day_trading.pdf" "artigo_ieee_termodin_mica_do_day_trading" 1794603767.86192 0
+  "artigo_ieee_termodin_mica_do_day_trading.xdv" 1794603762.0109 149888 15dc132931bc9a962df0875ea2d41bea "xelatex"
   (generated)
   "artigo_ieee_termodin_mica_do_day_trading.pdf"
   (rewritten before read)
-["xelatex"] 1794584161.22518 "/workspaces/IP-Analise_Microscopica_de_Mercados/Relatório/artigo_ieee_termodin_mica_do_day_trading.tex" "artigo_ieee_termodin_mica_do_day_trading.xdv" "artigo_ieee_termodin_mica_do_day_trading" 1794584171.28537 0
+["xelatex"] 1794603761.44809 "/workspaces/IP-Analise_Microscopica_de_Mercados/Relatório/artigo_ieee_termodin_mica_do_day_trading.tex" "artigo_ieee_termodin_mica_do_day_trading.xdv" "artigo_ieee_termodin_mica_do_day_trading" 1794603767.86095 0
   "../Gráficos/01_trajetorias_mercado.png" 1794577482.61046 2210978 7ecfba8fda2750036bf38e550f296b07 ""
   "../Gráficos/06_sinal_vs_ruido.png" 1794577486.13346 395730 2593224caf6d8bcb883ee7010ad9cbf9 ""
   "../Gráficos/08_fuga_kramers.png" 1794577487.51146 240171 efe7cc35d5e2bc96d6ca3ced5dfd3047 ""
-  "../Gráficos/13_termodinamica_day_trading.png" 1794584153.3794 188562 7cd61b0fdcaec53eb15673ddc57b3259 ""
-  "../Gráficos/14_prova_empirica_SPY.png" 1794584154.9934 200938 a0d634ce234f5d413f4aa5616429f437 ""
-  "../Gráficos/15a_ising_preco.png" 1794584156.1824 287006 f05d127fd78525d8da550ba172acbe25 ""
-  "../Gráficos/15b_ising_capital.png" 1794584157.4074 155497 1411e2e0da529a21b7cb1f73eaf80776 ""
-  "../Gráficos/16a_demonio_derrota.png" 1794584158.9654 350884 139113c816e28d385f19a0cf3e792d6b ""
-  "../Gráficos/16b_quebra_ergodicidade.png" 1794584160.6634 371880 058cbab4216526936ab5d62afb4c1c68 ""
-  "../Gráficos/17_espectro_multiescala_SPY.png" 1794577494.05846 368151 f1f6b24247b77f8d35d2e521f79dcc8b ""
+  "../Gráficos/13_termodinamica_day_trading.png" 1794599984.93476 188562 7cd61b0fdcaec53eb15673ddc57b3259 ""
+  "../Gráficos/14_prova_empirica_NVDA.png" 1794599985.43776 198458 066e51dfccf43d7c3979a1b741ad9168 ""
+  "../Gráficos/15a_ising_preco.png" 1794599985.86576 261501 d7e08d29053d2aa9bb711b9f2292698b ""
+  "../Gráficos/15b_ising_capital.png" 1794599986.35876 152695 dd5213f04b6ad69d32872283c1651c6d ""
+  "../Gráficos/16a_demonio_derrota.png" 1794599986.92076 338538 ab14cec0a396a1c43ee173d374a4679c ""
+  "../Gráficos/16b_quebra_ergodicidade.png" 1794599987.59076 389988 f1c145149ff1727147190d6fa4b373b9 ""
+  "../Gráficos/17_espectro_multiescala_NVDA.png" 1794599988.31376 352456 741ae14a77109514ed87b29058e665b6 ""
   "/etc/texmf/web2c/texmf.cnf" 1794580437.07543 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
@@ -43,6 +43,8 @@
   "/usr/share/texlive/texmf-dist/tex/generic/babel/locale/pt/babel-portuguese.tex" 1498512262 336 8eaf7ae354112e82487b61928329a893 ""
   "/usr/share/texlive/texmf-dist/tex/generic/babel/locale/pt/babel-pt.ini" 1666557646 4361 cc15ff77a7aa8e90af17577ad7ed45bf ""
   "/usr/share/texlive/texmf-dist/tex/generic/babel/xebabel.def" 1704662920 19467 2905a86c319f10d9c196dfe9d6fd25ee ""
+  "/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty" 1644112042 7237 bdd120a32c8fdb4b433cf9ca2e7cd98a ""
+  "/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty" 1572645307 1057 525c2192b5febbd8c1f662c9468335bb ""
   "/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty" 1359763108 5949 3f3fd50a8cc94c3d4cbf4fc66cd3df1c ""
   "/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty" 1359763108 13829 94730e64147574077f8ecfea9bb69af4 ""
   "/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd" 1359763108 961 6518c6525a34feb5e8250ffa91731cff ""
@@ -59,6 +61,7 @@
   "/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec-xetex.sty" 1642282977 162076 2f6d31c4632f2730c57b9c0fda038e15 ""
   "/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec.cfg" 1532898934 549 c4adac819276241fea8eb79c5ab7b99e ""
   "/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec.sty" 1642282977 1656 7e824878bad4df5a3e8bba4e463d9126 ""
+  "/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty" 1578002852 41601 9cf6c5257b1bc7af01a58859749dd37a ""
   "/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg" 1465944070 1224 978390e9c2234eab29404bc21b268d1e ""
   "/usr/share/texlive/texmf-dist/tex/latex/graphics-def/xetex.def" 1663965824 14788 1dde73f396dd97d88c838bee2a352abe ""
   "/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty" 1654720880 18387 8f900a490197ebaf93c02ae9476d4b09 ""
@@ -72,9 +75,9 @@
   "/usr/share/texlive/texmf-dist/web2c/texmf.cnf" 1707919699 40399 f2c302f7d2af602abb742093540a5834 ""
   "/usr/share/texmf/web2c/texmf.cnf" 1707919699 40399 f2c302f7d2af602abb742093540a5834 ""
   "/var/lib/texmf/web2c/xetex/xelatex.fmt" 1794580781 9050899 a59b1709a81969a0d49b41b11ab654f5 ""
-  "/workspaces/IP-Analise_Microscopica_de_Mercados/Relatório/artigo_ieee_termodin_mica_do_day_trading.tex" 1794583544.10441 19748 cae1d6b7ccae647744fc4c0649d87b1f ""
-  "artigo_ieee_termodin_mica_do_day_trading.aux" 1794584162.8914 5561 df687f3b94c71b1278ca2908ed9899d5 "xelatex"
-  "artigo_ieee_termodin_mica_do_day_trading.tex" 1794583544.10441 19748 cae1d6b7ccae647744fc4c0649d87b1f ""
+  "/workspaces/IP-Analise_Microscopica_de_Mercados/Relatório/artigo_ieee_termodin_mica_do_day_trading.tex" 1794603758.5839 21366 a5f941cb99b221f5c32235c9b0a0a716 ""
+  "artigo_ieee_termodin_mica_do_day_trading.aux" 1794603762.0099 5759 1332e0d30180694a56ad23d276ce52ca "xelatex"
+  "artigo_ieee_termodin_mica_do_day_trading.tex" 1794603758.5839 21366 a5f941cb99b221f5c32235c9b0a0a716 ""
   (generated)
   "artigo_ieee_termodin_mica_do_day_trading.aux"
   "artigo_ieee_termodin_mica_do_day_trading.log"
