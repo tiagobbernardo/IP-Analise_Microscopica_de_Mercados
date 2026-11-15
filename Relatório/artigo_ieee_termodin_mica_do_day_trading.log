@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.11.15)  15 NOV 2026 13:57
+This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.11.15)  15 NOV 2026 14:10
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -521,14 +521,11 @@ L3 programming layer <2026-09-09>
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
  ) 
 Here is how much of TeX's memory you used:
  7619 strings out of 402429
  178014 string characters out of 5433152
- 666166 words of memory out of 5000000
+ 666355 words of memory out of 5000000
  36763 multiletter control sequences out of 15000+600000
  635217 words of font info for 114 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191

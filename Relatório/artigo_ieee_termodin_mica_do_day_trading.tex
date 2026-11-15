@@ -114,32 +114,32 @@ Transitando da linha de base macroscópica para a escala intradiária ao minuto 
 \lim_{\Delta t \to 0} \frac{\text{Sinal}}{\text{Ruído}} = \lim_{\Delta t \to 0} \frac{\mu \Delta t}{\sigma \sqrt{\Delta t}} = 0.
 \label{eq:colapso_hf}
 \end{equation}
-Neste limite, o operador de \textit{day trading} atua como um Demónio de Maxwell que tenta extrair energia térmica das flutuações de preço. Contudo, pelo Princípio de Landauer, cada ciclo de medição, execução e reconfiguração de estado exige uma dissipação irreversível de energia, materializada no diferencial de compra e venda (\textit{bid-ask spread}), derrapagem (\textit{slippage}) e comissões ($\gamma_{\text{Landauer}}$). A evolução do capital $C_t$ de cada agente em função do retorno bruto da operação $R_t$ obedece à dinâmica multiplicativa não conservativa:
+Neste limite, o operador de \textit{day trading} atua como um Demónio de Maxwell que tenta extrair energia térmica das flutuações de preço. Contudo, pelo Princípio de Landauer, cada ciclo de medição, execução e reconfiguração de estado exige uma dissipação irreversível de energia, materializada no diferencial de compra e venda (\textit{bid-ask spread}), derrapagem (\textit{slippage}) e comissões ($\gamma_{\text{L}}$). A evolução do capital $C_t$ de cada agente em função do retorno bruto da operação $R_t$ obedece à dinâmica multiplicativa não conservativa:
 \begin{equation}
-C_{t+\Delta t} = C_t \left(1 + R_t - \gamma_{\text{Landauer}}\right).
+C_{t+\Delta t} = C_t \left(1 + R_t - \gamma_{\text{L}}\right).
 \label{eq:capital_landauer}
 \end{equation}
 
-Simulando um ensamble de $5000$ agentes dotados de capital inicial $E_0 = 1000$ durante uma sessão sintética de $390\text{ minutos}$ com fricção $\gamma_{\text{Landauer}} = 0.015\%$ (Fig.~\ref{fig:13_landauer_sint}) e validando o mesmo ensamble sobre os minutos intradiários reais da ação NVIDIA (\texttt{NVDA}, após filtragem de saltos de abertura superiores a $1.5\%$) com atrito transacional realista de $0.040\%$ (Fig.~\ref{fig:14_landauer_nvda}), observa-se a drenagem severa da energia média do ensamble: na \texttt{NVDA}, o maior atrito de execução de ações individuais amplifica a dissipação de Landauer e destrói $529.3$ unidades monetárias em média (reduzindo o capital médio de $1000$ para $470.7$).
+Simulando um ensamble de $5000$ agentes dotados de capital inicial $E_0 = 1000$ durante uma sessão sintética de $390\text{ minutos}$ com fricção $\gamma_{\text{L}} = 0.015\%$ (Fig.~\ref{fig:13_landauer_sint}) e validando o mesmo ensamble sobre os minutos intradiários reais da ação NVIDIA (\texttt{NVDA}, após filtragem de saltos de abertura superiores a $1.5\%$) com atrito transacional realista de $\gamma_{\text{L}} = 0.040\%$ (Fig.~\ref{fig:14_landauer_nvda}), observa-se a drenagem severa da energia média do ensamble: na \texttt{NVDA}, o maior atrito de execução de ações individuais amplifica a dissipação de Landauer e destrói $529.3$ unidades monetárias em média (reduzindo o capital médio de $1000$ para $470.7$).
 
 \begin{figure}[t!]
 \centering
 \includegraphics[width=0.92\columnwidth]{../Gráficos/13_termodinamica_day_trading.png}
-\caption{Distribuição final do capital do ensamble ($E_0 = 1000$) numa sessão sintética de alta frequência ao minuto ($390\text{ passos}$, $\gamma_{\text{Landauer}} = 0.015\%$).}
+\caption{Distribuição final do capital do ensamble ($E_0 = 1000$) numa sessão sintética de alta frequência ao minuto ($390\text{ passos}$, $\gamma_{\text{L}} = 0.015\%$).}
 \label{fig:13_landauer_sint}
 \end{figure}
 
 \begin{figure}[t!]
 \centering
 \includegraphics[width=0.92\columnwidth]{../Gráficos/14_prova_empirica_NVDA.png}
-\caption{Validação empírica da dissipação termodinâmica utilizando microestados intradiários reais ao minuto da ação NVIDIA (\texttt{NVDA}, $\gamma_{\text{Landauer}} = 0.040\%$, dissipação média de $529.3$).}
+\caption{Validação empírica da dissipação termodinâmica utilizando microestados intradiários reais ao minuto da ação NVIDIA (\texttt{NVDA}, $\gamma_{\text{L}} = 0.040\%$, dissipação média de $529.3$).}
 \label{fig:14_landauer_nvda}
 \end{figure}
 
 \subsection{Limite de Informação Contínua e Quebra de Ergodicidade}
-Para responder à objeção de que um Demónio de Maxwell genuíno possui vantagem preditiva ($p > 0.50$), recorre-se à termodinâmica de fluxo contínuo de informação formulada por Horowitz e Esposito~\cite{horowitz2014}. O trabalho líquido extraível de um processo estocástico sob retroalimentação contínua é limitado pela taxa de informação mútua adquirida menos a dissipação mínima de Landauer. Num intervalo $\Delta t$, um agente que acerte a direção do retorno $r_{\Delta t}$ com probabilidade $p$ obtém um ganho bruto esperado de $(2p - 1)\mathbb{E}[\lvert r_{\Delta t} \rvert]$. Para superar o custo irreversível $\gamma_{\text{Landauer}}$ de abertura e fecho de posição, a probabilidade de acerto tem de exceder o limiar termodinâmico crítico $p^{\ast}(\Delta t)$:
+Para responder à objeção de que um Demónio de Maxwell genuíno possui vantagem preditiva ($p > 0.50$), recorre-se à termodinâmica de fluxo contínuo de informação formulada por Horowitz e Esposito~\cite{horowitz2014}. O trabalho líquido extraível de um processo estocástico sob retroalimentação contínua é limitado pela taxa de informação mútua adquirida menos a dissipação mínima de Landauer. Num intervalo $\Delta t$, um agente que acerte a direção do retorno $r_{\Delta t}$ com probabilidade $p$ obtém um ganho bruto esperado de $(2p - 1)\mathbb{E}[\lvert r_{\Delta t} \rvert]$. Para superar o custo irreversível $\gamma_{\text{L}}$ de abertura e fecho de posição, a probabilidade de acerto tem de exceder o limiar termodinâmico crítico $p^{\ast}(\Delta t)$:
 \begin{equation}
-(2p - 1)\,\mathbb{E}[\lvert r_{\Delta t} \rvert] > \gamma_{\text{Landauer}} \implies p^{\ast}(\Delta t) = \frac{1}{2} + \frac{\gamma_{\text{Landauer}}}{2\,\mathbb{E}[\lvert r_{\Delta t} \rvert]}.
+(2p - 1)\,\mathbb{E}[\lvert r_{\Delta t} \rvert] > \gamma_{\text{L}} \implies p^{\ast}(\Delta t) = \frac{1}{2} + \frac{\gamma_{\text{L}}}{2\,\mathbb{E}[\lvert r_{\Delta t} \rvert]}.
 \label{eq:limiar_critico_p}
 \end{equation}
 
