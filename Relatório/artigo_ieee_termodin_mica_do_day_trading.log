@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.11.15)  15 NOV 2026 18:42
+This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.11.15)  15 NOV 2026 19:29
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -475,13 +475,14 @@ Underfull \hbox (badness 3138) in paragraph at lines 86--87
 
 File: ../Gráficos/06_sinal_vs_ruido.png Graphic file (type bmp)
 <../Gráficos/06_sinal_vs_ruido.png>
-File: ../Gráficos/08_fuga_kramers.png Graphic file (type bmp)
-<../Gráficos/08_fuga_kramers.png>
 [1
 
 
 ]
-Underfull \vbox (badness 10000) has occurred while \output is active []
+File: ../Gráficos/08_fuga_kramers.png Graphic file (type bmp)
+<../Gráficos/08_fuga_kramers.png>
+
+Underfull \vbox (badness 6445) has occurred while \output is active []
 
 File: ../Gráficos/13_termodinamica_day_trading.png Graphic file (type bmp)
 <../Gráficos/13_termodinamica_day_trading.png>
@@ -492,17 +493,23 @@ File: ../Gráficos/16a_demonio_derrota.png Graphic file (type bmp)
 <../Gráficos/16a_demonio_derrota.png>
 File: ../Gráficos/16b_quebra_ergodicidade.png Graphic file (type bmp)
 <../Gráficos/16b_quebra_ergodicidade.png>
+
+Underfull \vbox (badness 2556) has occurred while \output is active []
+
 File: ../Gráficos/17_espectro_multiescala_NVDA.png Graphic file (type bmp)
 <../Gráficos/17_espectro_multiescala_NVDA.png>
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
  [3]
+Overfull \hbox (31.25468pt too wide) detected at line 219
+[]\OML/cmm/m/it/10 C[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 t \OT1/cmr/m/n/10 + 1) 
+= \OML/cmm/m/it/10 C[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 t\OT1/cmr/m/n/10 ) [] \
+OML/cmm/m/it/10 :
+ []
+
 File: ../Gráficos/15a_ising_preco.png Graphic file (type bmp)
 <../Gráficos/15a_ising_preco.png>
 File: ../Gráficos/15b_ising_capital.png Graphic file (type bmp)
 <../Gráficos/15b_ising_capital.png>
-
+[4]
 
 ** Conference Paper **
 Before submitting the final camera ready copy, remember to:
@@ -514,7 +521,9 @@ Before submitting the final camera ready copy, remember to:
  uses only Type 1 fonts and that every step in the generation
  process uses the appropriate paper size.
 
-[4] (artigo_ieee_termodin_mica_do_day_trading.aux)
+[5
+
+] (artigo_ieee_termodin_mica_do_day_trading.aux)
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-09-09>
@@ -523,14 +532,17 @@ L3 programming layer <2026-09-09>
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
  ) 
 Here is how much of TeX's memory you used:
- 7644 strings out of 402429
- 178580 string characters out of 5433152
- 667505 words of memory out of 5000000
- 36786 multiletter control sequences out of 15000+600000
+ 7645 strings out of 402429
+ 178598 string characters out of 5433152
+ 666505 words of memory out of 5000000
+ 36787 multiletter control sequences out of 15000+600000
  635217 words of font info for 114 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  60i,10n,65p,1503b,279s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on artigo_ieee_termodin_mica_do_day_trading.pdf (4 pages).
+Output written on artigo_ieee_termodin_mica_do_day_trading.pdf (5 pages).
