@@ -305,12 +305,12 @@ import pandas as pd
 
 iniciar_calculo("3.11", "prova empírica com dados reais (NVDA a 1 minuto)")
 
-spy_df = yf.download('NVDA', period='5d', interval='1m', progress=False)
+NVDA_df = yf.download('NVDA', period='5d', interval='1m', progress=False)
 
-if isinstance(spy_df.columns, pd.MultiIndex):
-    precos_reais = spy_df['Close'].squeeze().values
+if isinstance(NVDA_df.columns, pd.MultiIndex):
+    precos_reais = NVDA_df['Close'].squeeze().values
 else:
-    precos_reais = spy_df['Close'].values
+    precos_reais = NVDA_df['Close'].values
 
 retornos_brutos_nvda = precos_reais[1:] / precos_reais[:-1] - 1
 # Remover saltos noturnos entre sessões (> 1.5% num minuto) para isolar o day trading intradiário
@@ -439,8 +439,8 @@ amplitude_media_1m = np.mean(magnitudes_reais)
 p_critico_teorico = 0.5 + (friccao_empirica / (2 * amplitude_media_1m))
 concluir_calculo("3.13")
 
-# 3.14. Espectro Multiescala Empírico no S&P 500 (Fiedor, 2014)
-iniciar_calculo("3.14", "entropia multiescala simbólica e limiar p* no SPY")
+# 3.14. Espectro Multiescala Empírico no NVIDIA (Fiedor, 2014)
+iniciar_calculo("3.14", "entropia multiescala simbólica e limiar p* no NVDA")
 # Filtrar saltos noturnos (> 0.25% num minuto) para isolar a microestrutura intradiária pura
 retornos_intraday_1m = retornos_reais[np.abs(retornos_reais) < 0.0025]
 precos_intraday = S0 * np.exp(np.insert(np.cumsum(retornos_intraday_1m), 0, 0.0))
@@ -892,7 +892,7 @@ def gerar_grafico_16():
     print("      -> Exportados como '16a_demonio_derrota.png' e '16b_quebra_ergodicidade.png'.\n")
 
 
-# Gráfico 17: Espectro Multiescala Empírico no S&P 500 (Fiedor, 2014)
+# Gráfico 17: Espectro Multiescala Empírico no NVIDIA (Fiedor, 2014)
 def gerar_grafico_17():
     print("[18/18] A gerar Gráfico 17 (Entropia Multiescala e Limiar Crítico p*)...")
     fig, ax1 = plt.subplots(figsize=(10, 6))
@@ -939,7 +939,7 @@ def gerar_graficos():
     #gerar_grafico_10()
     #gerar_grafico_11()
     #gerar_grafico_12()
-    gerar_grafico_13()
+    #gerar_grafico_13()
     gerar_grafico_14()
     gerar_grafico_15()
     gerar_grafico_16()

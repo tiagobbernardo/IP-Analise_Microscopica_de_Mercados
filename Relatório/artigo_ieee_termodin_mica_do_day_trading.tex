@@ -181,47 +181,54 @@ Nos dados empíricos intradiários da \texttt{NVDA} a $1\text{ minuto}$, (\ref{e
 \end{figure}
 
 \subsection{Espectro Multiescala Simbólico}
-Em conformidade com a metodologia de entropia multiescala de Fiedor~\cite{fiedor2014}, discretizaram-se os retornos intradiários da \texttt{NVDA} numa sequência simbólica $X_t \in \{1,\dots,K\}$ de $K = 4$ estados quantílicos equiprováveis para escalas $\Delta t \in [1, 60]\text{ minutos}$. A taxa de entropia condicional de primeira ordem normalizada,
+Seguindo Fiedor~\cite{fiedor2014}, codificaram-se os retornos intradiários da \texttt{NVDA} numa sequência simbólica $X_t\in\{1,\dots,K\}$, com $K=4$ quantis equiprováveis ($\Delta t\in[1,60]\text{ min}$). A entropia condicional normalizada é
 \begin{equation}
 \frac{h(\Delta t)}{H_{\max}} = \frac{\mathcal{H}(X_t \mid X_{t-1})}{\log_2 K} = \frac{\mathcal{H}(X_t, X_{t-1}) - \mathcal{H}(X_{t-1})}{\log_2 K},
 \label{eq:entropia_simbolica}
 \end{equation}
-onde $\mathcal{H}(\cdot)$ designa a entropia de Shannon e $H_{\max} = \log_2 K$, permite cruzar a imprevisibilidade estrutural e a barreira de fricção $p^{\ast}(\Delta t)$ (Fig.~\ref{fig:17_multiescala}). Na Secção~III-B, a inclusão de retornos entre sessões contíguas eleva $\mathbb{E}[\lvert r_{1\text{min}} \rvert]$ para $\approx 0.120\%$ ($p^{\ast} = 66.6\%$); ao restringir estritamente a janela aos incrementos puramente intradiários ($\Delta t = 1\text{ min}$), a amplitude média residual desce para $\mathbb{E}[\lvert r_{1\text{min}} \rvert] \approx 0.089\%$, elevando o limiar puramente intradiário para $p^{\ast} \approx 72.5\%$, com entropia praticamente máxima ($h/H_{\max} \approx 0.995$, ausência de memória explorável de ordem $1$). A \texttt{NVDA} mantém entropia elevada ($h/H_{\max} > 0.96$) até escalas de $30\text{ minutos}$, descendo apenas para $h/H_{\max} \approx 0.95$ (com $p^{\ast} \approx 52.6\%$) no horizonte de $60\text{ minutos}$.
+onde $\mathcal{H}$ é a entropia de Shannon e $H_{\max}=\log_2K$; a Fig.~\ref{fig:17_multiescala} compara $h/H_{\max}$ com $p^{\ast}(\Delta t)$. Na \texttt{NVDA}, incluindo sessões, $\mathbb{E}[\lvert r_{1\text{min}}\rvert]\approx0.120\%$ e $p^{\ast}=66.6\%$; só intradiários, $0.089\%$, $72.5\%$ e $h/H_{\max}\approx0.995$ (sem memória explorável de ordem $1$). A entropia excede $0.96$ até $30$ min; aos $60$ min, é $0.95$ ($p^{\ast}\approx52.6\%$).
 
-\begin{figure}[!t]
+\begin{figure}[!b]
 \centering
-\includegraphics[width=0.88\columnwidth]{../Gráficos/17_espectro_multiescala_NVDA.png}
-\caption{Espectro multiescala empírico da \texttt{NVDA}: acoplamento entre a precisão crítica exigida $p^{\ast}(\Delta t)$ e a taxa de entropia condicional simbólica $h(\Delta t)/H_{\max}$.}
+\includegraphics[width=0.78\columnwidth]{../Gráficos/17_espectro_multiescala_NVDA.png}
+\caption{Espectro multiescala da \texttt{NVDA}: entropia condicional e limiar de acerto $p^{\ast}(\Delta t)$.}
 \label{fig:17_multiescala}
 \end{figure}
 
+\FloatBarrier
 \section{Dinâmica Coletiva de Agentes: Modelo de Ising 2D de Bornholdt}
-Para testar se tendências endógenas geradas por comportamento de manada permitem contornar a dissipação de Landauer, modelou-se o mercado como um reticulado bidimensional periódico de dimensão $70 \times 70$ ($N = 4900$ agentes), evoluído ao longo de $1000$ passos de Monte Carlo segundo a formulação de Bornholdt~\cite{bornholdt2001,patricio2026}. Cada agente assume uma posição de compra ou venda $S_{i,j} \in \{-1, +1\}$, atualizada assincronamente ($30\%$ dos agentes por passo) segundo a dinâmica térmica de Glauber:
+Simulou-se o modelo de Bornholdt~\cite{bornholdt2001,patricio2026} numa rede periódica $70\times70$ ($N=4900$) por $1000$ passos, com spins $S_{i,j}\in\{-1,+1\}$ atualizados assincronamente ($30\%$ por passo) via Glauber. Todos os agentes iniciam com $C_{i,j}(0)=E_0=1000$:
 \begin{equation}
 P(S_{i,j} \to +1) = \frac{1}{1 + \exp\left(-2\beta h_{i,j}\right)},
 \label{eq:glauber}
 \end{equation}
-onde $\beta = 0.54$ representa o inverso da temperatura do mercado (próximo do ponto crítico de Onsager $\beta_c \approx 0.4407$). O campo local resulta da imitação dos quatro vizinhos ($J = 1.0$) e da aversão global a bolhas extremas ($\alpha = 10.0$):
+com $\beta = 0.54$ próximo do ponto crítico de Onsager ($\beta_c \approx 0.4407$). O campo local combina imitação dos quatro vizinhos ($J = 1.0$) e aversão global a bolhas ($\alpha = 10.0$):
 \begin{equation}
 h_{i,j}(t) = J \sum_{\langle k,l \rangle} S_{k,l}(t) - \alpha S_{i,j}(t)\,\lvert M_t \rvert,
 \label{eq:campo_bornholdt}
 \end{equation}
-sendo $M_t = \frac{1}{N}\sum S_{i,j}(t)$ a magnetização líquida. Sem deriva fundamental externa ($\mu = 0$), o retorno $r_t$ depende do fluxo líquido de ordens $\Delta M_t = M_t - M_{t-1}$ e de ruído branco gaussiano $\varepsilon_t \sim \mathcal{N}(0,1)$ ($\kappa = 1.15$, $\sigma_{\text{exo}} = 0.004$):
+sendo $M_t = \frac{1}{N}\sum S_{i,j}(t)$ a magnetização. Sem deriva ($\mu = 0$), o retorno depende de $\Delta M_t = M_t - M_{t-1}$ e de $\varepsilon_t \sim \mathcal{N}(0,1)$ ($\kappa = 1.15$, $\sigma_{\text{exo}} = 0.004$):
 \begin{equation}
 r_t = \kappa \Delta M_t + \sigma_{\text{exo}}\varepsilon_t.
 \label{eq:retorno_ising}
 \end{equation}
 
-Conforme ilustrado na Fig.~\ref{fig:15a_ising_preco}, a nucleação de aglomerados locais produz ciclos endógenos de expansão especulativa e correção abrupta entre $144$ e $177$ unidades, sem deriva estrutural. Sob exposição alavancada $L_{\text{Ising}} = 3\times$, cada agente atualiza o seu capital $C_{i,j}(t)$ numa câmara de compensação fechada de soma nula ponderada pelo capital (descontando o retorno médio ponderado $\bar{r}_t$ antes das comissões~\cite{yakovenko2009}), sujeita à fricção dinâmica $\gamma(t) = \gamma_0(1 + 3\lvert M_t \rvert)$ ($\gamma_0 = 0.03\%$) apenas quando inverte a posição ($\Delta S_{i,j}(t) \neq 0$):
+A nucleação de aglomerados gera ciclos entre $144$ e $177$ unidades (Fig.~\ref{fig:15a_ising_preco}). Adota-se $L_{\text{Ising}}=3\times$, que mantém o fator de capital positivo se $\rho_{i,j}(t+1)>-1/3$; como o ruído gaussiano é ilimitado, a simulação trunca a zero saldos não positivos. A câmara de soma nula ponderada pelo capital~\cite{yakovenko2009} subtrai $\bar r_{t+1}$; a fricção $\gamma(t)=\gamma_0(1+3\lvert M_t\rvert)$ ($\gamma_0=0.03\%$) só incide na inversão:
 \begin{equation}
-C_{i,j}(t+1) = C_{i,j}(t)\left[1 + L_{\text{Ising}}\left(S_{i,j}(t)r_{t+1} - \bar{r}_{t+1} - \gamma(t)\,\mathbb{I}_{\Delta S_{i,j}\neq 0}\right)\right].
+\begin{aligned}
+\bar{r}_{t+1} &= r_{t+1}\,
+\frac{\sum_{i,j}C_{i,j}(t)S_{i,j}(t)}{\sum_{i,j}C_{i,j}(t)},\\
+\rho_{i,j}(t+1) &= S_{i,j}(t)r_{t+1}-\bar{r}_{t+1}
+-\gamma(t)\,\mathbb{I}_{\Delta S_{i,j}(t)\neq 0},\\
+C_{i,j}(t+1) &= C_{i,j}(t)\left[1+L_{\text{Ising}}\rho_{i,j}(t+1)\right].
+\end{aligned}
 \label{eq:capital_ising}
 \end{equation}
-A rotação de posições drena $39.9$ unidades monetárias do capital médio (de $1000$ para $960.1$) e conduz a riqueza a uma distribuição assimétrica tipo Gamma com cauda exponencial (típica de trocas conservativas multiplicativas com exposição limitada~\cite{yakovenko2009}); a moda desloca-se para abaixo do capital inicial, penalizando a maioria dos participantes (Fig.~\ref{fig:15b_ising_capital}).
+A função $\mathbb{I}_{\Delta S_{i,j}(t)\neq0}\in\{0,1\}$ vale $1$ quando o spin inverte e $0$ nos restantes passos, ativando então a fricção. Por definição de $\bar r_{t+1}$, $\sum_{i,j}C_{i,j}(t)[S_{i,j}(t)r_{t+1}-\bar r_{t+1}]=0$: o saldo agregado antes dos custos é nulo. Assim, sem truncagem por insolvência, a dissipação média de $39.9$ unidades (capital de $1000$ para $960.1$) decorre exclusivamente das comissões, não de viés direcional. A distribuição de riqueza é assimétrica, tipo Gamma, com cauda exponencial e moda abaixo de $E_0$, colocando a maioria dos agentes em perda líquida apesar das bolhas endógenas (Fig.~\ref{fig:15b_ising_capital}).
 
-\begin{figure}[!t]
+\begin{figure}[!b]
 \centering
-\includegraphics[width=0.88\columnwidth]{../Gráficos/15a_ising_preco.png}
+\includegraphics[width=0.68\columnwidth]{../Gráficos/15a_ising_preco.png}
 \caption{Trajetória do preço sintético no Modelo de Ising 2D assíncrono de Bornholdt ($70 \times 70$, $\beta = 0.54$, $\alpha = 10.0$): ciclos endógenos de bolhas especulativas e correções por efeito de manada.}
 \label{fig:15a_ising_preco}
 \end{figure}
@@ -235,7 +242,7 @@ A rotação de posições drena $39.9$ unidades monetárias do capital médio (d
 
 \FloatBarrier
 \section{Conclusão}
-A integração entre difusão fracionária, termodinâmica da informação e modelos de agentes mostra que os limites do \textit{day trading} são físicos e informacionais, não apenas comportamentais. No horizonte anual simulado, a subdifusão apresenta \textit{drawdown} médio de $-23.0\%$ e sobrevivência de $53.0\%$, contra $-5.5\%$ e $86.6\%$ na superdifusão; a reversão à média, por si só, não evita a saída precoce por barreiras. Na \texttt{NVDA}, a fricção de $0.040\%$ reduz o capital médio de $1000$ para $470.7$, e o limiar de acerto ao minuto é $66.6\%$. A análise simbólica, após excluir transições entre sessões, encontra entropia normalizada de $0.995$ e um limiar local de $72.5\%$ ao minuto, mantendo entropia superior a $0.96$ até $30$ minutos. Mesmo com acerto de $70\%$ e alavancagem $5\times$, a média do capital chega a $\approx 2150$, mas a mediana fica em $\approx 2000$ e o percentil $10\%$ cai para $\approx 900$: o crescimento médio não representa o resultado típico. Por fim, no modelo de Ising, as tendências coletivas não impedem que a fricção reduza o capital médio em $39.9$ unidades. Em conjunto, os resultados mostram que vantagem preditiva, crescimento médio ou comportamento de manada não bastam para superar custos irreversíveis e risco de ruína típica.
+A integração entre difusão fracionária, termodinâmica da informação e modelos de agentes mostra que os limites do \textit{day trading} são físicos e informacionais, não apenas comportamentais. No horizonte anual simulado, a subdifusão apresenta \textit{drawdown} médio de $-23.0\%$ e sobrevivência de $53.0\%$, contra $-5.5\%$ e $86.6\%$ na superdifusão; a reversão à média não evita a saída precoce por barreiras. Na \texttt{NVDA}, a fricção de $0.040\%$ reduz o capital médio de $1000$ para $470.7$, fixando o limiar de acerto ao minuto em $66.6\%$; excluindo transições entre sessões, a entropia normalizada atinge $0.995$ ($p^{\ast} \approx 72.5\%$) e mantém-se acima de $0.96$ até $30$ minutos. Mesmo com acerto de $70\%$ e alavancagem $5\times$, a média chega a $\approx 2150$, mas a mediana fica em $\approx 2000$ e o percentil $10\%$ cai para $\approx 900$: o crescimento médio não representa o resultado típico. No modelo de Ising, a fricção reduz o capital médio em $39.9$ unidades e a moda da riqueza fica abaixo de $E_0$, confirmando que vantagem preditiva, crescimento médio ou comportamento de manada não superam custos irreversíveis e ruína típica.
 
 \vfill
 \begin{thebibliography}{5}
