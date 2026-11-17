@@ -1,10 +1,15 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.11.15)  17 NOV 2026 17:19
+This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.11.15)  17 NOV 2026 17:39
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**./artigo_ieee_termodin_mica_do_day_trading.tex
-(artigo_ieee_termodin_mica_do_day_trading.tex
+**"c:/Users/tbinf/OneDrive/Documentos/Escola/ISEL/Introdução ao Projeto/Codespa
+ce/IP-Analise_Microscopica_de_Mercados/Relatório/artigo_ieee_termodin_mica_do_d
+ay_trading.tex"
+
+(c:/Users/tbinf/OneDrive/Documentos/Escola/ISEL/Introdução ao Projeto/Codespace
+/IP-Analise_Microscopica_de_Mercados/Relatório/artigo_ieee_termodin_mica_do_day
+_trading.tex
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-09-09>
 (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/ieeetran\IEEEtran.cls
@@ -519,14 +524,17 @@ L3 programming layer <2026-09-09>
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
  ) 
 Here is how much of TeX's memory you used:
- 7646 strings out of 402429
- 178283 string characters out of 5433152
+ 7647 strings out of 402429
+ 178656 string characters out of 5433152
  666531 words of memory out of 5000000
  36789 multiletter control sequences out of 15000+600000
  635217 words of font info for 114 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 60i,11n,65p,1361b,279s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 60i,11n,65p,1486b,279s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on artigo_ieee_termodin_mica_do_day_trading.pdf (4 pages).
