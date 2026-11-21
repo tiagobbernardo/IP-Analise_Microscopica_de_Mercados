@@ -13,6 +13,8 @@
 \usepackage{booktabs}
 \usepackage{cite}
 \usepackage{placeins}
+\usepackage{float}
+\usepackage{needspace}
 \usepackage[top=1.55cm, bottom=1.75cm, left=1.50cm, right=1.50cm]{geometry}
 
 \renewcommand{\IEEEkeywordsname}{Palavras-chave}
@@ -52,9 +54,11 @@ Instituto Superior de Engenharia de Lisboa (ISEL), Lisboa, Portugal}}
 Este artigo aplica os formalismos da Mecânica Estatística, da Termodinâmica de Não-Equilíbrio e da Teoria da Informação para demonstrar a inviabilidade física da extração sistemática de capital em operações financeiras de alta frequência (\textit{day trading}). Partindo de uma base estocástica fracionária que caracteriza a transição entre regimes difusivos e o Problema de Fuga de Kramers, a análise foca-se no limite microscópico ($\Delta t \to 0$). Utilizando simulações de Monte Carlo e séries temporais reais ao minuto da ação NVIDIA (\texttt{NVDA}), demonstra-se que a tentativa de extrair flutuações térmicas atua como um Demónio de Maxwell sujeito a uma dissipação irreversível análoga ao Princípio de Landauer. Através da termodinâmica de fluxo contínuo de informação, estabelece-se um limiar crítico de precisão preditiva ($p^{\ast} = 66.6\%$) para superar o atrito transacional, provando que mesmo agentes com vantagem informacional sofrem quebra de ergodicidade e ruína típica sob alavancagem. Por fim, um modelo de Ising bidimensional assíncrono confirma que, mesmo na presença de bolhas especulativas endógenas, a rotação de posições drena o capital coletivo para uma distribuição assimétrica tipo Gamma com cauda exponencial.
 \end{abstract}
 
+\iffalse
 \begin{IEEEkeywords}
 Econofísica, Termodinâmica da Informação, Princípio de Landauer, Demónio de Maxwell, Modelo de Ising, Difusão Fracionária.
 \end{IEEEkeywords}
+\fi
 
 \section{Introdução}
 A modelação clássica dos mercados financeiros assenta na hipótese de eficiência informacional e na representação da evolução dos preços como processos de Markov sem memória. Contudo, a análise empírica de séries financeiras revela desvios persistentes face à difusão Browniana normal, manifestados através de correlações de longo alcance, caudas pesadas e agregação de volatilidade~\cite{yakovenko2009,fiedor2014}. A Econofísica aborda estas propriedades tratando os mercados como sistemas termodinâmicos abertos fora do equilíbrio, nos quais a dinâmica macroscópica emerge da interação estocástica de um grande número de agentes.
@@ -76,7 +80,7 @@ S_t = S_0 \exp\left(\mu t - \frac{1}{2}\sigma^2 t^{2H} + \sigma W_t^H\right),
 \end{equation}
 com condição inicial $S_0 = 171.32$. Utilizando fatorização de Cholesky da matriz de covariância exata~\cite{patricio2026}, simularam-se $N = 5000$ trajetórias ao longo de $T = 1.0\text{ ano}$ ($252$ passos diários) em três regimes: subdifusão ($H = 0.25$, reversão à média com elevada fricção), difusão normal ($H = 0.50$, passeio de Markov, ilustrada na Fig.~\ref{fig:01_trajetorias}) e superdifusão ($H = 0.75$, inércia direcional).
 
-\begin{figure}[!t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.88\columnwidth]{../Gráficos/01_trajetorias_mercado.png}
 \caption{Simulação de Monte Carlo do Movimento Browniano Geométrico ($H = 0.50$): dispersão de realizações estocásticas individuais em torno da trajetória média esperada ao longo de $T = 1.0\text{ ano}$.}
@@ -90,21 +94,21 @@ a t^{\ast} = \sigma (t^{\ast})^H \implies t^{\ast} = \left(\frac{\sigma}{a}\righ
 \end{equation}
 Conforme evidenciado na Fig.~\ref{fig:06_sinal_ruido} (onde a curva de deriva efetiva $a t$ é identificada na legenda por $\mu t$), para horizontes inferiores a $t^{\ast}$ ($1.5\text{ anos}$ na subdifusão, $1.8\text{ anos}$ no regime normal e $3.4\text{ anos}$ na superdifusão), a dinâmica é integralmente dominada pelo ruído estocástico.
 
-\begin{figure}[!t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.88\columnwidth]{../Gráficos/06_sinal_vs_ruido.png}
 \caption{Análise em escala log-log da magnitude do sinal advectivo face ao ruído fracionário e respetivos tempos críticos $t^{\ast}$ nos três regimes de Hurst.}
 \label{fig:06_sinal_ruido}
 \end{figure}
 
-\begin{figure}[!t]
+Adicionalmente, a imposição de fronteiras absorventes de lucro ($1.30\,S_0$) e perda ($0.80\,S_0$) configura um Problema de Fuga de Kramers~\cite{patricio2026}. A Fig.~\ref{fig:08_kramers} e a Tabela~\ref{tab:regimes_macro} sintetizam o Paradoxo do Atrito Subdifusivo: embora a subdifusão restrinja desvios de longo prazo, a sua forte anticorrelação de lag-1 ($-0.29$) gera oscilações bruscas de alta frequência que maximizam a queda máxima (\textit{drawdown} médio de $-23.0\%$) e expulsam $47.0\%$ das partículas antes que a advecção consiga afastá-las da barreira inferior.
+
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.88\columnwidth]{../Gráficos/08_fuga_kramers.png}
 \caption{Distribuição dos tempos de primeira passagem no Problema de Fuga de Kramers para barreiras absorventes assimétricas ($+30\%$ e $-20\%$).}
 \label{fig:08_kramers}
 \end{figure}
-
-Adicionalmente, a imposição de fronteiras absorventes de lucro ($1.30\,S_0$) e perda ($0.80\,S_0$) configura um Problema de Fuga de Kramers~\cite{patricio2026}. A Fig.~\ref{fig:08_kramers} e a Tabela~\ref{tab:regimes_macro} sintetizam o Paradoxo do Atrito Subdifusivo: embora a subdifusão restrinja desvios de longo prazo, a sua forte anticorrelação de lag-1 ($-0.29$) gera oscilações bruscas de alta frequência que maximizam a queda máxima (\textit{drawdown} médio de $-23.0\%$) e expulsam $47.0\%$ das partículas antes que a advecção consiga afastá-las da barreira inferior.
 
 \begin{table}[!t]
 \caption{Métricas Macroscópicas nos Três Regimes ($N = 5000$, $T = 1.0\text{ ano}$)}
@@ -143,20 +147,22 @@ C_{t+\Delta t} = C_t \left[1 + L\left(R_t - \gamma_L\right)\right].
 
 Simulando um ensamble de $5000$ agentes dotados de capital inicial $E_0 = 1000$ ($L = 1$) durante uma sessão sintética de $390\text{ minutos}$ com fricção $\gamma_L = 0.015\%$ (Fig.~\ref{fig:13_landauer_sint}) e validando o mesmo ensamble sobre os minutos intradiários reais da ação NVIDIA (\texttt{NVDA}, após filtragem de saltos de abertura superiores a $1.5\%$) com atrito transacional realista de $0.040\%$ (Fig.~\ref{fig:14_landauer_nvda}), observa-se a drenagem severa da energia média do ensamble: na \texttt{NVDA}, o maior atrito de execução de ações individuais amplifica a dissipação de Landauer e destrói $529.3$ unidades monetárias em média (reduzindo o capital médio de $1000$ para $470.7$).
 
-\begin{figure}[!t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.88\columnwidth]{../Gráficos/13_termodinamica_day_trading.png}
 \caption{Distribuição final do capital do ensamble ($E_0 = 1000$) numa sessão sintética de alta frequência ao minuto ($390\text{ passos}$, $\gamma_L = 0.015\%$).}
 \label{fig:13_landauer_sint}
 \end{figure}
 
-\begin{figure}[!t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.88\columnwidth]{../Gráficos/14_prova_empirica_NVDA.png}
 \caption{Validação empírica da dissipação termodinâmica utilizando microestados intradiários reais ao minuto da ação NVIDIA (\texttt{NVDA}, $\gamma_L = 0.040\%$, dissipação média de $529.3$).}
 \label{fig:14_landauer_nvda}
 \end{figure}
 
+\FloatBarrier
+\Needspace{5\baselineskip}
 \subsection{Limite de Informação Contínua e Quebra de Ergodicidade}
 Para responder à objeção de que um Demónio de Maxwell genuíno possui vantagem preditiva ($p > 0.50$), recorre-se à termodinâmica de fluxo contínuo de informação formulada por Horowitz e Esposito~\cite{horowitz2014}. O trabalho líquido extraível de um processo estocástico sob retroalimentação contínua é limitado pela taxa de informação mútua adquirida menos a dissipação mínima de Landauer. Num intervalo $\Delta t$, um agente que acerte o sinal do retorno do ativo $r_{\Delta t}$ com probabilidade $p$ obtém um ganho bruto esperado por unidade nocional de $(2p - 1)\mathbb{E}[\lvert r_{\Delta t} \rvert]$. Como tanto o retorno como a fricção $\gamma_L$ incidem sobre a exposição nocional $L\,C_t$ em (\ref{eq:capital_landauer}), o fator $L$ cancela-se na condição de equilíbrio líquido, exigindo que a precisão preditiva exceda o limiar crítico invariante $p^{\ast}(\Delta t)$:
 \begin{equation}
@@ -166,14 +172,15 @@ Para responder à objeção de que um Demónio de Maxwell genuíno possui vantag
 
 Nos dados empíricos intradiários da \texttt{NVDA} a $1\text{ minuto}$, (\ref{eq:limiar_critico_p}) fixa a barreira crítica em $p^{\ast} = 66.6\%$. Simulando agentes sob alavancagem regulada para contratos por diferença sobre ações individuais (CFD, $L = 5\times$) para níveis de clarividência $p \in \{0.50, 0.55, 0.62, 0.70\}$ em escala logarítmica (Fig.~\ref{fig:16a_demonio_derrota}), verifica-se que todos os operadores abaixo do limiar sofrem decaimento exponencial: agentes ao acaso ($p = 50\%$) caem para $\approx 25$, e operadores com elevada vantagem preditiva ($p = 55\%$ e $p = 62\%$) colapsam para $\approx 75$ e $\approx 360$, respetivamente. Além disso, mesmo acima do limiar crítico para $p = 70\%$ (Fig.~\ref{fig:16b_quebra_ergodicidade}), o arrasto geométrico da variância da taxa de crescimento logarítmico ($\frac{1}{2}L^2\sigma_{\text{hf}}^2 t$, onde $\sigma_{\text{hf}}^2$ é a variância dos retornos intradiários) induz quebra de ergodicidade: a média do ensamble ascende a $\approx 2150$, enquanto a mediana (trajetória típica) fica penalizada em $\approx 2000$ e o percentil $10\%$ cai abaixo do capital inicial ($\approx 900 < E_0$) durante períodos de turbulência.
 
-\begin{figure}[!t]
+\newpage
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.88\columnwidth]{../Gráficos/16a_demonio_derrota.png}
 \caption{Prova empírica na NVIDIA (\texttt{NVDA}) sob alavancagem CFD $5:1$ (escala logarítmica): decaimento exponencial de agentes com vantagem informacional abaixo do limiar crítico $p^{\ast} = 66.6\%$.}
 \label{fig:16a_demonio_derrota}
 \end{figure}
 
-\begin{figure}[!t]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.88\columnwidth]{../Gráficos/16b_quebra_ergodicidade.png}
 \caption{Quebra de ergodicidade na \texttt{NVDA} para $p = 70\%$ (CFD $5:1$): divergência entre a média do ensamble e a trajetória mediana típica, com o percentil $10\%$ a incorrer em perdas líquidas.}
@@ -188,9 +195,9 @@ Seguindo Fiedor~\cite{fiedor2014}, codificaram-se os retornos intradiários da \
 \end{equation}
 onde $\mathcal{H}$ é a entropia de Shannon e $H_{\max}=\log_2K$; a Fig.~\ref{fig:17_multiescala} compara $h/H_{\max}$ com $p^{\ast}(\Delta t)$. Na \texttt{NVDA}, incluindo sessões, $\mathbb{E}[\lvert r_{1\text{min}}\rvert]\approx0.120\%$ e $p^{\ast}=66.6\%$; só intradiários, $0.089\%$, $72.5\%$ e $h/H_{\max}\approx0.995$ (sem memória explorável de ordem $1$). A entropia excede $0.96$ até $30$ min; aos $60$ min, é $0.95$ ($p^{\ast}\approx52.6\%$).
 
-\begin{figure}[!b]
+\begin{figure}[H]
 \centering
-\includegraphics[width=0.78\columnwidth]{../Gráficos/17_espectro_multiescala_NVDA.png}
+\includegraphics[width=0.88\columnwidth]{../Gráficos/17_espectro_multiescala_NVDA.png}
 \caption{Espectro multiescala da \texttt{NVDA}: entropia condicional e limiar de acerto $p^{\ast}(\Delta t)$.}
 \label{fig:17_multiescala}
 \end{figure}
@@ -218,9 +225,9 @@ A nucleação de aglomerados gera ciclos entre $144$ e $177$ unidades (Fig.~\ref
 \begin{aligned}
 \bar{r}_{t+1} &= r_{t+1}\,
 \frac{\sum_{i,j}C_{i,j}(t)S_{i,j}(t)}{\sum_{i,j}C_{i,j}(t)},\\
+C_{i,j}(t+1) &= C_{i,j}(t)\left[1+L_{\text{Ising}}\rho_{i,j}(t+1)\right],\\
 \rho_{i,j}(t+1) &= S_{i,j}(t)r_{t+1}-\bar{r}_{t+1}
--\gamma(t)\,\mathbb{I}_{\Delta S_{i,j}(t)\neq 0},\\
-C_{i,j}(t+1) &= C_{i,j}(t)\left[1+L_{\text{Ising}}\rho_{i,j}(t+1)\right].
+-\gamma(t)\,\mathbb{I}_{\Delta S_{i,j}(t)\neq 0}.
 \end{aligned}
 \label{eq:capital_ising}
 \end{equation}
