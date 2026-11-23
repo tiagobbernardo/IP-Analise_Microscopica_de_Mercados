@@ -1,15 +1,10 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.11.15)  21 NOV 2026 18:46
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.15)  23 NOV 2026 18:12
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**"c:/Users/tbinf/OneDrive/Documentos/Escola/ISEL/Introdução ao Projeto/Codespa
-ce/IP-Analise_Microscopica_de_Mercados/Relatório/artigo_ieee_termodin_mica_do_d
-ay_trading.tex"
-
-(c:/Users/tbinf/OneDrive/Documentos/Escola/ISEL/Introdução ao Projeto/Codespace
-/IP-Analise_Microscopica_de_Mercados/Relatório/artigo_ieee_termodin_mica_do_day
-_trading.tex
+**"c:/Users/tbinf/OneDrive/Documentos/Escola/ISEL/Introdução ao Projeto/Codespace/IP-Analise_Microscopica_de_Mercados/Relatório/artigo_ieee_termodin_mica_do_day_trading.tex"
+(c:/Users/tbinf/OneDrive/Documentos/Escola/ISEL/Introdução ao Projeto/Codespace/IP-Analise_Microscopica_de_Mercados/Relatório/artigo_ieee_termodin_mica_do_day_trading.tex
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-09-09>
 (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/ieeetran\IEEEtran.cls
@@ -19,38 +14,62 @@ Document Class: IEEEtran 2015/08/26 V1.8b by Michael Shell
 \@IEEEtrantmpdimenA=\dimen150
 \@IEEEtrantmpdimenB=\dimen151
 \@IEEEtrantmpdimenC=\dimen152
-\@IEEEtrantmpcountA=\count273
-\@IEEEtrantmpcountB=\count274
-\@IEEEtrantmpcountC=\count275
+\@IEEEtrantmpcountA=\count276
+\@IEEEtrantmpcountB=\count277
+\@IEEEtrantmpcountC=\count278
 \@IEEEtrantmptoksA=\toks17
-LaTeX Font Info:    Trying to load font information for TU+ptm on input line 50
-3.
-LaTeX Font Info:    No file TUptm.fd. on input line 503.
-
-LaTeX Font Warning: Font shape `TU/ptm/m/n' undefined
-(Font)              using `TU/lmr/m/n' instead on input line 503.
-
+LaTeX Font Info:    Trying to load font information for OT1+ptm on input line 503.
+(C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ot1ptm.fd
+File: ot1ptm.fd 2001/06/04 font definitions for OT1/ptm.
+)
 -- Using 8.5in x 11in (letter) paper.
--- Using DVI output.
+-- Using PDF output.
 \@IEEEnormalsizeunitybaselineskip=\dimen153
 -- This is a 10 point document.
-LaTeX Encoding Info:    Redeclaring text command \textunderscore (encoding ?) o
-n input line 937.
+LaTeX Encoding Info:    Redeclaring text command \textunderscore (encoding ?) on input line 937.
 \CLASSINFOnormalsizebaselineskip=\dimen154
 \CLASSINFOnormalsizeunitybaselineskip=\dimen155
 \IEEEnormaljot=\dimen156
-
-LaTeX Font Warning: Font shape `TU/ptm/bx/n' undefined
-(Font)              using `TU/ptm/m/n' instead on input line 1090.
-
-
-LaTeX Font Warning: Font shape `TU/ptm/m/it' undefined
-(Font)              using `TU/ptm/m/n' instead on input line 1090.
-
-
-LaTeX Font Warning: Font shape `TU/ptm/bx/it' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 1090.
-
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <5> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <5> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <7> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <8> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <8> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <9> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <9> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <10> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <11> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <11> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <12> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <12> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <17> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <17> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <20> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <20> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <24> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <24> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
 \IEEEquantizedlength=\dimen157
 \IEEEquantizedlengthdiff=\dimen158
 \IEEEquantizedtextheightdiff=\dimen159
@@ -63,80 +82,54 @@ LaTeX Font Warning: Font shape `TU/ptm/bx/it' undefined
 \IEEEiednormlabelsep=\dimen166
 \IEEEiedmathlabelsep=\dimen167
 \IEEEiedtopsep=\skip49
-\c@section=\count276
-\c@subsection=\count277
-\c@subsubsection=\count278
-\c@paragraph=\count279
-\c@IEEEsubequation=\count280
+\c@section=\count279
+\c@subsection=\count280
+\c@subsubsection=\count281
+\c@paragraph=\count282
+\c@IEEEsubequation=\count283
 \abovecaptionskip=\skip50
 \belowcaptionskip=\skip51
-\c@figure=\count281
-\c@table=\count282
-\@IEEEeqnnumcols=\count283
-\@IEEEeqncolcnt=\count284
-\@IEEEsubeqnnumrollback=\count285
+\c@figure=\count284
+\c@table=\count285
+\@IEEEeqnnumcols=\count286
+\@IEEEeqncolcnt=\count287
+\@IEEEsubeqnnumrollback=\count288
 \@IEEEquantizeheightA=\dimen168
 \@IEEEquantizeheightB=\dimen169
 \@IEEEquantizeheightC=\dimen170
 \@IEEEquantizeprevdepth=\dimen171
-\@IEEEquantizemultiple=\count286
+\@IEEEquantizemultiple=\count289
 \@IEEEquantizeboxA=\box53
 \@IEEEtmpitemindent=\dimen172
 \IEEEPARstartletwidth=\dimen173
-\c@IEEEbiography=\count287
+\c@IEEEbiography=\count290
 \@IEEEtranrubishbin=\box54
 ) (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty
 Package: iftex 2024/12/12 v1.0g TeX engine tests
-)
-(C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/fontspec\fontspec.sty
-Package: fontspec 2026/08/11 v2.9h Font selection for XeLaTeX and LuaLaTeX
-
-(C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/fontspec\fontspec-xetex
-.sty
-Package: fontspec-xetex 2026/08/11 v2.9h Font selection for XeLaTeX and LuaLaTe
-X
-\l__fontspec_script_int=\count288
-\l__fontspec_language_int=\count289
-\l__fontspec_strnum_int=\count290
-\l__fontspec_tmp_int=\count291
-\l__fontspec_tmpa_int=\count292
-\l__fontspec_tmpb_int=\count293
-\l__fontspec_tmpc_int=\count294
-\l__fontspec_em_int=\count295
-\l__fontspec_emdef_int=\count296
-\l__fontspec_strong_int=\count297
-\l__fontspec_strongdef_int=\count298
-\l__fontspec_tmpa_dim=\dimen174
-\l__fontspec_tmpb_dim=\dimen175
-\l__fontspec_tmpc_dim=\dimen176
- (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
+) (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/base\inputenc.sty
+Package: inputenc 2024/02/08 v1.3d Input encoding file
+\inpenc@prehook=\toks18
+\inpenc@posthook=\toks19
+) (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
 Package: fontenc 2026-07-31 v2.2a Standard LaTeX package
-)
-(C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/fontspec\fontspec.cfg))
-) (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/generic/babel\babel.sty
-Package: babel 2026/10/29 v26.15 The multilingual framework for LuaLaTeX, pdfLa
-TeX and XeLaTeX
-\babel@savecnt=\count299
-LaTeX Encoding Info:    Redeclaring text command \ij (encoding OT1) on input li
-ne 2100.
-LaTeX Encoding Info:    Redeclaring text command \IJ (encoding OT1) on input li
-ne 2102.
-LaTeX Encoding Info:    Redeclaring text command \ij (encoding T1) on input lin
-e 2104.
-LaTeX Encoding Info:    Redeclaring text command \IJ (encoding T1) on input lin
-e 2105.
-LaTeX Encoding Info:    Ignoring declaration for text command \ij (encoding ?) 
-on input line 2106.
-LaTeX Encoding Info:    Ignoring declaration for text command \IJ (encoding ?) 
-on input line 2108.
-LaTeX Encoding Info:    Ignoring declaration for text command \SS (encoding ?) 
-on input line 2133.
-\U@D=\dimen177
+LaTeX Font Info:    Trying to load font information for T1+ptm on input line 116.
+ (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1ptm.fd
+File: t1ptm.fd 2001/06/04 font definitions for T1/ptm.
+)) (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/generic/babel\babel.sty
+Package: babel 2026/10/29 v26.15 The multilingual framework for LuaLaTeX, pdfLaTeX and XeLaTeX
+\babel@savecnt=\count291
+LaTeX Encoding Info:    Redeclaring text command \ij (encoding OT1) on input line 2100.
+LaTeX Encoding Info:    Redeclaring text command \IJ (encoding OT1) on input line 2102.
+LaTeX Encoding Info:    Redeclaring text command \ij (encoding T1) on input line 2104.
+LaTeX Encoding Info:    Redeclaring text command \IJ (encoding T1) on input line 2105.
+LaTeX Encoding Info:    Ignoring declaration for text command \ij (encoding ?) on input line 2106.
+LaTeX Encoding Info:    Ignoring declaration for text command \IJ (encoding ?) on input line 2108.
+LaTeX Encoding Info:    Ignoring declaration for text command \SS (encoding ?) on input line 2133.
+\U@D=\dimen174
 \l@unhyphenated=\language79
-
-(C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/generic/babel\xebabel.def)
+ (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/generic/babel\txtbabel.def)
 \bbl@readstream=\read2
-\bbl@dirlevel=\count300
+\bbl@dirlevel=\count292
 Package babel Info: Configuration files are deprecated, as
 (babel)             they can break document portability.
 (babel)             Reported on input line 4350.
@@ -145,18 +138,11 @@ Package babel Info: Configuration files are deprecated, as
 * Local config file bblopts.cfg used
 *
 (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/arabi\bblopts.cfg
-File: bblopts.cfg 2005/09/08 v0.1 add Arabic and Farsi to "declared" options of
- babel
-)
-(C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/generic/babel/locale/en\babel
--english.tex)
-(C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/generic/babel/locale/pt\babel
--portuguese.tex)
+File: bblopts.cfg 2005/09/08 v0.1 add Arabic and Farsi to "declared" options of babel
+) (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/generic/babel/locale/en\babel-english.tex) (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/generic/babel/locale/pt\babel-portuguese.tex)
 Package babel Info: Importing font and identification data for 'english'
 (babel)             from babel-en.ini. Reported on input line 4478.
-
-(C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/babel-english\english.l
-df
+ (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/babel-english\english.ldf
 Language: english 2017/06/06 v3.3r English support from the babel system
 Package babel Info: Hyphen rules for 'canadian' set to \l@english
 (babel)             (\language0). Reported on input line 102.
@@ -167,40 +153,34 @@ Package babel Info: Hyphen rules for 'newzealand' set to \l@ukenglish
 )
 Package babel Info: Importing font and identification data for 'portuguese'
 (babel)             from babel-pt.ini. Reported on input line 4478.
-
-(C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/babel-portuges\portugue
-se.ldf
+ (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/babel-portuges\portuguese.ldf
 Language: portuges 2026/01/24 v1.2u Portuguese support from the babel system
 Package babel Info: Making " an active character on input line 132.
-))
-(C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
+)) (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
 Package: amsmath 2026-08-26 v2.18e AMS math features
 \@mathmargin=\skip52
 
 For additional information on amsmath, use the `?' option.
 (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
 Package: amstext 2026/06/26 v2.01 AMS text
-
-(C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty
+ (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty
 File: amsgen.sty 1999/11/30 v2.0 generic functions
-\@emptytoks=\toks18
-\ex@=\dimen178
-))
-(C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty
+\@emptytoks=\toks20
+\ex@=\dimen175
+)) (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty
 Package: amsbsy 1999/11/29 v1.2d Bold Symbols
-\pmbraise@=\dimen179
-)
-(C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty
+\pmbraise@=\dimen176
+) (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty
 Package: amsopn 2022/04/08 v2.04 operator names
 )
-\inf@bad=\count301
+\inf@bad=\count293
 LaTeX Info: Redefining \frac on input line 233.
-\uproot@=\count302
-\leftroot@=\count303
+\uproot@=\count294
+\leftroot@=\count295
 LaTeX Info: Redefining \overline on input line 370.
 LaTeX Info: Redefining \colon on input line 381.
-\classnum@=\count304
-\DOTSCASE@=\count305
+\classnum@=\count296
+\DOTSCASE@=\count297
 LaTeX Info: Redefining \ldots on input line 467.
 LaTeX Info: Redefining \dots on input line 470.
 LaTeX Info: Redefining \cdots on input line 591.
@@ -210,140 +190,120 @@ LaTeX Info: Redefining \big on input line 693.
 LaTeX Info: Redefining \Big on input line 694.
 LaTeX Info: Redefining \bigg on input line 695.
 LaTeX Info: Redefining \Bigg on input line 696.
-\big@size=\dimen180
+\big@size=\dimen177
 LaTeX Font Info:    Redeclaring font encoding OML on input line 714.
 LaTeX Font Info:    Redeclaring font encoding OMS on input line 715.
-\macc@depth=\count306
+\macc@depth=\count298
 LaTeX Info: Redefining \bmod on input line 876.
 LaTeX Info: Redefining \pmod on input line 881.
 LaTeX Info: Redefining \smash on input line 911.
 LaTeX Info: Redefining \relbar on input line 941.
 LaTeX Info: Redefining \Relbar on input line 942.
-\c@MaxMatrixCols=\count307
+\c@MaxMatrixCols=\count299
 \dotsspace@=\muskip17
-\c@parentequation=\count308
-\dspbrk@lvl=\count309
-\tag@help=\toks19
-\row@=\count310
-\column@=\count311
-\maxfields@=\count312
-\andhelp@=\toks20
-\eqnshift@=\dimen181
-\alignsep@=\dimen182
-\tagshift@=\dimen183
-\tagwidth@=\dimen184
-\totwidth@=\dimen185
-\lineht@=\dimen186
-\@envbody=\toks21
+\c@parentequation=\count300
+\dspbrk@lvl=\count301
+\tag@help=\toks21
+\row@=\count302
+\column@=\count303
+\maxfields@=\count304
+\andhelp@=\toks22
+\eqnshift@=\dimen178
+\alignsep@=\dimen179
+\tagshift@=\dimen180
+\tagwidth@=\dimen181
+\totwidth@=\dimen182
+\lineht@=\dimen183
+\@envbody=\toks23
 \multlinegap=\skip53
 \multlinetaggap=\skip54
-\mathdisplay@stack=\toks22
+\mathdisplay@stack=\toks24
 LaTeX Info: Redefining \[ on input line 2937.
 LaTeX Info: Redefining \] on input line 2938.
-)
-(C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb.sty
+) (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb.sty
 Package: amssymb 2013/01/14 v3.01 AMS font symbols
-
-(C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty
+ (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty
 Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
 \symAMSa=\mathgroup4
 \symAMSb=\mathgroup5
 LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
 LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 (Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
-)) (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.st
-y
+)) (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
 Package: graphicx 2026-06-26 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
-
-(C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty
+ (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty
 Package: keyval 2026-06-01 v1.15 key=value parser (DPC)
-\KV@toks@=\toks23
-)
-(C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
+\KV@toks@=\toks25
+) (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
 Package: graphics 2026-05-17 v1.4h Standard LaTeX Graphics (DPC,SPQR)
-
-(C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty
+ (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty
 Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
-)
-(C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.c
-fg
+) (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.cfg
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
-Package graphics Info: Driver file: xetex.def on input line 106.
-
-(C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\xetex.def
-File: xetex.def 2025/11/01 v5.0p Graphics/color driver for xetex
+Package graphics Info: Driver file: pdftex.def on input line 106.
+ (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def
+File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
 ))
-\Gin@req@height=\dimen187
-\Gin@req@width=\dimen188
-)
-(C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty
+\Gin@req@height=\dimen184
+\Gin@req@width=\dimen185
+) (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
-\heavyrulewidth=\dimen189
-\lightrulewidth=\dimen190
-\cmidrulewidth=\dimen191
-\belowrulesep=\dimen192
-\belowbottomsep=\dimen193
-\aboverulesep=\dimen194
-\abovetopsep=\dimen195
-\cmidrulesep=\dimen196
-\cmidrulekern=\dimen197
-\defaultaddspace=\dimen198
-\@cmidla=\count313
-\@cmidlb=\count314
-\@aboverulesep=\dimen199
-\@belowrulesep=\dimen256
-\@thisruleclass=\count315
-\@lastruleclass=\count316
-\@thisrulewidth=\dimen257
-)
-(C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/cite\cite.sty
+\heavyrulewidth=\dimen186
+\lightrulewidth=\dimen187
+\cmidrulewidth=\dimen188
+\belowrulesep=\dimen189
+\belowbottomsep=\dimen190
+\aboverulesep=\dimen191
+\abovetopsep=\dimen192
+\cmidrulesep=\dimen193
+\cmidrulekern=\dimen194
+\defaultaddspace=\dimen195
+\@cmidla=\count305
+\@cmidlb=\count306
+\@aboverulesep=\dimen196
+\@belowrulesep=\dimen197
+\@thisruleclass=\count307
+\@lastruleclass=\count308
+\@thisrulewidth=\dimen198
+) (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/cite\cite.sty
 LaTeX Info: Redefining \cite on input line 302.
 LaTeX Info: Redefining \nocite on input line 332.
 Package: cite 2015/02/27  v 5.5
-)
-(C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/placeins\placeins.sty
+) (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/placeins\placeins.sty
 Package: placeins 2005/04/18  v 2.2
-)
-(C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/float\float.sty
+) (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/float\float.sty
 Package: float 2001/11/08 v1.3d Float enhancements (AL)
-\c@float@type=\count317
-\float@exts=\toks24
+\c@float@type=\count309
+\float@exts=\toks26
 \float@box=\box57
-\@float@everytoks=\toks25
+\@float@everytoks=\toks27
 \@floatcapt=\box58
-)
-(C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/needspace\needspace.sty
+) (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/needspace\needspace.sty
 Package: needspace 2026/10/13 v1.3f reserve vertical space
 ) (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.sty
 Package: geometry 2026/03/07 v6.0 Page Geometry
-(C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
+ (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
 Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
 )
-\Gm@cnth=\count318
-\Gm@cntv=\count319
-\c@Gm@tempcnt=\count320
-\Gm@bindingoffset=\dimen258
-\Gm@wd@mp=\dimen259
-\Gm@odd@mp=\dimen260
-\Gm@even@mp=\dimen261
-\Gm@layoutwidth=\dimen262
-\Gm@layoutheight=\dimen263
-\Gm@layouthoffset=\dimen264
-\Gm@layoutvoffset=\dimen265
-\Gm@dimlist=\toks26
-
-(C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cfg))
-
-(C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/l3kernel\l3backend-xete
-x.def
-File: l3backend-xetex.def 2026-09-09 L3 backend support: XeTeX
-\g__graphics_track_int=\count321
-\g__pdfannot_backend_int=\count322
-\g__pdfannot_backend_link_int=\count323
+\Gm@cnth=\count310
+\Gm@cntv=\count311
+\c@Gm@tempcnt=\count312
+\Gm@bindingoffset=\dimen199
+\Gm@wd@mp=\dimen256
+\Gm@odd@mp=\dimen257
+\Gm@even@mp=\dimen258
+\Gm@layoutwidth=\dimen259
+\Gm@layoutheight=\dimen260
+\Gm@layouthoffset=\dimen261
+\Gm@layoutvoffset=\dimen262
+\Gm@dimlist=\toks28
+ (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cfg)) (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/l3kernel\l3backend-pdftex.def
+File: l3backend-pdftex.def 2026-09-09 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count313
 ) (artigo_ieee_termodin_mica_do_day_trading.aux
 Package babel Info: 'portuguese' activates 'portuges' shorthands.
-(babel)             Reported on input line 10.
+(babel)             Reported on input line 9.
 )
 \openout1 = `artigo_ieee_termodin_mica_do_day_trading.aux'.
 
@@ -357,75 +317,35 @@ LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 42.
 LaTeX Font Info:    ... okay on input line 42.
 LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 42.
 LaTeX Font Info:    ... okay on input line 42.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 42.
-LaTeX Font Info:    ... okay on input line 42.
 LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 42.
 LaTeX Font Info:    ... okay on input line 42.
 LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 42.
 LaTeX Font Info:    ... okay on input line 42.
 
 -- Lines per column: 58 (approximate, difference = 5.07582pt).
-
-Package fontspec Info: 
-(fontspec)             Adjusting the maths setup (use [no-math] to avoid
-(fontspec)             this).
-
-\symlegacymaths=\mathgroup6
-LaTeX Font Info:    Overwriting symbol font `legacymaths' in version `bold'
-(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 42.
-LaTeX Font Info:    Redeclaring math accent \acute on input line 42.
-LaTeX Font Info:    Redeclaring math accent \grave on input line 42.
-LaTeX Font Info:    Redeclaring math accent \ddot on input line 42.
-LaTeX Font Info:    Redeclaring math accent \tilde on input line 42.
-LaTeX Font Info:    Redeclaring math accent \bar on input line 42.
-LaTeX Font Info:    Redeclaring math accent \breve on input line 42.
-LaTeX Font Info:    Redeclaring math accent \check on input line 42.
-LaTeX Font Info:    Redeclaring math accent \hat on input line 42.
-LaTeX Font Info:    Redeclaring math accent \dot on input line 42.
-LaTeX Font Info:    Redeclaring math accent \mathring on input line 42.
-LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 42.
-LaTeX Font Info:    Redeclaring math symbol \Delta on input line 42.
-LaTeX Font Info:    Redeclaring math symbol \Theta on input line 42.
-LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 42.
-LaTeX Font Info:    Redeclaring math symbol \Xi on input line 42.
-LaTeX Font Info:    Redeclaring math symbol \Pi on input line 42.
-LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 42.
-LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 42.
-LaTeX Font Info:    Redeclaring math symbol \Phi on input line 42.
-LaTeX Font Info:    Redeclaring math symbol \Psi on input line 42.
-LaTeX Font Info:    Redeclaring math symbol \Omega on input line 42.
-LaTeX Font Info:    Redeclaring math symbol \mathdollar on input line 42.
-LaTeX Font Info:    Redeclaring symbol font `operators' on input line 42.
-LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `normal' on input line 42.
-LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/cmr/m/n --> TU/lmr/m/n on input line 42.
-LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `bold' on input line 42.
-LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/cmr/bx/n --> TU/lmr/m/n on input line 42.
-LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  TU/lmr/m/n --> TU/lmr/m/n on input line 42.
-LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
-(Font)                  OT1/cmr/m/it --> TU/lmr/m/it on input line 42.
-LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
-(Font)                  OT1/cmr/bx/n --> TU/lmr/b/n on input line 42.
-LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/cmss/m/n --> TU/lmss/m/n on input line 42.
-LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 42.
-LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  TU/lmr/m/n --> TU/lmr/b/n on input line 42.
-LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  OT1/cmr/bx/it --> TU/lmr/b/it on input line 42.
-LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/cmss/bx/n --> TU/lmss/b/n on input line 42.
-LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/cmtt/m/n --> TU/lmtt/b/n on input line 42.
+(C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count314
+\scratchdimen=\dimen263
+\scratchbox=\box59
+\nofMPsegments=\count315
+\nofMParguments=\count316
+\everyMPshowfont=\toks29
+\MPscratchCnt=\count317
+\MPscratchDim=\dimen264
+\MPnumerator=\count318
+\makeMPintoPDFobject=\count319
+\everyMPtoPDFconversion=\toks30
+) (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
+ (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
+))
 *geometry* driver: auto-detecting
-*geometry* detected driver: xetex
+*geometry* detected driver: pdftex
 *geometry* verbose mode - [ preamble ] result:
-* driver: xetex
+* driver: pdftex
 * paper: <default>
 * layout: <same size as paper>
 * layoutoffset:(h,v)=(0.0pt,0.0pt)
@@ -438,11 +358,11 @@ LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
 * \textheight=701.07582pt
 * \oddsidemargin=-29.59087pt
 * \evensidemargin=-29.59087pt
-* \topmargin=-58.79776pt
+* \topmargin=-58.73575pt
 * \headheight=12.0pt
-* \headsep=18.62962pt
+* \headsep=18.56761pt
 * \topskip=12.0pt
-* \footskip=40.55286pt
+* \footskip=40.5821pt
 * \marginparwidth=20.0pt
 * \marginparsep=10.0pt
 * \columnsep=12.0pt
@@ -458,58 +378,77 @@ LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
 
 Package babel Info: Main language set to 'portuguese'.
 LaTeX Font Info:    Trying to load font information for U+msa on input line 54.
-
 (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
 LaTeX Font Info:    Trying to load font information for U+msb on input line 54.
-
-
-(C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
+ (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <9> not available
-(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 54.
-File: ../Gráficos/01_trajetorias_mercado.png Graphic file (type bmp)
-<../Gráficos/01_trajetorias_mercado.png>
+LaTeX Font Info:    Trying to load font information for T1+pcr on input line 54.
+ (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1pcr.fd
+File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
+)
+<../Gráficos/01_trajetorias_mercado.png, id=1, 688.2513pt x 410.7345pt>
+File: ../Gráficos/01_trajetorias_mercado.png Graphic file (type png)
+<use ../Gráficos/01_trajetorias_mercado.png>
+Package pdftex.def Info: ../Gráficos/01_trajetorias_mercado.png  used on input line 85.
+(pdftex.def)             Requested size: 227.45341pt x 135.73708pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 90--91
-[]\TU/ptm/bx/it/10 Definindo a magnitude do sinal efetivo como
- []
+Underfull \vbox (badness 1043) has occurred while \output is active []
 
-
-Underfull \hbox (badness 3138) in paragraph at lines 90--91
-[]$\TU/ptm/bx/it/10 , o instante em que a força advectiva
- []
-
-File: ../Gráficos/06_sinal_vs_ruido.png Graphic file (type bmp)
-<../Gráficos/06_sinal_vs_ruido.png>
-[1
+ [1{C:/Users/tbinf/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}
 
 
-]
-File: ../Gráficos/08_fuga_kramers.png Graphic file (type bmp)
-<../Gráficos/08_fuga_kramers.png>
+ <../Gráficos/01_trajetorias_mercado.png>]
+<../Gráficos/06_sinal_vs_ruido.png, id=28, 646.8165pt x 413.6253pt>
+File: ../Gráficos/06_sinal_vs_ruido.png Graphic file (type png)
+<use ../Gráficos/06_sinal_vs_ruido.png>
+Package pdftex.def Info: ../Gráficos/06_sinal_vs_ruido.png  used on input line 99.
+(pdftex.def)             Requested size: 227.45341pt x 145.44633pt.
+<../Gráficos/08_fuga_kramers.png, id=29, 685.1196pt x 410.7345pt>
+File: ../Gráficos/08_fuga_kramers.png Graphic file (type png)
+<use ../Gráficos/08_fuga_kramers.png>
+Package pdftex.def Info: ../Gráficos/08_fuga_kramers.png  used on input line 108.
+(pdftex.def)             Requested size: 227.45341pt x 136.35754pt.
+<../Gráficos/13_termodinamica_day_trading.png, id=30, 710.655pt x 410.2527pt>
+File: ../Gráficos/13_termodinamica_day_trading.png Graphic file (type png)
+<use ../Gráficos/13_termodinamica_day_trading.png>
+Package pdftex.def Info: ../Gráficos/13_termodinamica_day_trading.png  used on input line 152.
+(pdftex.def)             Requested size: 258.46837pt x 149.21202pt.
+<../Gráficos/14_prova_empirica_NVDA.png, id=31, 746.79pt x 410.7345pt>
+File: ../Gráficos/14_prova_empirica_NVDA.png Graphic file (type png)
+<use ../Gráficos/14_prova_empirica_NVDA.png>
+Package pdftex.def Info: ../Gráficos/14_prova_empirica_NVDA.png  used on input line 159.
+(pdftex.def)             Requested size: 258.46837pt x 142.1548pt.
+ [2 <../Gráficos/06_sinal_vs_ruido.png> <../Gráficos/08_fuga_kramers.png> <../Gráficos/13_termodinamica_day_trading.png>]
+<../Gráficos/16a_demonio_derrota.png, id=44, 644.4075pt x 414.348pt>
+File: ../Gráficos/16a_demonio_derrota.png Graphic file (type png)
+<use ../Gráficos/16a_demonio_derrota.png>
+Package pdftex.def Info: ../Gráficos/16a_demonio_derrota.png  used on input line 178.
+(pdftex.def)             Requested size: 227.45341pt x 146.25052pt.
+<../Gráficos/16b_quebra_ergodicidade.png, id=45, 724.6272pt x 411.4572pt>
+File: ../Gráficos/16b_quebra_ergodicidade.png Graphic file (type png)
+<use ../Gráficos/16b_quebra_ergodicidade.png>
+Package pdftex.def Info: ../Gráficos/16b_quebra_ergodicidade.png  used on input line 185.
+(pdftex.def)             Requested size: 242.96089pt x 137.95358pt.
+<../Gráficos/17_espectro_multiescala_NVDA.png, id=46, 737.8767pt x 426.1521pt>
+File: ../Gráficos/17_espectro_multiescala_NVDA.png Graphic file (type png)
+<use ../Gráficos/17_espectro_multiescala_NVDA.png>
+Package pdftex.def Info: ../Gráficos/17_espectro_multiescala_NVDA.png  used on input line 200.
+(pdftex.def)             Requested size: 227.45341pt x 131.36449pt.
+ [3 <../Gráficos/14_prova_empirica_NVDA.png> <../Gráficos/16a_demonio_derrota.png> <../Gráficos/16b_quebra_ergodicidade.png> <../Gráficos/17_espectro_multiescala_NVDA.png>]
+<../Gráficos/15a_ising_preco.png, id=54, 625.3764pt x 411.4572pt>
+File: ../Gráficos/15a_ising_preco.png Graphic file (type png)
+<use ../Gráficos/15a_ising_preco.png>
+Package pdftex.def Info: ../Gráficos/15a_ising_preco.png  used on input line 238.
+(pdftex.def)             Requested size: 209.35873pt x 137.7464pt.
+<../Gráficos/15b_ising_capital.png, id=55, 652.839pt x 410.7345pt>
+File: ../Gráficos/15b_ising_capital.png Graphic file (type png)
+<use ../Gráficos/15b_ising_capital.png>
+Package pdftex.def Info: ../Gráficos/15b_ising_capital.png  used on input line 245.
+(pdftex.def)             Requested size: 227.45341pt x 143.10115pt.
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-File: ../Gráficos/13_termodinamica_day_trading.png Graphic file (type bmp)
-<../Gráficos/13_termodinamica_day_trading.png>
-File: ../Gráficos/14_prova_empirica_NVDA.png Graphic file (type bmp)
-<../Gráficos/14_prova_empirica_NVDA.png>
- [2]
-[3]
-File: ../Gráficos/16a_demonio_derrota.png Graphic file (type bmp)
-<../Gráficos/16a_demonio_derrota.png>
-File: ../Gráficos/16b_quebra_ergodicidade.png Graphic file (type bmp)
-<../Gráficos/16b_quebra_ergodicidade.png>
-File: ../Gráficos/17_espectro_multiescala_NVDA.png Graphic file (type bmp)
-<../Gráficos/17_espectro_multiescala_NVDA.png>
-File: ../Gráficos/15a_ising_preco.png Graphic file (type bmp)
-<../Gráficos/15a_ising_preco.png>
-File: ../Gráficos/15b_ising_capital.png Graphic file (type bmp)
-<../Gráficos/15b_ising_capital.png>
- [4]
 
 ** Conference Paper **
 Before submitting the final camera ready copy, remember to:
@@ -521,28 +460,28 @@ Before submitting the final camera ready copy, remember to:
  uses only Type 1 fonts and that every step in the generation
  process uses the appropriate paper size.
 
-[5
-
-] (artigo_ieee_termodin_mica_do_day_trading.aux)
+[4 <../Gráficos/15a_ising_preco.png> <../Gráficos/15b_ising_capital.png>] (artigo_ieee_termodin_mica_do_day_trading.aux)
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-09-09>
  ***********
 
 
-LaTeX Font Warning: Some font shapes were not available, defaults substituted.
-
-
 LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 
  ) 
 Here is how much of TeX's memory you used:
- 7740 strings out of 402429
- 180160 string characters out of 5433152
- 669233 words of memory out of 5000000
- 36876 multiletter control sequences out of 15000+600000
- 635217 words of font info for 114 fonts, out of 8000000 for 9000
- 1348 hyphenation exceptions out of 8191
- 60i,11n,65p,1486b,285s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 6068 strings out of 467310
+ 105821 string characters out of 5402813
+ 539631 words of memory out of 5000000
+ 35407 multiletter control sequences out of 15000+600000
+ 755252 words of font info for 168 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 57i,11n,65p,1545b,285s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi5.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi6.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi9.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr5.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr9.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy5.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy6.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy9.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrb8a.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrr8a.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
+Output written on artigo_ieee_termodin_mica_do_day_trading.pdf (4 pages, 4475344 bytes).
+PDF statistics:
+ 167 PDF objects out of 1000 (max. 8388607)
+ 0 named destinations out of 1000 (max. 500000)
+ 51 words of extra memory for PDF output out of 10000 (max. 10000000)
 
-Output written on artigo_ieee_termodin_mica_do_day_trading.pdf (5 pages).

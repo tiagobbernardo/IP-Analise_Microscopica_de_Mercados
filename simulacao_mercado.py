@@ -638,11 +638,11 @@ def gerar_grafico_08():
     plt.figure(figsize=(10, 6))
 
     plt.hist(fuga_sub, bins=50, density=True, histtype='step', lw=2.5, color=claro, 
-             label=f'Subdifusão (Presas no poço: {surv_sub:.1f}%)')
+    label=f'Subdifusão (Presas no poço: {surv_sub:.1f}%)')
     plt.hist(fuga_norm, bins=50, density=True, histtype='step', lw=2.5, color=base, 
-             label=f'Normal (Presas no poço: {surv_norm:.1f}%)')
+    label=f'Normal (Presas no poço: {surv_norm:.1f}%)')
     plt.hist(fuga_sup, bins=50, density=True, histtype='step', lw=2.5, color=escuro, 
-             label=f'Superdifusão (Presas no poço: {surv_sup:.1f}%)')
+    label=f'Superdifusão (Presas no poço: {surv_sup:.1f}%)')
 
     plt.axvline(medias_fuga[0], color=claro, linestyle=':', alpha=0.8)
     plt.axvline(medias_fuga[1], color=base, linestyle=':', alpha=0.8)
