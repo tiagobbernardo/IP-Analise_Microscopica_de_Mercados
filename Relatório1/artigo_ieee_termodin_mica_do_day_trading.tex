@@ -68,7 +68,7 @@ O presente trabalho investiga os limites físicos impostos às estratégias de n
 Para testar a viabilidade termodinâmica desta operação, o estudo articula uma síntese macroscópica de difusão fracionária (Secção~II) com três provas microscópicas centrais: a dissipação irreversível análoga ao Princípio de Landauer em dados reais da ação NVIDIA (\texttt{NVDA}) e a quebra de ergodicidade de agentes clarividentes (Secção~III), e a emergência de bolhas especulativas e relaxação estatística da riqueza num reticulado de Ising bidimensional (Secção~IV).
 
 \section{Enquadramento Macroscópico: Difusão Fracionária e Fuga de Kramers}
-Para estabelecer a linha de base termodinâmica num ativo representativo do mercado agregado, modela-se a evolução do preço $S_t$ através de uma Equação Diferencial Estocástica de Langevin generalizada pelo Movimento Browniano Fracionário (fBM)~\cite{patricio2026}:
+Para estabelecer a linha de base termodinâmica num ativo representativo do mercado agregado, modela-se a evolução do preço $S_t$ através de uma Equação Diferencial Estocástica de Langevin generalizada pelo Movimento Browniano Fracionário (fBM):
 \begin{equation}
 dS_t = \mu S_t\,dt + \sigma S_t\,dW_t^H,
 \label{eq:langevin_fbm}
@@ -78,7 +78,7 @@ onde $\mu = 0.111338\text{ ano}^{-1}$ é o coeficiente de advecção (\textit{dr
 S_t = S_0 \exp\left(\mu t - \frac{1}{2}\sigma^2 t^{2H} + \sigma W_t^H\right),
 \label{eq:solucao_fbm}
 \end{equation}
-com condição inicial $S_0 = 171.32$. Utilizando fatorização de Cholesky da matriz de covariância exata~\cite{patricio2026}, simularam-se $N = 5000$ trajetórias ao longo de $T = 1.0\text{ ano}$ ($252$ passos diários) em três regimes: subdifusão ($H = 0.25$, reversão à média com elevada fricção), difusão normal ($H = 0.50$, passeio de Markov, ilustrada na Fig.~\ref{fig:01_trajetorias}) e superdifusão ($H = 0.75$, inércia direcional).
+com condição inicial $S_0 = 171.32$. Utilizando fatorização de Cholesky da matriz de covariância exata, simularam-se $N=5000$ trajetórias de Monte Carlo ~\cite{patricio2026} ao longo de $T = 1.0\text{ ano}$ ($252$ passos diários) em três regimes: subdifusão ($H = 0.25$, reversão à média com elevada fricção), difusão normal ($H = 0.50$, passeio de Markov, ilustrada na Fig.~\ref{fig:01_trajetorias}) e superdifusão ($H = 0.75$, inércia direcional).
 
 \begin{figure}[htbp]
 \centering
@@ -101,7 +101,7 @@ Conforme evidenciado na Fig.~\ref{fig:06_sinal_ruido} (onde a curva de deriva ef
 \label{fig:06_sinal_ruido}
 \end{figure}
 
-Adicionalmente, a imposição de fronteiras absorventes de lucro ($1.30\,S_0$) e perda ($0.80\,S_0$) configura um Problema de Fuga de Kramers~\cite{patricio2026}. A Fig.~\ref{fig:08_kramers} e a Tabela~\ref{tab:regimes_macro} sintetizam o Paradoxo do Atrito Subdifusivo: embora a subdifusão restrinja desvios de longo prazo, a sua forte anticorrelação de lag-1 ($-0.29$) gera oscilações bruscas de alta frequência que maximizam a queda máxima (\textit{drawdown} médio de $-23.0\%$) e expulsam $47.0\%$ das partículas antes que a advecção consiga afastá-las da barreira inferior.
+Adicionalmente, a imposição de fronteiras absorventes de lucro ($1.30\,S_0$) e perda ($0.80\,S_0$) configura um Problema de Fuga de Kramers. A Fig.~\ref{fig:08_kramers} e a Tabela~\ref{tab:regimes_macro} sintetizam o Paradoxo do Atrito Subdifusivo: embora a subdifusão restrinja desvios de longo prazo, a sua forte anticorrelação de lag-1 ($-0.29$) gera oscilações bruscas de alta frequência que maximizam a queda máxima (\textit{drawdown} médio de $-23.0\%$) e expulsam $47.0\%$ das partículas antes que a advecção consiga afastá-las da barreira inferior.
 
 \begin{figure}[htbp]
 \centering
@@ -255,19 +255,19 @@ A integração entre difusão fracionária, termodinâmica da informação e mod
 \begin{thebibliography}{5}
 
 \bibitem{yakovenko2009}
-V. M. Yakovenko and J. B. Rosser, ``Colloquium: Statistical mechanics of money, wealth, and income,'' \textit{Rev. Mod. Phys.}, vol. 81, no. 4, pp. 1703--1725, Dec. 2009.
+V.~M. Yakovenko and J.~B. Rosser, Jr., ``Colloquium: Statistical mechanics of money, wealth, and income,'' \emph{Rev. Mod. Phys.}, vol.~81, no.~4, pp.~1703--1725, Dec. 2009.
 
 \bibitem{fiedor2014}
-P. Fiedor, ``Frequency effects on predictability of stock returns,'' in \textit{Proc. IEEE Conf. Comput. Intell. Financial Eng. Econ. (CIFEr)}, London, U.K., Mar. 2014, pp. 257--264.
+P.~Fiedor, ``Frequency effects on predictability of stock returns,'' in \emph{Proc. IEEE Conf. Comput. Intell. Financial Eng. Econ. (CIFEr)}, London, U.K., Mar. 2014, pp.~247--254.
 
 \bibitem{horowitz2014}
-J. M. Horowitz and M. Esposito, ``Thermodynamics with continuous information flow,'' \textit{Phys. Rev. X}, vol. 4, no. 3, p. 031015, Jul. 2014.
+J.~M. Horowitz and M.~Esposito, ``Thermodynamics with continuous information flow,'' \emph{Phys. Rev. X}, vol.~4, no.~3, p.~031015, Jul. 2014.
 
 \bibitem{bornholdt2001}
-S. Bornholdt, ``Expectation bubbles in a spin model of markets: A rough guide to volatility,'' \textit{Int. J. Mod. Phys. C}, vol. 12, no. 5, pp. 667--674, Aug. 2001.
+S.~Bornholdt, ``Expectation bubbles in a spin model of markets: Intermittency from frustration across scales,'' \emph{Int. J. Mod. Phys. C}, vol.~12, no.~5, pp.~667--674, Aug. 2001.
 
 \bibitem{patricio2026}
-P. Patrício, \textit{Física Estatística Computacional} (Apontamentos da UC, não publicado). Lisboa, Portugal: Instituto Superior de Engenharia de Lisboa (ISEL), 2026.
+P.~Patrício, \emph{Física Estatística Computacional} (Apontamentos da UC, não publicado). Lisboa, Portugal: Instituto Superior de Engenharia de Lisboa (ISEL), 2026.
 
 \end{thebibliography}
 

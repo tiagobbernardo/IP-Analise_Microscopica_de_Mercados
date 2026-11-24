@@ -7,8 +7,8 @@ from scipy.stats import entropy
 os.makedirs('Gráficos', exist_ok=True)
 
 plt.rcParams.update({
-    "axes.titlesize": 21.6,
-    "axes.labelsize": 16,
+    "axes.titlesize": 18,
+    "axes.labelsize": 14,
     "xtick.labelsize": 12,
     "ytick.labelsize": 12,
     "legend.fontsize": 12,
@@ -267,30 +267,31 @@ _, ent_sup = entropia_temporal(precos_sup)
 concluir_calculo("3.9")
 
 # 3.10. Termodinâmica do Day Trading (Alta Frequência e Fricção de Landauer)
-iniciar_calculo("3.10", "simulação de day trading e fricção de Landauer")
-# Simulamos 1 dia de trading ao minuto para os mesmos N_simulacoes agentes
-minutos_dia = 390 # 6.5 horas de mercado
-dt_hf = 1 / (252 * minutos_dia)
+iniciar_calculo("3.10", "simulação de day trading e fricção de Landauer (5 dias úteis)")
+minutos_dia = 390               # 6.5 horas de sessão regular por dia útil
+dias_hf = 5                     # Horizonte alinhado de 5 dias úteis (1 semana)
+minutos_simulacao = dias_hf * minutos_dia  # 1950 minutos
+dt_hf = 1 / (252 * minutos_dia) # Passo temporal de 1 minuto expresso em anos
 capital_inicial = 1000.0
-friccao_transacao = 0.00015  # 0.015% por trade (Custo termodinâmico irreversível)
+friccao_transacao = 0.00015     # 0.015% por trade (Custo termodinâmico irreversível)
 
-Z_hf = rng.standard_normal((minutos_dia, N_simulacoes))
-precos_hf = np.zeros((minutos_dia, N_simulacoes))
+Z_hf = rng.standard_normal((minutos_simulacao, N_simulacoes))
+precos_hf = np.zeros((minutos_simulacao, N_simulacoes))
 precos_hf[0] = S0
 
 # Evolução do Preço a 1 minuto (O Drift colapsa perante o ruído térmico)
-for t in range(1, minutos_dia):
+for t in range(1, minutos_simulacao):
     precos_hf[t] = precos_hf[t-1] * np.exp((mu - 0.5 * sigma**2) * dt_hf + sigma * np.sqrt(dt_hf) * Z_hf[t])
 
 retornos_hf = precos_hf[1:] / precos_hf[:-1] - 1
 capital_agentes = np.full(N_simulacoes, capital_inicial)
 
 # O Demónio tenta extrair valor do ruído (taxa de acerto de 50% num mercado eficiente)
-acertos = rng.choice([-1, 1], size=(minutos_dia - 1, N_simulacoes))
+acertos = rng.choice([-1, 1], size=(minutos_simulacao - 1, N_simulacoes))
 pnl_trades = acertos * np.abs(retornos_hf)
 
 # Evolução do capital: PnL do ruído subtraído da fricção termodinâmica
-for t in range(minutos_dia - 1):
+for t in range(minutos_simulacao - 1):
     capital_agentes = capital_agentes * (1 + pnl_trades[t] - friccao_transacao)
 
 # Variáveis preparadas para o Gráfico 13
@@ -299,18 +300,41 @@ media_capital_final = np.mean(capital_agentes)
 dissipacao_total = capital_inicial - media_capital_final
 concluir_calculo("3.10")
 
-# 3.11. Prova Empírica com Dados Reais (NVIDIA - NVDA a 1 Minuto)
-import yfinance as yf
+# 3.11. Prova Empírica com Dados Reais (NVIDIA - NVDA a 1 Minuto, 5 Dias Úteis)
 import pandas as pd
 
-iniciar_calculo("3.11", "prova empírica com dados reais (NVDA a 1 minuto)")
+iniciar_calculo("3.11", "prova empírica com dados reais (NVDA a 1 minuto - 5 dias úteis)")
 
-NVDA_df = yf.download('NVDA', period='5d', interval='1m', progress=False)
+ficheiro_csv = os.path.join(os.path.dirname(os.path.abspath(__file__)), "nvda_5d_estavel.csv")
 
-if isinstance(NVDA_df.columns, pd.MultiIndex):
-    precos_reais = NVDA_df['Close'].squeeze().values
-else:
-    precos_reais = NVDA_df['Close'].values
+if not os.path.exists(ficheiro_csv):
+    raise FileNotFoundError(
+        f"Ficheiro CSV da amostra NVDA não encontrado: {ficheiro_csv}"
+    )
+
+dados_nvda = pd.read_csv(ficheiro_csv)
+if "Close" not in dados_nvda.columns:
+    raise ValueError(f"O ficheiro CSV deve conter uma coluna 'Close': {ficheiro_csv}")
+
+precos_reais = pd.to_numeric(dados_nvda["Close"], errors="coerce").dropna().to_numpy(dtype=float)
+precos_reais = precos_reais[np.isfinite(precos_reais) & (precos_reais > 0)]
+if len(precos_reais) < 2:
+    raise ValueError("O CSV da NVDA deve conter pelo menos dois valores válidos de fecho.")
+
+# Alternativa comentada para renovar a amostra diretamente pela API:
+# import yfinance as yf
+# NVDA_df = yf.download(
+#     "NVDA",
+#     start="2026-11-02",
+#     end="2026-11-07",
+#     interval="1m",
+#     progress=False,
+# )
+# if isinstance(NVDA_df.columns, pd.MultiIndex):
+#     precos_reais = NVDA_df["Close"].squeeze().dropna().to_numpy(dtype=float)
+# else:
+#     precos_reais = NVDA_df["Close"].dropna().to_numpy(dtype=float)
+# pd.DataFrame({"Close": precos_reais}).to_csv(ficheiro_csv, index=False)
 
 retornos_brutos_nvda = precos_reais[1:] / precos_reais[:-1] - 1
 # Remover saltos noturnos entre sessões (> 1.5% num minuto) para isolar o day trading intradiário
@@ -408,7 +432,7 @@ concluir_calculo("3.12")
 
 # 3.13. O Demónio de Maxwell Clarividente & Quebra de Ergodicidade (Horowitz-Esposito)
 iniciar_calculo("3.13", "demónio de Maxwell com vantagem informacional e ergodicidade")
-niveis_clarividencia = [0.50, 0.55, 0.62, 0.70]
+niveis_clarividencia = [0.50, 0.60, 0.70, 0.75]
 alavancagem_cfd = 5.0   # Alavancagem regulada típica para CFDs sobre ações individuais (5:1)
 trajetorias_media_demonio = {}
 trajetorias_mediana_demonio = {}
@@ -584,29 +608,25 @@ def gerar_grafico_06():
     print("[7/14] A gerar Gráfico 6 (Colapso Termodinâmico: Sinal vs Ruído)...")
     plt.figure(figsize=(10, 6))
 
-    plt.plot(t_anos_array, magnitude_sinal, color=negro, lw=2.5, label=r'Sinal Advectivo ($\mu t$)')
-    plt.plot(t_anos_array, ruido_sub, color=claro, lw=2.5, linestyle='--', label=r'Ruído Subdifusivo ($\sigma t^{0.25}$)')
-    plt.plot(t_anos_array, ruido_norm, color=base, lw=2.5, linestyle='--', label=r'Ruído Normal ($\sigma t^{0.50}$)')
-    plt.plot(t_anos_array, ruido_sup, color=escuro, lw=2.5, linestyle='--', label=r'Ruído Superdifusivo ($\sigma t^{0.75}$)')
+    plt.plot(t_anos_array, magnitude_sinal, color=negro, lw=2.5, label=r'Sinal Advectivo Efetivo ($a\,t$)')
+    plt.plot(t_anos_array, ruido_norm, color=base, lw=2.5, linestyle='--', label=r'Ruído Difusivo ($\sigma \sqrt{t}$)')
 
     plt.xscale('log')
     plt.yscale('log')
     plt.xlim(left=t_anos_array[0] * 0.5, right=t_anos_array[-1] * 1.5)
 
-    for cor, nome, dev_x, alt_y, t_critico in tempos_criticos:
-        mag_critica = magnitude_drift * t_critico
-    
-        plt.scatter(t_critico, mag_critica, color=cor, s=30, edgecolor='darkslategray', zorder=5, alpha=0.8)
-        plt.axvline(t_critico, color=cor, linestyle=':', alpha=0.8)
-    
-        plt.text(t_critico * dev_x, mag_critica * alt_y, f'$t^*$ {nome}: {t_critico:.1f} Anos', 
-                 color=cor, weight='bold', rotation=90, va='top')
+    t_critico = (sigma / magnitude_drift)**2
+    mag_critica = magnitude_drift * t_critico
+    plt.scatter(t_critico, mag_critica, color=escuro, s=45, edgecolor=negro, zorder=5)
+    plt.axvline(t_critico, color=escuro, linestyle=':', lw=1.8)
+    plt.text(t_critico * 1.18, mag_critica * 0.12, f'$t^* \\approx {t_critico:.1f}$ Anos',
+             color=escuro, weight='bold', rotation=90, va='top', fontsize=11)
 
-    plt.title('Colapso Termodinâmico do Day Trading: Sinal vs Ruído')
+    plt.title('Colapso Termodinâmico do Day Trading: Sinal vs. Ruído')
     plt.xlabel('Horizonte Temporal (Escala Logarítmica de Anos)')
     plt.ylabel('Magnitude da Força no Preço')
     plt.legend(loc='upper left')
-    plt.grid(alpha=0.2, which='both')
+    plt.grid(alpha=0.25, which='both')
     plt.savefig('Gráficos/06_sinal_vs_ruido.png', dpi=300, bbox_inches='tight')
     plt.close()
     print("      -> Exportado como '06_sinal_vs_ruido.png'.\n")
@@ -868,8 +888,8 @@ def gerar_grafico_16():
     plt.savefig('Gráficos/16a_demonio_derrota.png', dpi=300, bbox_inches='tight')
     plt.close()
 
-    # 16b: Quebra de Ergodicidade para um Demónio acima do Limiar (p = 70%)
-    p_destaque = 0.70
+    # 16b: Quebra de Ergodicidade para um Demónio acima do Limiar (p = 75%)
+    p_destaque = 0.75
     plt.figure(figsize=(10, 6))
     plt.plot(tempo_min, trajetorias_media_demonio[p_destaque], color=escuro, lw=2.5,
              label=rf'Média do Ensamble ($p={p_destaque*100:.0f}\%$)')
@@ -939,9 +959,9 @@ def gerar_graficos():
     #gerar_grafico_10()
     #gerar_grafico_11()
     #gerar_grafico_12()
-    #gerar_grafico_13()
+    gerar_grafico_13()
     gerar_grafico_14()
-    gerar_grafico_15()
+    #gerar_grafico_15()
     gerar_grafico_16()
     gerar_grafico_17()
     pass
