@@ -174,7 +174,7 @@ O script `simulacao_mercado.py` separa os cálculos analíticos (Secção 3 do c
 14. `14_prova_empirica_NVDA.png` *(Fig. 4 do artigo)*: Dissipação empírica de Landauer na ação `NVDA` ao minuto ($\gamma_L = 0.040\%$, dissipação média de $522.7$).
 15. `15a_ising_preco.png` *(Fig. 8 do artigo)*: Série temporal do preço sintético gerado por *spins* no modelo de Ising 2D de Bornholdt ($70 \times 70$).
 16. `15b_ising_capital.png` *(Fig. 9 do artigo)*: Distribuição final de capital no modelo de Ising 2D ($L_{\text{Ising}} = 3\times$, $\gamma_0 = 0.03\%$), convergindo para um perfil tipo Gamma com dissipação média de $71.1$.
-17. `16a_demonio_derrota.png` *(Fig. 5 do artigo)*: Evolução do capital mediano na `NVDA` sob alavancagem CFD ($5:1$) para $p \in \{50\%, 60\%, 70\%, 75\%\}$ face ao limiar $p^{\ast} = 71.3\%$.
+17. `16a_demonio_derrota.png` *(Fig. 5 do artigo)*: Evolução do capital mediano na `NVDA` sob alavancagem CFD ($5:1$) para $p$ de 50%, 60%, 70% e 75%, face ao limiar $p^{\ast}$ de 71.3%.
 18. `16b_quebra_ergodicidade.png` *(Fig. 6 do artigo)*: Quebra de ergodicidade na `NVDA` para $p = 75\%$ (CFD $5:1$), confrontando média do *ensemble* ($\approx 1\,880$), mediana ($\approx 1\,830$) e banda $10\%\text{–}90\%$.
 19. `17_espectro_multiescala_NVDA.png` *(Fig. 7 do artigo)*: Espectro multiescala da `NVDA` ($1\text{ a }60\text{ min}$), confrontando a taxa de entropia simbólica $h(\Delta t)/H_{\max}$ ($K = 4$) com o limiar crítico $p^{\ast}(\Delta t)$.
 
