@@ -1,10 +1,10 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.15)  25 NOV 2026 13:54
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.15)  25 NOV 2026 14:05
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**"c:/Users/tbinf/OneDrive/Documentos/Escola/ISEL/Introdução ao Projeto/Codespace/IP-Analise_Microscopica_de_Mercados/relatorio2/relatorio2.tex"
-(c:/Users/tbinf/OneDrive/Documentos/Escola/ISEL/Introdução ao Projeto/Codespace/IP-Analise_Microscopica_de_Mercados/relatorio2/relatorio2.tex
+**"c:/Users/tbinf/OneDrive/Documentos/Escola/ISEL/Introdução ao Projeto/Codespace/IP-Analise_Microscopica_de_Mercados/artigo/Termodinamica_do_DayTrading.tex"
+(c:/Users/tbinf/OneDrive/Documentos/Escola/ISEL/Introdução ao Projeto/Codespace/IP-Analise_Microscopica_de_Mercados/artigo/Termodinamica_do_DayTrading.tex
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-09-09>
 (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/ieeetran\IEEEtran.cls
@@ -264,11 +264,9 @@ Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 ) (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/l3kernel\l3backend-pdftex.def
 File: l3backend-pdftex.def 2026-09-09 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count306
-) (relatorio2.aux
-Package babel Info: 'portuguese' activates 'portuges' shorthands.
-(babel)             Reported on input line 14.
 )
-\openout1 = `relatorio2.aux'.
+No file Termodinamica_do_DayTrading.aux.
+\openout1 = `Termodinamica_do_DayTrading.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 30.
 LaTeX Font Info:    ... okay on input line 30.
@@ -284,8 +282,9 @@ LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 30.
 LaTeX Font Info:    ... okay on input line 30.
 LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 30.
 LaTeX Font Info:    ... okay on input line 30.
-
 -- Lines per column: 56 (exact).
+Package babel Info: 'portuguese' activates 'portuges' shorthands.
+(babel)             Reported on input line 30.
 (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count307
@@ -318,24 +317,70 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 42.
  (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
+
+LaTeX Warning: Citation `fiedor2014' on page 1 undefined on input line 46.
+
+
+LaTeX Warning: Citation `bornholdt2001' on page 1 undefined on input line 46.
+
+
+LaTeX Warning: Citation `yakovenko2009' on page 1 undefined on input line 46.
+
+
+LaTeX Warning: Citation `fiedor2014' on page 1 undefined on input line 46.
+
+
+LaTeX Warning: Citation `horowitz2014' on page 1 undefined on input line 48.
+
+
+LaTeX Warning: Citation `yfinance' on page 1 undefined on input line 53.
+
+
 Underfull \hbox (badness 1521) in paragraph at lines 53--54
 []\T1/ptm/m/n/10 Para es-ta-be-le-cer a li-nha de base ter-mo-di-n�-mica num
  []
+
+
+LaTeX Warning: Reference `eq:langevin_gbm' on page 1 undefined on input line 58.
+
+
+LaTeX Warning: Citation `yakovenko2009' on page 1 undefined on input line 63.
+
+
+LaTeX Warning: Citation `patricio2026' on page 1 undefined on input line 63.
+
+
+LaTeX Warning: Reference `fig:01_trajetorias' on page 1 undefined on input line 63.
 
 <../Gráficos/01_trajetorias_mercado.png, id=1, 688.2513pt x 410.7345pt>
 File: ../Gráficos/01_trajetorias_mercado.png Graphic file (type png)
 <use ../Gráficos/01_trajetorias_mercado.png>
 Package pdftex.def Info: ../Gráficos/01_trajetorias_mercado.png  used on input line 67.
 (pdftex.def)             Requested size: 206.645pt x 123.32156pt.
+
+LaTeX Warning: Reference `fig:06_sinal_ruido' on page 1 undefined on input line 77.
+
 <../Gráficos/06_sinal_vs_ruido.png, id=3, 628.0263pt x 408.3255pt>
 File: ../Gráficos/06_sinal_vs_ruido.png Graphic file (type png)
 <use ../Gráficos/06_sinal_vs_ruido.png>
 Package pdftex.def Info: ../Gráficos/06_sinal_vs_ruido.png  used on input line 81.
 (pdftex.def)             Requested size: 194.52322pt x 126.47366pt.
+
+LaTeX Warning: Citation `yfinance' on page 1 undefined on input line 89.
+
 [1{C:/Users/tbinf/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}
 
 
 ]
+
+LaTeX Warning: Citation `horowitz2014' on page 2 undefined on input line 94.
+
+
+LaTeX Warning: Reference `fig:13_landauer_sint' on page 2 undefined on input line 102.
+
+
+LaTeX Warning: Reference `fig:14_landauer_nvda' on page 2 undefined on input line 102.
+
 <../Gráficos/13_termodinamica_day_trading.png, id=26, 645.3711pt x 405.4347pt>
 File: ../Gráficos/13_termodinamica_day_trading.png Graphic file (type png)
 <use ../Gráficos/13_termodinamica_day_trading.png>
@@ -347,6 +392,18 @@ File: ../Gráficos/14_prova_empirica_NVDA.png Graphic file (type png)
 Package pdftex.def Info: ../Gráficos/14_prova_empirica_NVDA.png  used on input line 113.
 (pdftex.def)             Requested size: 205.58067pt x 126.47076pt.
 
+LaTeX Warning: Citation `horowitz2014' on page 2 undefined on input line 118.
+
+
+LaTeX Warning: Reference `eq:capital_landauer' on page 2 undefined on input line 118.
+
+
+LaTeX Warning: Reference `eq:limiar_critico_p' on page 2 undefined on input line 124.
+
+
+LaTeX Warning: Reference `fig:16a_demonio_derrota' on page 2 undefined on input line 124.
+
+
 Underfull \hbox (badness 1708) in paragraph at lines 124--125
 \T1/ptm/m/n/10 ala-van-ca-gem CFD so-bre a��es ($\OML/cmm/m/it/10 L \OT1/cmr/m/n/10 = 5\OMS/cmsy/m/n/10 ^^B$\T1/ptm/m/n/10 ) para $\OML/cmm/m/it/10 p \OMS/cmsy/m/n/10 2
  []
@@ -357,22 +414,71 @@ File: ../Gráficos/16a_demonio_derrota.png Graphic file (type png)
 <use ../Gráficos/16a_demonio_derrota.png>
 Package pdftex.def Info: ../Gráficos/16a_demonio_derrota.png  used on input line 128.
 (pdftex.def)             Requested size: 192.1616pt x 126.46724pt.
+
+
+LaTeX Warning: Reference `fig:16b_quebra_ergodicidade' on page 3 undefined on input line 133.
+
+
+LaTeX Warning: Citation `yakovenko2009' on page 3 undefined on input line 133.
+
 <../Gráficos/16b_quebra_ergodicidade.png, id=41, 658.1388pt x 406.1574pt>
 File: ../Gráficos/16b_quebra_ergodicidade.png Graphic file (type png)
 <use ../Gráficos/16b_quebra_ergodicidade.png>
 Package pdftex.def Info: ../Gráficos/16b_quebra_ergodicidade.png  used on input line 137.
 (pdftex.def)             Requested size: 204.93477pt x 126.47145pt.
+
+LaTeX Warning: Citation `fiedor2014' on page 3 undefined on input line 143.
+
+
+LaTeX Warning: Citation `fiedor2014' on page 3 undefined on input line 143.
+
+
+LaTeX Warning: Citation `patricio2026' on page 3 undefined on input line 148.
+
+
+LaTeX Warning: Reference `fig:17_multiescala' on page 3 undefined on input line 148.
+
+
+LaTeX Warning: Citation `fiedor2014' on page 3 undefined on input line 148.
+
 <../Gráficos/17_espectro_multiescala_NVDA.png, id=42, 713.3049pt x 425.1885pt>
 File: ../Gráficos/17_espectro_multiescala_NVDA.png Graphic file (type png)
 <use ../Gráficos/17_espectro_multiescala_NVDA.png>
 Package pdftex.def Info: ../Gráficos/17_espectro_multiescala_NVDA.png  used on input line 152.
 (pdftex.def)             Requested size: 206.63544pt x 123.17174pt.
- [3 <../Gráficos/16a_demonio_derrota.png> <../Gráficos/16b_quebra_ergodicidade.png> <../Gráficos/17_espectro_multiescala_NVDA.png>]
+
+LaTeX Warning: Citation `bornholdt2001' on page 3 undefined on input line 158.
+
+
+LaTeX Warning: Citation `patricio2026' on page 3 undefined on input line 158.
+
+
+LaTeX Warning: Citation `patricio2026' on page 3 undefined on input line 163.
+
+
+LaTeX Warning: Citation `bornholdt2001' on page 3 undefined on input line 163.
+
+
+LaTeX Warning: Citation `bornholdt2001' on page 3 undefined on input line 168.
+
+[3 <../Gráficos/16a_demonio_derrota.png> <../Gráficos/16b_quebra_ergodicidade.png> <../Gráficos/17_espectro_multiescala_NVDA.png>]
+
+LaTeX Warning: Reference `fig:15a_ising_preco' on page 4 undefined on input line 174.
+
+
+LaTeX Warning: Citation `yakovenko2009' on page 4 undefined on input line 174.
+
 <../Gráficos/15a_ising_preco.png, id=50, 625.3764pt x 411.4572pt>
 File: ../Gráficos/15a_ising_preco.png Graphic file (type png)
 <use ../Gráficos/15a_ising_preco.png>
 Package pdftex.def Info: ../Gráficos/15a_ising_preco.png  used on input line 188.
 (pdftex.def)             Requested size: 192.22337pt x 126.47054pt.
+
+LaTeX Warning: Reference `fig:15b_ising_capital' on page 4 undefined on input line 193.
+
+
+LaTeX Warning: Citation `yakovenko2009' on page 4 undefined on input line 193.
+
 
 Underfull \hbox (badness 1997) in paragraph at lines 193--194
 []\T1/ptm/m/n/10 O in-di-ca-dor $\U/msb/m/n/10 I[] \OMS/cmsy/m/n/10 2 f\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 1\OMS/cmsy/m/n/10 g$ \T1/ptm/m/n/10 vale $\OT1/cmr/m/n/10 1$ \T1/ptm/m/n/10 quando o
@@ -388,6 +494,9 @@ Underfull \vbox (badness 4036) has occurred while \output is active []
 
 
 
+LaTeX Warning: Citation `fiedor2014' on page 4 undefined on input line 207.
+
+
 ** Conference Paper **
 Before submitting the final camera ready copy, remember to:
 
@@ -398,22 +507,29 @@ Before submitting the final camera ready copy, remember to:
  uses only Type 1 fonts and that every step in the generation
  process uses the appropriate paper size.
 
-[4 <../Gráficos/15a_ising_preco.png> <../Gráficos/15b_ising_capital.png>] (relatorio2.aux)
+[4 <../Gráficos/15a_ising_preco.png> <../Gráficos/15b_ising_capital.png>] (Termodinamica_do_DayTrading.aux)
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-09-09>
  ***********
+
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
  ) 
 Here is how much of TeX's memory you used:
- 5525 strings out of 467310
- 95915 string characters out of 5402813
- 523389 words of memory out of 5000000
- 34881 multiletter control sequences out of 15000+600000
- 741731 words of font info for 164 fonts, out of 8000000 for 9000
+ 5523 strings out of 467310
+ 95884 string characters out of 5402813
+ 522948 words of memory out of 5000000
+ 34880 multiletter control sequences out of 15000+600000
+ 742838 words of font info for 165 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 57i,11n,65p,1380b,299s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 57i,11n,65p,1393b,299s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi5.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi6.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi9.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr9.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy6.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy9.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msam10.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrb8a.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrr8a.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on relatorio2.pdf (4 pages, 4088327 bytes).
+Output written on Termodinamica_do_DayTrading.pdf (4 pages, 4088894 bytes).
 PDF statistics:
  160 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
