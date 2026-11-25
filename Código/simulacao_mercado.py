@@ -408,11 +408,11 @@ for t in range(1, passos_ising):
     # Fricção dinâmica de Landauer aplicada apenas a quem altera o spin
     S_flat = S_grid.ravel()
     S_novo_flat = S_grid_novo.ravel()
-    friccao_dinamica = friccao_base_ising * (1 + gamma_liquidez * np.abs(M_novo))
+    friccao_dinamica = friccao_base_ising * (1 + gamma_liquidez * np.abs(M_atual))
     flips = np.abs(S_novo_flat - S_flat) / 2
 
     # Câmara de compensação de soma nula ponderada pelo capital (1.ª Lei / Yakovenko)
-    retornos_brutos = alavancagem_ising * S_novo_flat * retorno_t
+    retornos_brutos = alavancagem_ising * S_flat * retorno_t
     capital_total = np.sum(capital_ising)
     if capital_total > 0:
         retorno_medio_ponderado = np.sum(capital_ising * retornos_brutos) / capital_total
@@ -465,8 +465,8 @@ concluir_calculo("3.13")
 
 # 3.14. Espectro Multiescala Empírico no NVIDIA (Fiedor, 2014)
 iniciar_calculo("3.14", "entropia multiescala simbólica e limiar p* no NVDA")
-# Filtrar saltos noturnos (> 0.25% num minuto) para isolar a microestrutura intradiária pura
-retornos_intraday_1m = retornos_reais[np.abs(retornos_reais) < 0.0025]
+# Reutilizar a série intradiária da Secção 3.11 (já filtrada para saltos > 1.5%)
+retornos_intraday_1m = retornos_reais
 precos_intraday = S0 * np.exp(np.insert(np.cumsum(retornos_intraday_1m), 0, 0.0))
 
 escalas_minutos = [1, 2, 3, 5, 10, 15, 30, 60]
@@ -961,7 +961,7 @@ def gerar_graficos():
     #gerar_grafico_12()
     gerar_grafico_13()
     gerar_grafico_14()
-    #gerar_grafico_15()
+    gerar_grafico_15()
     gerar_grafico_16()
     gerar_grafico_17()
     pass
@@ -969,3 +969,19 @@ def gerar_graficos():
 gerar_graficos()
 
 print("Simulação Concluída")
+
+print("\n=== RESUMO NUMÉRICO PARA O ARTIGO ===")
+print(f"NVDA N_emp = {minutos_totais} | E[|r_1m|] = {amplitude_media_1m*100:.4f}% | p* = {p_critico_teorico*100:.2f}%")
+I_req = 1 + p_critico_teorico*np.log2(p_critico_teorico) + (1 - p_critico_teorico)*np.log2(1 - p_critico_teorico)
+I_emp_1m = np.log2(K_estados) * (1 - taxa_entropia_condicional[0])
+print(f"Info mútua exigida I(p*) = {I_req:.4f} bits/min | Info empírica Markov-1 = {I_emp_1m:.4f} bits/min")
+
+print("\nEspectro Multiescala (Sec. 3.14):")
+for k, pc, hn in zip(escalas_minutos, p_critico_escalas, taxa_entropia_condicional):
+    n_bl = len(precos_intraday[::k]) - 1
+    print(f"  dt={k:2d}m | N_bl={n_bl:4d} | p*={pc:5.2f}% | h/H_max={hn:.4f}")
+
+print("\nModelo de Ising 2D (Sec. 3.12):")
+print(f"  Preço min={np.min(precos_ising):.2f}, max={np.max(precos_ising):.2f}")
+print(f"  Média final={media_ising_final:.2f} | Mediana={np.median(capital_ising):.2f} | Dissipação={dissipacao_ising:.2f}")
+print(f"  Agentes em perda (<1000)={np.mean(capital_ising < capital_inicial)*100:.1f}% | Ruína (==0)={np.sum(capital_ising == 0)}")

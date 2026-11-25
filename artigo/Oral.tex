@@ -76,15 +76,20 @@
 
 % Caixa compacta para equações-chave
 \newcommand{\eqbox}[1]{%
-  \vspace{0.12cm}
+  \vspace{0.10cm}
   \noindent\fcolorbox{base}{branco}{%
-    \begin{minipage}{0.95\linewidth}
-      \centering\vspace{0.08cm}
+    \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+      \centering\vspace{0.07cm}
       #1
-      \vspace{0.08cm}
-    \end{minipage}
+      \vspace{0.07cm}
+    \end{minipage}%
   }
-  \vspace{0.12cm}
+  \vspace{0.10cm}
+}
+
+% Indicador de referência discreto (sobrescrito, minúsculo e esbatido)
+\newcommand{\refmark}[1]{%
+  \raisebox{0.6ex}{\scalebox{0.80}{\normalfont\tiny\color{cinzaTexto!35}[#1]}}%
 }
 
 % ==========================================
@@ -94,7 +99,7 @@
 \subtitle{Limites Informacionais, Fricção de Landauer e Dinâmica Coletiva}
 \author{Tiago Bernardo}
 \institute{Licenciatura em Engenharia Física Aplicada \\ Instituto Superior de Engenharia de Lisboa (ISEL)}
-\date{Introdução ao projeto --- 2026}
+\date{Introdução ao Projeto --- 2026}
 
 \begin{document}
 
@@ -115,7 +120,7 @@
     {\color{base}\rule{4.5cm}{1.5pt}}\\[0.6cm]
     {\normalsize\bfseries\color{negro} Tiago Bernardo}\\[0.15cm]
     {\small\color{cinzaTexto} Licenciatura em Engenharia Física Aplicada --- Instituto Superior de Engenharia de Lisboa}\\[0.1cm]
-    {\small\color{escuro} Introdução ao projeto \textbar\ 2026}
+    {\small\color{escuro} Introdução ao Projeto \textbar\ 2026}
   \end{minipage}
 \end{frame}
 
@@ -123,20 +128,20 @@
 % SLIDE 2: MOTIVAÇÃO E PROBLEMA
 % ==========================================
 \begin{frame}{Motivação e Enquadramento Físico}
-  \begin{columns}[T,totalwidth=\textwidth]
+  \begin{columns}[T,onlytextwidth]
     \begin{column}{0.48\textwidth}
       \begin{itemize}\setlength\itemsep{0.35em}
-        \item \textbf{Eficiência vs.\ Econofísica:} Mercados são sistemas abertos fora do equilíbrio, com caudas pesadas e relaxação para perfis de Boltzmann--Gibbs / Gamma.
+        \item \textbf{Eficiência vs.\ Econofísica:} Mercados são sistemas abertos fora do equilíbrio, com caudas pesadas\refmark{2} e relaxação para perfis de Boltzmann--Gibbs / Gamma\refmark{3}.
         \item \textbf{Separação de Escalas:} O crescimento económico atua por advecção ($a t$), mas a janela intradiária ($\Delta t \to 0$) submerge o sinal no banho térmico ($\sigma\sqrt{\Delta t}$).
-        \item \textbf{Demónio de Maxwell:} O operador observa flutuações para extrair trabalho, enfrentando a dissipação irreversível do \textbf{Princípio de Landauer} ($\gamma_L$).
+        \item \textbf{Demónio de Maxwell:} O operador mede flutuações locais para extrair trabalho\refmark{4}, sujeito a dissipação irreversível análoga ao \textbf{Princípio de Landauer} ($\gamma_L$).
       \end{itemize}
     \end{column}
 
     \begin{column}{0.49\textwidth}
       \centering
-      \begin{tikzpicture}[scale=0.92, every node/.style={font=\footnotesize}]
+      \begin{tikzpicture}[scale=0.90, every node/.style={font=\footnotesize}]
         % Bloco Macroscópico
-        \node[draw=escuro, fill=branco, rounded corners=4pt, thick, text width=6.4cm, align=center, inner sep=7pt] (macro) at (0,3.2) {
+        \node[draw=escuro, fill=branco, rounded corners=4pt, thick, text width=6.2cm, align=center, inner sep=7pt] (macro) at (0,3.2) {
           \textbf{\color{escuro}Escala Macroscópica ($t > t^*$)}\\[2pt]
           Advecção determinística ($a t$) supera o ruído ($\sigma\sqrt{t}$)\\
           \textit{Calibração: ETF global \texttt{VWCE.DE}}
@@ -146,7 +151,7 @@
         \draw[-{Stealth[length=3mm]}, ultra thick, base] (macro.south) -- node[right, font=\scriptsize\bfseries, color=escuro] {Compressão $\Delta t \to 0$} (0,1.65);
 
         % Bloco Microscópico
-        \node[draw=base, fill=cinzaSuave, rounded corners=4pt, thick, text width=6.4cm, align=center, inner sep=7pt] (micro) at (0,0.6) {
+        \node[draw=base, fill=cinzaSuave, rounded corners=4pt, thick, text width=6.2cm, align=center, inner sep=7pt] (micro) at (0,0.6) {
           \textbf{\color{escuro}Microestrutura Intradiária ($\Delta t = 1\text{ min}$)}\\[2pt]
           Colapso Sinal/Ruído $\propto \sqrt{\Delta t} \to 0$\\
           Fricção de Landauer ($\gamma_L$) + Quebra de Ergodicidade\\
@@ -155,7 +160,7 @@
 
         % Bloco Conclusão
         \draw[-{Stealth[length=3mm]}, ultra thick, escuro] (micro.south) -- (0,-1.05);
-        \node[draw=negro, fill=escuro, text=white, rounded corners=4pt, text width=6.4cm, align=center, inner sep=6pt] at (0,-1.7) {
+        \node[draw=negro, fill=escuro, text=white, rounded corners=4pt, text width=6.2cm, align=center, inner sep=6pt] at (0,-1.7) {
           \textbf{Inviabilidade Física da Extração Sistemática}
         };
       \end{tikzpicture}
@@ -167,25 +172,25 @@
 % SLIDE 3: LINHA DE BASE MACROSCÓPICA (VWCE.DE)
 % ==========================================
 \begin{frame}{Linha de Base Macroscópica: Difusão Normal (\texttt{VWCE.DE})}
-  \begin{columns}[c,totalwidth=\textwidth]
+  \begin{columns}[c,onlytextwidth]
     \begin{column}{0.41\textwidth}
-      \begin{itemize}\setlength\itemsep{0.3em}
-        \item \textbf{SDE de Langevin (GBM):}
+      \begin{itemize}\setlength\itemsep{0.25em}
+        \item \textbf{GBM (extensão de Langevin\refmark{5,6}):}
           $$dS_t = \mu S_t\,dt + \sigma S_t\,dW_t$$
-        \item \textbf{Calibração (\texttt{VWCE.DE}):} $S_0 = 171.32$, $\mu = 0.111338\text{ ano}^{-1}$, $\sigma = 0.137911\text{ ano}^{-1/2}$.
+        \item \textbf{Calibração (\texttt{VWCE.DE}, \texttt{yfinance}):} $S_0 = 171.32$, $\mu = 0.111338\text{ ano}^{-1}$, $\sigma = 0.137911\text{ ano}^{-1/2}$.
       \end{itemize}
       \eqbox{
         $S_t = S_0 \exp\!\left[\left(\mu - \frac{1}{2}\sigma^2\right)t + \sigma W_t\right]$
       }
-      \begin{itemize}\setlength\itemsep{0.25em}
-        \item A correção $-\frac{1}{2}\sigma^2 t$ distingue a média do \textit{ensemble} ($\mathbb{E}[S_t]=S_0 e^{\mu t}$) da realização típica.
+      \begin{itemize}\setlength\itemsep{0.22em}
+        \item Pelo cálculo de Itô\refmark{6}, $-\frac{1}{2}\sigma^2 t$ distingue a média do \textit{ensemble} ($\mathbb{E}[S_t]=S_0 e^{\mu t}$) da realização típica.
       \end{itemize}
     \end{column}
 
     \begin{column}{0.57\textwidth}
       \centering
       \includegraphics[width=\linewidth]{../Gráficos/01_trajetorias_mercado.png}
-      {\scriptsize\color{cinzaTexto} Monte Carlo ($N = 5\,000$, $T = 1.0\text{ ano}$, $252$ sessões) no \texttt{VWCE.DE}.}
+      {\scriptsize\color{cinzaTexto} Monte Carlo ($N = 5\,000$, $T = 1.0\text{ ano}$, $252$ sessões) no \texttt{VWCE.DE}\refmark{5}.}
     \end{column}
   \end{columns}
 \end{frame}
@@ -194,7 +199,7 @@
 % SLIDE 4: TEMPO CRÍTICO (t*)
 % ==========================================
 \begin{frame}{Tempo Crítico de Transição Sinal--Ruído ($t^*$)}
-  \begin{columns}[c,totalwidth=\textwidth]
+  \begin{columns}[c,onlytextwidth]
     \begin{column}{0.41\textwidth}
       \begin{itemize}\setlength\itemsep{0.3em}
         \item \textbf{Deriva Efetiva Típica:}
@@ -222,12 +227,12 @@
 % SLIDE 5: COLAPSO SINAL-RUÍDO E LANDAUER
 % ==========================================
 \begin{frame}{Colapso Microscópico e Fricção de Landauer}
-  \begin{columns}[c,totalwidth=\textwidth]
+  \begin{columns}[c,onlytextwidth]
     \begin{column}{0.41\textwidth}
       \begin{itemize}\setlength\itemsep{0.25em}
         \item \textbf{Limite Intradiário ($\Delta t = 1\text{ min}$):}
           $$\lim_{\Delta t \to 0}\frac{\text{Sinal}}{\text{Ruído}} = \lim_{\Delta t \to 0}\frac{a}{\sigma}\sqrt{\Delta t} = 0$$
-        \item \textbf{Princípio de Landauer:} Cada ciclo dissipa fração irreversível $\gamma_L$ (\textit{spread}, \textit{slippage}, taxas).
+        \item \textbf{Analogia de Landauer\refmark{4}:} Cada ciclo dissipa fração efetiva $\gamma_L$ (\textit{spread}, \textit{slippage}, taxas).
       \end{itemize}
       \eqbox{
         $C_{t+\Delta t} = C_t \left[1 + L(R_t - \gamma_L)\right]$
@@ -249,11 +254,11 @@
 % SLIDE 6: PROVA EMPÍRICA AO MINUTO (NVDA)
 % ==========================================
 \begin{frame}{Prova Empírica ao Minuto: Ação NVIDIA (\texttt{NVDA})}
-  \begin{columns}[c,totalwidth=\textwidth]
+  \begin{columns}[c,onlytextwidth]
     \begin{column}{0.41\textwidth}
-      \begin{itemize}\setlength\itemsep{0.35em}
-        \item \textbf{Amostra Real (\texttt{NVDA} $1\text{ min}$):} $N_{\text{emp}} = 1\,849$ passos intradiários numa semana útil (saltos $>1.5\%$ filtrados).
-        \item \textbf{Atrito Empírico ($\gamma_L = 0.040\%$):} Custo realista em ações individuais ($L = 1$).
+      \begin{itemize}\setlength\itemsep{0.32em}
+        \item \textbf{Amostra Real (\texttt{NVDA} $1\text{ min}$, \texttt{yfinance}):} $N_{\text{emp}} = 1\,845$ passos intradiários numa semana útil (saltos $>1.5\%$ filtrados).
+        \item \textbf{Cenário Empírico ($\gamma_L = 0.040\%$):} Fricção típica em ações individuais líquidas ($L = 1$).
       \end{itemize}
       \eqbox{
         $\Delta\langle C \rangle = -522.7 \quad (1000 \to 477.3)$
@@ -266,7 +271,7 @@
     \begin{column}{0.57\textwidth}
       \centering
       \includegraphics[width=\linewidth]{../Gráficos/14_prova_empirica_NVDA.png}
-      {\scriptsize\color{cinzaTexto} Dissipação empírica de Landauer na \texttt{NVDA} ($L=1$, $\gamma_L = 0.040\%$).}
+      {\scriptsize\color{cinzaTexto} Dissipação empírica na \texttt{NVDA} ($N_{\text{emp}} = 1\,845$, $L=1$, $\gamma_L = 0.040\%$).}
     \end{column}
   \end{columns}
 \end{frame}
@@ -274,17 +279,17 @@
 % ==========================================
 % SLIDE 7: LIMIAR DE INFORMAÇÃO CONTÍNUA
 % ==========================================
-\begin{frame}{Limiar Crítico de Informação Contínua (Horowitz--Esposito)}
-  \begin{columns}[c,totalwidth=\textwidth]
+\begin{frame}{Limiar Crítico de Informação Contínua (Horowitz--Esposito\refmark{4})}
+  \begin{columns}[c,onlytextwidth]
     \begin{column}{0.41\textwidth}
-      \begin{itemize}\setlength\itemsep{0.25em}
+      \begin{itemize}\setlength\itemsep{0.24em}
         \item \textbf{Fluxo de Informação ($-\dot{\mathcal{S}}_r^Y \le \dot{\mathcal{I}}$):} Ganho bruto $(2p-1)\mathbb{E}[\lvert r_{\Delta t}\rvert]$ tem de superar $\gamma_L$ ($L$ cancela-se).
       \end{itemize}
       \eqbox{
         $p^*(\Delta t) = \frac{1}{2} + \frac{\gamma_L}{2\,\mathbb{E}[\lvert r_{\Delta t}\rvert]} = 71.3\%$
       }
-      \begin{itemize}\setlength\itemsep{0.25em}
-        \item \textbf{Dados \texttt{NVDA} $1\text{ min}$:} $\mathbb{E}[\lvert r_{1\text{min}}\rvert] \approx 0.094\% \implies p^* = 71.3\%$.
+      \begin{itemize}\setlength\itemsep{0.24em}
+        \item \textbf{Informação Mútua Exigida (\texttt{NVDA} $1\text{ min}$):} $\mathbb{E}[\lvert r_{1\text{min}}\rvert] = 0.094\% \implies I(p^*) = \mathbf{0.135\text{ bits/min}}$.
         \item \textbf{Derrota abaixo de $p^*$ (CFD $5\times$):}
           $p=50\% \to \approx 24$; $p=60\% \to \approx 135$; $p=70\% \to \approx 770 < E_0$.
       \end{itemize}
@@ -302,16 +307,16 @@
 % SLIDE 8: QUEBRA DE ERGODICIDADE
 % ==========================================
 \begin{frame}{Quebra de Ergodicidade sob Alavancagem ($p = 75\% > p^*$)}
-  \begin{columns}[c,totalwidth=\textwidth]
+  \begin{columns}[c,onlytextwidth]
     \begin{column}{0.41\textwidth}
-      \begin{itemize}\setlength\itemsep{0.3em}
-        \item \textbf{Processo Multiplicativo ($L = 5\times$):} A variância impõe um arrasto geométrico na trajetória típica:
+      \begin{itemize}\setlength\itemsep{0.28em}
+        \item \textbf{Processo Multiplicativo ($L = 5\times$)\refmark{6}:} A variância impõe um arrasto geométrico na trajetória típica:
       \end{itemize}
       \eqbox{
         $\text{Arrasto} = \frac{1}{2} L^2 \sigma_{\text{hf}}^2 t \approx 0.033$
       }
-      \begin{itemize}\setlength\itemsep{0.28em}
-        \item \textbf{\textit{Drawdown} Prolongado:} Em perda durante $>3$ sessões ($t \le 1\,250\text{ min}$; percentil $10\%$ em $\approx 600$).
+      \begin{itemize}\setlength\itemsep{0.26em}
+        \item \textbf{\textit{Drawdown} Prolongado:} Em perda durante $>3$ sessões ($t \lesssim 1\,250\text{ min}$; percentil $10\%$ em $\approx 600$).
         \item \textbf{Divergência Média vs.\ Mediana:} Encerra com média $\approx 1\,880$ contra mediana $\approx 1\,830$ ($\sim 2.7\%$ abaixo).
       \end{itemize}
     \end{column}
@@ -327,25 +332,25 @@
 % ==========================================
 % SLIDE 9: ESPECTRO MULTIESCALA SIMBÓLICO
 % ==========================================
-\begin{frame}{Espectro Multiescala Simbólico na \texttt{NVDA} (Fiedor, 2014)}
-  \begin{columns}[c,totalwidth=\textwidth]
+\begin{frame}{Espectro Multiescala Simbólico na \texttt{NVDA} (Fiedor\refmark{1})}
+  \begin{columns}[c,onlytextwidth]
     \begin{column}{0.41\textwidth}
-      \begin{itemize}\setlength\itemsep{0.22em}
-        \item \textbf{Quartis Equiprováveis ($K=4$):} Retornos contínuos ($<0.25\%$) para $\Delta t \in [1,60]\text{ min}$.
+      \begin{itemize}\setlength\itemsep{0.20em}
+        \item \textbf{Quartis Equiprováveis ($K=4$):} Mesma série \texttt{NVDA} ($N_{\text{emp}}=1\,845$, $<1.5\%$), $\Delta t \in [1,60]\text{ min}$.
       \end{itemize}
       \eqbox{
         $\dfrac{h(\Delta t)}{H_{\max}} = \dfrac{\mathcal{H}(X_t,X_{t-1}) - \mathcal{H}(X_{t-1})}{\log_2 K}$
       }
-      \begin{itemize}\setlength\itemsep{0.22em}
-        \item \textbf{Escala $1\text{ min}$:} $h/H_{\max} \approx 0.996$ (ruído máximo) e $p^* \approx 77.9\%$ ($\mathbb{E}[\lvert r_{1\text{min}}\rvert] \approx 0.072\%$).
-        \item \textbf{Escalas $30\text{--}60\text{ min}$:} $p^* \approx 55.1\%$ ($30\text{m}$); queda de $h$ aos $60\text{m}$ ($p^* \approx 53.6\%$) por enviesamento de amostra finita ($N_{\text{bl}} \approx 31$).
+      \begin{itemize}\setlength\itemsep{0.20em}
+        \item \textbf{Escala $1\text{ min}$:} $p^* = 71.3\%$ e $h/H_{\max} = 0.988 \implies I_{\text{emp}} = \mathbf{0.023\text{ bits/min}}$ (\textbf{défice de $5.8\times$} face a $I(p^*)$\refmark{4}).
+        \item \textbf{Escalas $30\text{--}60\text{ min}$:} $30\text{m}$: $p^* = 53.9\%$ ($h/H_{\max} = 0.942$); $60\text{m}$: $p^* = 52.4\%$ ($0.909$, subamostragem \textit{plug-in}, $N_{\text{bl}} = 30$\refmark{1}).
       \end{itemize}
     \end{column}
 
     \begin{column}{0.57\textwidth}
       \centering
       \includegraphics[width=\linewidth]{../Gráficos/17_espectro_multiescala_NVDA.png}
-      {\scriptsize\color{cinzaTexto} Entropia simbólica $h(\Delta t)/H_{\max}$ vs.\ limiar crítico $p^*(\Delta t)$.}
+      {\scriptsize\color{cinzaTexto} Entropia simbólica $h(\Delta t)/H_{\max}$ vs.\ limiar crítico $p^*(\Delta t)$ ($N_{\text{emp}}=1\,845$).}
     \end{column}
   \end{columns}
 \end{frame}
@@ -353,25 +358,25 @@
 % ==========================================
 % SLIDE 10: DINÂMICA COLETIVA — ISING 2D
 % ==========================================
-\begin{frame}{Dinâmica Coletiva: Modelo de Ising 2D de Bornholdt}
-  \begin{columns}[c,totalwidth=\textwidth]
+\begin{frame}{Dinâmica Coletiva: Modelo de Ising 2D de Bornholdt\refmark{2}}
+  \begin{columns}[c,onlytextwidth]
     \begin{column}{0.41\textwidth}
-      \begin{itemize}\setlength\itemsep{0.22em}
-        \item \textbf{Rede $70 \times 70$ ($N = 4\,900$ agentes):} Glauber assíncrono ($30\%$/passo), $\beta = 0.54 > \beta_c \approx 0.4407$.
+      \begin{itemize}\setlength\itemsep{0.18em}
+        \item \textbf{Rede $70 \times 70$ ($N = 4\,900$):} \textit{Heat-bath} / Glauber assíncrona ($30\%$/passo), $\beta = 0.54 > \beta_c \approx 0.4407$\refmark{2,5}.
       \end{itemize}
       \eqbox{
         $h_{i,j}(t) = J\sum_{\langle k,l\rangle} S_{k,l}(t) - \alpha S_{i,j}(t)\lvert M_t\rvert$
       }
-      \begin{itemize}\setlength\itemsep{0.22em}
-        \item \textbf{Frustração Multiescala:} Imitação local ($J=1.0$) vs.\ aversão global a bolhas ($\alpha=10.0$).
-        \item \textbf{Retorno Linearizado:} $r_{t+1} = \kappa \Delta M_{t+1} + \sigma_{\text{exo}}\varepsilon_{t+1}$ ($\kappa=1.15$, $\sigma_{\text{exo}}=0.004$) gera bolhas endógenas ($171\text{--}223$).
+      \begin{itemize}\setlength\itemsep{0.18em}
+        \item \textbf{Frustração Multiescala:} Imitação local ($J=1.0$) vs.\ aversão global ($\alpha=10.0$), análogo a jogos minoritários\refmark{5}.
+        \item \textbf{Retorno Linearizado:} $r_{t+1} = \kappa \Delta M_{t+1} + \sigma_{\text{exo}}\varepsilon_{t+1}$ ($\kappa=1.15$, $\sigma_{\text{exo}}=0.004$) gera bolhas (\textbf{$162.2\text{--}219.3$}).
       \end{itemize}
     \end{column}
 
     \begin{column}{0.57\textwidth}
       \centering
       \includegraphics[width=\linewidth]{../Gráficos/15a_ising_preco.png}
-      {\scriptsize\color{cinzaTexto} Preço sintético com bolhas e \textit{crashes} endógenos ($1\,000$ passos).}
+      {\scriptsize\color{cinzaTexto} Preço sintético com bolhas e \textit{crashes} endógenos ($162.2\text{--}219.3$, $1\,000$ passos).}
     \end{column}
   \end{columns}
 \end{frame}
@@ -380,24 +385,24 @@
 % SLIDE 11: RELAXAÇÃO DA RIQUEZA (ISING 2D)
 % ==========================================
 \begin{frame}{Relaxação da Riqueza e Dissipação na Rotação}
-  \begin{columns}[c,totalwidth=\textwidth]
+  \begin{columns}[c,onlytextwidth]
     \begin{column}{0.41\textwidth}
-      \begin{itemize}\setlength\itemsep{0.22em}
-        \item \textbf{Câmara de Soma Nula ($L_{\text{Ising}} = 3\times$):} Conservação pré-custos ponderada pelo capital ($\overline{r}_{t+1}$).
+      \begin{itemize}\setlength\itemsep{0.20em}
+        \item \textbf{Câmara de Soma Nula ($L_{\text{Ising}} = 3\times$):} Conservação exata pré-custos ponderada pelo capital ($0$ ruínas)\refmark{3}.
       \end{itemize}
       \eqbox{
         $\rho_{i,j} = S_{i,j} r_{t+1} - \overline{r}_{t+1} - \gamma(t)\mathbb{I}_{\Delta S_{i,j} \neq 0}$
       }
-      \begin{itemize}\setlength\itemsep{0.22em}
+      \begin{itemize}\setlength\itemsep{0.20em}
         \item \textbf{Atrito Dinâmico:} $\gamma(t) = \gamma_0(1 + 3\lvert M_t\rvert)$ ($\gamma_0 = 0.03\%$) incide apenas nas inversões ($\Delta S_{i,j} \neq 0$).
-        \item \textbf{Dissipação Coletiva:} Perda média de \textbf{$71.1$ unidades} ($1000 \to 928.9$) e relaxação para perfil \textbf{tipo Gamma} com moda $< E_0$.
+        \item \textbf{Dissipação Coletiva:} Perda média de \textbf{$62.6$ unidades} ($1000 \to 937.4$), mediana \textbf{$749.0$} e \textbf{$66.8\%$ em perda} (perfil tipo Gamma\refmark{3}).
       \end{itemize}
     \end{column}
 
     \begin{column}{0.57\textwidth}
       \centering
       \includegraphics[width=\linewidth]{../Gráficos/15b_ising_capital.png}
-      {\scriptsize\color{cinzaTexto} Distribuição final de capital tipo Gamma com cauda exponencial.}
+      {\scriptsize\color{cinzaTexto} Perfil tipo Gamma com cauda exponencial (dissipação $62.6$, $66.8\%$ em perda).}
     \end{column}
   \end{columns}
 \end{frame}
@@ -411,12 +416,28 @@
   \end{block}
   \vspace{0.15cm}
   \begin{block}{2. Barreiras Informacionais e Não-Ergodicidade}
-    A fricção de Landauer e o limite de Horowitz--Esposito impõem limiares severos ($p^* = 71.3\%$ na \texttt{NVDA} a $1\text{ min}$; $77.9\%$ nos retornos contínuos) onde a entropia ($h/H_{\max} \approx 0.996$) mostra ausência de memória. Sob alavancagem, a quebra de ergodicidade penaliza a trajetória típica.
+    A fricção $\gamma_L$ e o limite de Horowitz--Esposito\refmark{4} impõem $p^* = 71.3\%$ na \texttt{NVDA} a $1\text{ min}$ ($0.135\text{ bits/min}$), enquanto a entropia simbólica ($h/H_{\max} = 0.988$, $I_{\text{emp}} = 0.023\text{ bits/min}$) expõe um \textbf{défice de $5.8\times$}. Sob alavancagem, a quebra de ergodicidade\refmark{6} penaliza a trajetória típica.
   \end{block}
   \vspace{0.15cm}
   \begin{block}{3. Dinâmica Coletiva e Extensões Futuras}
-    Mesmo sob bolhas endógenas no modelo de Ising 2D, a rotação dissipa $71.1$ unidades em média e conduz a uma distribuição assimétrica deficitária. \textbf{Trabalho futuro:} modelação explícita do \textit{limit order book}, estimadores universais de entropia de ordem superior e alocação ótima para $t > t^*$.
+    Mesmo sob bolhas endógenas no Ising 2D\refmark{2}, a rotação dissipa $62.6$ unidades em média ($66.8\%$ em perda, mediana $749.0$) rumo a um perfil assimétrico deficitário\refmark{3}. \textbf{Trabalho futuro:} modelação explícita do \textit{limit order book}, estimadores universais de entropia\refmark{1} e alocação ótima para $t > t^*$.
   \end{block}
+\end{frame}
+
+% ==========================================
+% SLIDE 13: REFERÊNCIAS BIBLIOGRÁFICAS
+% ==========================================
+\begin{frame}{Referências Bibliográficas}
+  \vspace{0.1cm}
+  \footnotesize
+  \begin{enumerate}\setlength\itemsep{0.65em}
+    \item[{\color{escuro!70}[1]}] P.~Fiedor, ``Frequency effects on predictability of stock returns,'' in \emph{Proc.\ IEEE Conf.\ Comput.\ Intell.\ Financial Eng.\ Econ.\ (CIFEr)}, London, U.K., Mar.\ 2014, pp.~247--254.
+    \item[{\color{escuro!70}[2]}] S.~Bornholdt, ``Expectation bubbles in a spin model of markets: Intermittency from frustration across scales,'' \emph{Int.\ J.\ Mod.\ Phys.\ C}, vol.~12, no.~5, pp.~667--674, Aug.\ 2001.
+    \item[{\color{escuro!70}[3]}] V.~M. Yakovenko and J.~B. Rosser, Jr., ``Colloquium: Statistical mechanics of money, wealth, and income,'' \emph{Rev.\ Mod.\ Phys.}, vol.~81, no.~4, pp.~1703--1725, Dec.\ 2009.
+    \item[{\color{escuro!70}[4]}] J.~M. Horowitz and M.~Esposito, ``Thermodynamics with continuous information flow,'' \emph{Phys.\ Rev.\ X}, vol.~4, no.~3, p.~031015, Jul.\ 2014.
+    \item[{\color{escuro!70}[5]}] P.~Patrício, \emph{Física Estatística Computacional} (Apontamentos da Unidade Curricular, não publicado). Lisboa: ISEL, 2026.
+    \item[{\color{escuro!70}[6]}] O.~Peters and W.~Klein, ``Ergodicity breaking in geometric Brownian motion,'' \emph{Phys.\ Rev.\ Lett.}, vol.~110, no.~10, p.~100603, Mar.\ 2013.
+  \end{enumerate}
 \end{frame}
 
 \end{document}
