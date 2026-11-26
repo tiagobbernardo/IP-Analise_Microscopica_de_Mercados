@@ -65,7 +65,7 @@
   \leavevmode%
   \hbox{%
     \begin{beamercolorbox}[wd=.75\paperwidth,ht=2.4ex,dp=1ex,leftskip=0.6cm]{institute}%
-      \tiny\color{escuro!75} Termodinâmica do Day Trading à Escala Microscópica \textbar\ Tiago B. Bernardo (ISEL)
+      \tiny\color{escuro!75} Termodinâmica do Day Trading à Escala Microscópica \textbar\ Tiago B. Bernardo (DF--ISEL)
     \end{beamercolorbox}%
     \begin{beamercolorbox}[wd=.25\paperwidth,ht=2.4ex,dp=1ex,rightskip=0.6cm]{institute}%
       \hfill\tiny\bfseries\color{escuro} \insertframenumber{} / \inserttotalframenumber
@@ -97,8 +97,8 @@
 % ==========================================
 \title{A Termodinâmica do Day Trading à Escala Microscópica}
 \subtitle{Limites Informacionais, Fricção de Landauer e Dinâmica Coletiva}
-\author{Tiago Bernardo}
-\institute{Licenciatura em Engenharia Física Aplicada \\ Instituto Superior de Engenharia de Lisboa (ISEL)}
+\author{Tiago B. Bernardo}
+\institute{Departamento de Física --- Licenciatura em Engenharia Física Aplicada \\ Instituto Superior de Engenharia de Lisboa (ISEL)}
 \date{Introdução ao Projeto --- 2026}
 
 \begin{document}
@@ -111,16 +111,16 @@
     \fill[escuro] (current page.north west) rectangle ([xshift=0.38cm]current page.south west);
     \fill[base] ([xshift=0.38cm]current page.north west) rectangle ([xshift=0.52cm]current page.south west);
   \end{tikzpicture}
-  \vspace{1.2cm}
+  \vspace{1.15cm}
   \hspace{0.8cm}
   \begin{minipage}{0.86\textwidth}
     {\small\bfseries\color{base} MECÂNICA ESTATÍSTICA \& ECONOFÍSICA}\\[0.25cm]
     {\LARGE\bfseries\color{escuro} A Termodinâmica do Day Trading à Escala Microscópica}\\[0.25cm]
-    {\large\color{cinzaTexto} Limites Informacionais, Fricção de Landauer e Dinâmica Coletiva}\\[0.6cm]
-    {\color{base}\rule{4.5cm}{1.5pt}}\\[0.6cm]
-    {\normalsize\bfseries\color{negro} Tiago Bernardo}\\[0.15cm]
-    {\small\color{cinzaTexto} Licenciatura em Engenharia Física Aplicada --- Instituto Superior de Engenharia de Lisboa}\\[0.1cm]
-    {\small\color{escuro} Introdução ao Projeto \textbar\ 2026}
+    {\large\color{cinzaTexto} Limites Informacionais, Fricção de Landauer e Dinâmica Coletiva}\\[0.55cm]
+    {\color{base}\rule{4.5cm}{1.5pt}}\\[0.55cm]
+    {\normalsize\bfseries\color{negro} Tiago B. Bernardo}\\[0.12cm]
+    {\small\color{cinzaTexto} Licenciatura em Engenharia Física Aplicada --- Departamento de Física, ISEL}\\[0.10cm]
+    {\footnotesize\color{escuro} \texttt{a53117@alunos.isel.pt} \textbar\ Introdução ao Projeto --- 2026}
   \end{minipage}
 \end{frame}
 
@@ -133,7 +133,7 @@
       \begin{itemize}\setlength\itemsep{0.35em}
         \item \textbf{Eficiência vs.\ Econofísica:} Mercados são sistemas abertos fora do equilíbrio, com caudas pesadas\refmark{2} e relaxação para perfis de Boltzmann--Gibbs / Gamma\refmark{3}.
         \item \textbf{Separação de Escalas:} O crescimento económico atua por advecção ($a t$), mas a janela intradiária ($\Delta t \to 0$) submerge o sinal no banho térmico ($\sigma\sqrt{\Delta t}$).
-        \item \textbf{Demónio de Maxwell:} O operador mede flutuações locais para extrair trabalho\refmark{4}, sujeito a dissipação irreversível análoga ao \textbf{Princípio de Landauer} ($\gamma_L$).
+        \item \textbf{Demónio de Maxwell:} O operador mede flutuações locais em ciclos discretos\refmark{4}, sujeito a dissipação irreversível análoga ao \textbf{Princípio de Landauer} ($\gamma_L$).
       \end{itemize}
     \end{column}
 
@@ -190,7 +190,7 @@
     \begin{column}{0.57\textwidth}
       \centering
       \includegraphics[width=\linewidth]{../Gráficos/01_trajetorias_mercado.png}
-      {\scriptsize\color{cinzaTexto} Monte Carlo ($N = 5\,000$, $T = 1.0\text{ ano}$, $252$ sessões) no \texttt{VWCE.DE}\refmark{5}.}
+      {\scriptsize\color{cinzaTexto} Monte Carlo ($500$ primeiras de $N = 5\,000$ trajetórias, $T = 1.0\text{ ano}$, $252$ sessões) no \texttt{VWCE.DE}\refmark{5}.}
     \end{column}
   \end{columns}
 \end{frame}
@@ -229,15 +229,15 @@
 \begin{frame}{Colapso Microscópico e Fricção de Landauer}
   \begin{columns}[c,onlytextwidth]
     \begin{column}{0.41\textwidth}
-      \begin{itemize}\setlength\itemsep{0.25em}
+      \begin{itemize}\setlength\itemsep{0.24em}
         \item \textbf{Limite Intradiário ($\Delta t = 1\text{ min}$):}
           $$\lim_{\Delta t \to 0}\frac{\text{Sinal}}{\text{Ruído}} = \lim_{\Delta t \to 0}\frac{a}{\sigma}\sqrt{\Delta t} = 0$$
-        \item \textbf{Analogia de Landauer\refmark{4}:} Cada ciclo dissipa fração efetiva $\gamma_L$ (\textit{spread}, \textit{slippage}, taxas).
+        \item \textbf{Analogia de Landauer ($W_{\text{reset}} \ge k_B T \ln 2$\refmark{4}):} Cada ciclo dissipa fração efetiva $\gamma_L$ (\textit{spread}, \textit{slippage}, taxas).
       \end{itemize}
       \eqbox{
         $C_{t+\Delta t} = C_t \left[1 + L(R_t - \gamma_L)\right]$
       }
-      \begin{itemize}\setlength\itemsep{0.25em}
+      \begin{itemize}\setlength\itemsep{0.24em}
         \item \textbf{Sintético ($5\text{ dias}$, $1\,949\text{ passos}$, $L=1$):} $\gamma_L = 0.015\%$ drena \textbf{$253.4$ unidades} ($1000 \to 746.6$).
       \end{itemize}
     \end{column}
@@ -277,19 +277,19 @@
 \end{frame}
 
 % ==========================================
-% SLIDE 7: LIMIAR DE INFORMAÇÃO CONTÍNUA
+% SLIDE 7: LIMIAR INFORMACIONAL (PARRONDO ET AL.)
 % ==========================================
-\begin{frame}{Limiar Crítico de Informação Contínua (Horowitz--Esposito\refmark{4})}
+\begin{frame}{Limiar Crítico de Informação em Ciclos Discretos (Parrondo \textit{et al.}\refmark{4})}
   \begin{columns}[c,onlytextwidth]
     \begin{column}{0.41\textwidth}
-      \begin{itemize}\setlength\itemsep{0.24em}
-        \item \textbf{Fluxo de Informação ($-\dot{\mathcal{S}}_r^Y \le \dot{\mathcal{I}}$):} Ganho bruto $(2p-1)\mathbb{E}[\lvert r_{\Delta t}\rvert]$ tem de superar $\gamma_L$ ($L$ cancela-se).
+      \begin{itemize}\setlength\itemsep{0.22em}
+        \item \textbf{Segunda Lei Discreta ($-W \le k_B T\,I(X;M)$\refmark{4}):} No modelo, $(2p-1)\mathbb{E}[\lvert r_{\Delta t}\rvert] > \gamma_L$ ($L$ cancela-se).
       \end{itemize}
       \eqbox{
         $p^*(\Delta t) = \frac{1}{2} + \frac{\gamma_L}{2\,\mathbb{E}[\lvert r_{\Delta t}\rvert]} = 71.3\%$
       }
-      \begin{itemize}\setlength\itemsep{0.24em}
-        \item \textbf{Informação Mútua Exigida (\texttt{NVDA} $1\text{ min}$):} $\mathbb{E}[\lvert r_{1\text{min}}\rvert] = 0.094\% \implies I(p^*) = \mathbf{0.135\text{ bits/min}}$.
+      \begin{itemize}\setlength\itemsep{0.22em}
+        \item \textbf{Informação Mútua Exigida (\texttt{NVDA} $1\text{ min}$):} $\mathbb{E}[\lvert r_{1\text{min}}\rvert] = 0.094\% \implies I(p^*) = \mathbf{0.135\text{ bits/min}}$\refmark{1,4}.
         \item \textbf{Derrota abaixo de $p^*$ (CFD $5\times$):}
           $p=50\% \to \approx 24$; $p=60\% \to \approx 135$; $p=70\% \to \approx 770 < E_0$.
       \end{itemize}
@@ -342,7 +342,7 @@
         $\dfrac{h(\Delta t)}{H_{\max}} = \dfrac{\mathcal{H}(X_t,X_{t-1}) - \mathcal{H}(X_{t-1})}{\log_2 K}$
       }
       \begin{itemize}\setlength\itemsep{0.20em}
-        \item \textbf{Escala $1\text{ min}$:} $p^* = 71.3\%$ e $h/H_{\max} = 0.988 \implies I_{\text{emp}} = \mathbf{0.023\text{ bits/min}}$ (\textbf{défice de $5.8\times$} face a $I(p^*)$\refmark{4}).
+        \item \textbf{Escala $1\text{ min}$:} $p^* = 71.3\%$ e $h/H_{\max} = 0.988 \implies I_{\text{emp}} = \mathbf{0.023\text{ bits/min}}$\refmark{4} (\textbf{défice de $5.8\times$} face a $I(p^*)$).
         \item \textbf{Escalas $30\text{--}60\text{ min}$:} $30\text{m}$: $p^* = 53.9\%$ ($h/H_{\max} = 0.942$); $60\text{m}$: $p^* = 52.4\%$ ($0.909$, subamostragem \textit{plug-in}, $N_{\text{bl}} = 30$\refmark{1}).
       \end{itemize}
     \end{column}
@@ -416,7 +416,7 @@
   \end{block}
   \vspace{0.15cm}
   \begin{block}{2. Barreiras Informacionais e Não-Ergodicidade}
-    A fricção $\gamma_L$ e o limite de Horowitz--Esposito\refmark{4} impõem $p^* = 71.3\%$ na \texttt{NVDA} a $1\text{ min}$ ($0.135\text{ bits/min}$), enquanto a entropia simbólica ($h/H_{\max} = 0.988$, $I_{\text{emp}} = 0.023\text{ bits/min}$) expõe um \textbf{défice de $5.8\times$}. Sob alavancagem, a quebra de ergodicidade\refmark{6} penaliza a trajetória típica.
+    A fricção $\gamma_L$ e o balanço informacional de Parrondo \textit{et al.}\refmark{4} impõem $p^* = 71.3\%$ na \texttt{NVDA} a $1\text{ min}$ ($0.135\text{ bits/min}$), enquanto a entropia simbólica ($h/H_{\max} = 0.988$, $I_{\text{emp}} = 0.023\text{ bits/min}$) expõe um \textbf{défice de $5.8\times$}. Sob alavancagem, a quebra de ergodicidade\refmark{6} penaliza a trajetória típica.
   \end{block}
   \vspace{0.15cm}
   \begin{block}{3. Dinâmica Coletiva e Extensões Futuras}
@@ -432,9 +432,9 @@
   \footnotesize
   \begin{enumerate}\setlength\itemsep{0.65em}
     \item[{\color{escuro!70}[1]}] P.~Fiedor, ``Frequency effects on predictability of stock returns,'' in \emph{Proc.\ IEEE Conf.\ Comput.\ Intell.\ Financial Eng.\ Econ.\ (CIFEr)}, London, U.K., Mar.\ 2014, pp.~247--254.
-    \item[{\color{escuro!70}[2]}] S.~Bornholdt, ``Expectation bubbles in a spin model of markets: Intermittency from frustration across scales,'' \emph{Int.\ J.\ Mod.\ Phys.\ C}, vol.~12, no.~5, pp.~667--674, Aug.\ 2001.
-    \item[{\color{escuro!70}[3]}] V.~M. Yakovenko and J.~B. Rosser, Jr., ``Colloquium: Statistical mechanics of money, wealth, and income,'' \emph{Rev.\ Mod.\ Phys.}, vol.~81, no.~4, pp.~1703--1725, Dec.\ 2009.
-    \item[{\color{escuro!70}[4]}] J.~M. Horowitz and M.~Esposito, ``Thermodynamics with continuous information flow,'' \emph{Phys.\ Rev.\ X}, vol.~4, no.~3, p.~031015, Jul.\ 2014.
+    \item[{\color{escuro!70}[2]}] S.~Bornholdt, ``Expectation bubbles in a spin model of markets: Intermittency from frustration across scales,'' \emph{Int.\ J.\ Mod.\ Phys.\ C}, vol.~12, no.~5, pp.~667--674, Aug.\ 2001 (arXiv:cond-mat/0105224v2, acedido out.~2026).
+    \item[{\color{escuro!70}[3]}] V.~M. Yakovenko and J.~B. Rosser, Jr., ``Colloquium: Statistical mechanics of money, wealth, and income,'' \emph{Rev.\ Mod.\ Phys.}, vol.~81, no.~4, pp.~1703--1725, Dec.\ 2009 (arXiv:0905.1518v2, acedido out.~2026).
+    \item[{\color{escuro!70}[4]}] J.~M.~R. Parrondo, J.~M. Horowitz, and T.~Sagawa, ``Thermodynamics of information,'' \emph{Nature Phys.}, vol.~11, no.~2, pp.~131--139, Feb.\ 2015.
     \item[{\color{escuro!70}[5]}] P.~Patrício, \emph{Física Estatística Computacional} (Apontamentos da Unidade Curricular, não publicado). Lisboa: ISEL, 2026.
     \item[{\color{escuro!70}[6]}] O.~Peters and W.~Klein, ``Ergodicity breaking in geometric Brownian motion,'' \emph{Phys.\ Rev.\ Lett.}, vol.~110, no.~10, p.~100603, Mar.\ 2013.
   \end{enumerate}

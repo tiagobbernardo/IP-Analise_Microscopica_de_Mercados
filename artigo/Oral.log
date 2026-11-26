@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.11.15)  25 NOV 2026 21:22
+This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.11.15)  26 NOV 2026 17:55
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1121,6 +1121,12 @@ heorem-dictionary-English.dict
 Dictionary: translator-theorem-dictionary, Language: English 
 ) (Oral.nav)
 Package babel Info: Main language set to 'portuguese'.
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 1
+25.
+
+(C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd
+File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
 LaTeX Font Info:    Trying to load font information for U+msa on input line 125
 .
 
@@ -1162,12 +1168,7 @@ LaTeX Font Info:    Font shape `T1/lmss/bx/it' in size <8> not available
 LaTeX Font Info:    Font shape `T1/lmss/bx/it' in size <6> not available
 (Font)              Font shape `T1/lmss/bx/sl' tried instead on input line 169.
 
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 1
-69.
- (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd
-File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-[2
+ [2
 
 ]
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10> not available
@@ -1260,7 +1261,7 @@ Package rerunfilecheck Info: File `Oral.out' has not changed.
 Here is how much of TeX's memory you used:
  27215 strings out of 402429
  536904 string characters out of 5433152
- 946931 words of memory out of 5000000
+ 947061 words of memory out of 5000000
  55973 multiletter control sequences out of 15000+600000
  724331 words of font info for 125 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
