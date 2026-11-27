@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.15)  26 NOV 2026 17:56
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.15)  27 NOV 2026 18:46
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -253,51 +253,44 @@ File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
 LaTeX Info: Redefining \cite on input line 302.
 LaTeX Info: Redefining \nocite on input line 332.
 Package: cite 2015/02/27  v 5.5
-) (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/float\float.sty
-Package: float 2001/11/08 v1.3d Float enhancements (AL)
-\c@float@type=\count305
-\float@exts=\toks26
-\float@box=\box57
-\@float@everytoks=\toks27
-\@floatcapt=\box58
 ) (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/l3kernel\l3backend-pdftex.def
 File: l3backend-pdftex.def 2026-09-09 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count306
+\l__color_backend_stack_int=\count305
 ) (Termodinamica_do_DayTrading.aux
 Package babel Info: 'portuguese' activates 'portuges' shorthands.
-(babel)             Reported on input line 14.
+(babel)             Reported on input line 16.
 )
 \openout1 = `Termodinamica_do_DayTrading.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 30.
-LaTeX Font Info:    ... okay on input line 30.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 30.
-LaTeX Font Info:    ... okay on input line 30.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 30.
-LaTeX Font Info:    ... okay on input line 30.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 30.
-LaTeX Font Info:    ... okay on input line 30.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 30.
-LaTeX Font Info:    ... okay on input line 30.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 30.
-LaTeX Font Info:    ... okay on input line 30.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 30.
-LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
 
 -- Lines per column: 56 (exact).
 (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count307
+\scratchcounter=\count306
 \scratchdimen=\dimen186
-\scratchbox=\box59
-\nofMPsegments=\count308
-\nofMParguments=\count309
-\everyMPshowfont=\toks28
-\MPscratchCnt=\count310
+\scratchbox=\box57
+\nofMPsegments=\count307
+\nofMParguments=\count308
+\everyMPshowfont=\toks26
+\MPscratchCnt=\count309
 \MPscratchDim=\dimen187
-\MPnumerator=\count311
-\makeMPintoPDFobject=\count312
-\everyMPtoPDFconversion=\toks29
+\MPnumerator=\count310
+\makeMPintoPDFobject=\count311
+\everyMPtoPDFconversion=\toks27
 ) (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
@@ -305,69 +298,69 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 48
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
 Package babel Info: Main language set to 'portuguese'.
-LaTeX Font Info:    Trying to load font information for T1+pcr on input line 41.
+LaTeX Font Info:    Trying to load font information for T1+pcr on input line 43.
  (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1pcr.fd
 File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
 )
-LaTeX Font Info:    Trying to load font information for U+msa on input line 41.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 43.
  (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 41.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 43.
  (C:\Users\tbinf\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 <../Gráficos/01_trajetorias_mercado.png, id=1, 688.2513pt x 410.7345pt>
 File: ../Gráficos/01_trajetorias_mercado.png Graphic file (type png)
 <use ../Gráficos/01_trajetorias_mercado.png>
-Package pdftex.def Info: ../Gráficos/01_trajetorias_mercado.png  used on input line 66.
-(pdftex.def)             Requested size: 206.645pt x 123.32156pt.
+Package pdftex.def Info: ../Gráficos/01_trajetorias_mercado.png  used on input line 75.
+(pdftex.def)             Requested size: 199.8083pt x 119.24156pt.
+<../Gráficos/06_sinal_vs_ruido.png, id=3, 628.0263pt x 408.3255pt>
+File: ../Gráficos/06_sinal_vs_ruido.png Graphic file (type png)
+<use ../Gráficos/06_sinal_vs_ruido.png>
+Package pdftex.def Info: ../Gráficos/06_sinal_vs_ruido.png  used on input line 82.
+(pdftex.def)             Requested size: 183.40706pt x 119.24625pt.
  [1{C:/Users/tbinf/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}
 
 
- <../Gráficos/01_trajetorias_mercado.png>]
-<../Gráficos/06_sinal_vs_ruido.png, id=28, 628.0263pt x 408.3255pt>
-File: ../Gráficos/06_sinal_vs_ruido.png Graphic file (type png)
-<use ../Gráficos/06_sinal_vs_ruido.png>
-Package pdftex.def Info: ../Gráficos/06_sinal_vs_ruido.png  used on input line 80.
-(pdftex.def)             Requested size: 194.52322pt x 126.47366pt.
-<../Gráficos/13_termodinamica_day_trading.png, id=29, 645.3711pt x 405.4347pt>
+]
+<../Gráficos/13_termodinamica_day_trading.png, id=26, 663.9204pt x 405.9165pt>
 File: ../Gráficos/13_termodinamica_day_trading.png Graphic file (type png)
 <use ../Gráficos/13_termodinamica_day_trading.png>
-Package pdftex.def Info: ../Gráficos/13_termodinamica_day_trading.png  used on input line 104.
-(pdftex.def)             Requested size: 201.31361pt x 126.46913pt.
-<../Gráficos/14_prova_empirica_NVDA.png, id=30, 659.8251pt x 405.9165pt>
+Package pdftex.def Info: ../Gráficos/13_termodinamica_day_trading.png  used on input line 107.
+(pdftex.def)             Requested size: 195.03424pt x 119.24263pt.
+<../Gráficos/14_prova_empirica_NVDA.png, id=27, 659.8251pt x 405.9165pt>
 File: ../Gráficos/14_prova_empirica_NVDA.png Graphic file (type png)
 <use ../Gráficos/14_prova_empirica_NVDA.png>
-Package pdftex.def Info: ../Gráficos/14_prova_empirica_NVDA.png  used on input line 111.
-(pdftex.def)             Requested size: 205.58067pt x 126.47076pt.
- [2 <../Gráficos/06_sinal_vs_ruido.png> <../Gráficos/13_termodinamica_day_trading.png> <../Gráficos/14_prova_empirica_NVDA.png>]
+Package pdftex.def Info: ../Gráficos/14_prova_empirica_NVDA.png  used on input line 114.
+(pdftex.def)             Requested size: 193.83119pt x 119.24263pt.
+ [2 <../Gráficos/01_trajetorias_mercado.png> <../Gráficos/06_sinal_vs_ruido.png> <../Gráficos/13_termodinamica_day_trading.png> <../Gráficos/14_prova_empirica_NVDA.png>]
 <../Gráficos/16a_demonio_derrota.png, id=40, 620.7993pt x 408.5664pt>
 File: ../Gráficos/16a_demonio_derrota.png Graphic file (type png)
 <use ../Gráficos/16a_demonio_derrota.png>
-Package pdftex.def Info: ../Gráficos/16a_demonio_derrota.png  used on input line 126.
-(pdftex.def)             Requested size: 192.1616pt x 126.46724pt.
+Package pdftex.def Info: ../Gráficos/16a_demonio_derrota.png  used on input line 132.
+(pdftex.def)             Requested size: 181.18285pt x 119.24179pt.
 <../Gráficos/16b_quebra_ergodicidade.png, id=41, 658.1388pt x 406.1574pt>
 File: ../Gráficos/16b_quebra_ergodicidade.png Graphic file (type png)
 <use ../Gráficos/16b_quebra_ergodicidade.png>
-Package pdftex.def Info: ../Gráficos/16b_quebra_ergodicidade.png  used on input line 135.
-(pdftex.def)             Requested size: 204.93477pt x 126.47145pt.
+Package pdftex.def Info: ../Gráficos/16b_quebra_ergodicidade.png  used on input line 139.
+(pdftex.def)             Requested size: 193.21532pt x 119.23903pt.
 <../Gráficos/17_espectro_multiescala_NVDA.png, id=42, 713.3049pt x 425.1885pt>
 File: ../Gráficos/17_espectro_multiescala_NVDA.png Graphic file (type png)
 <use ../Gráficos/17_espectro_multiescala_NVDA.png>
-Package pdftex.def Info: ../Gráficos/17_espectro_multiescala_NVDA.png  used on input line 150.
-(pdftex.def)             Requested size: 206.63544pt x 123.17174pt.
+Package pdftex.def Info: ../Gráficos/17_espectro_multiescala_NVDA.png  used on input line 149.
+(pdftex.def)             Requested size: 200.05054pt x 119.2466pt.
  [3 <../Gráficos/16a_demonio_derrota.png> <../Gráficos/16b_quebra_ergodicidade.png> <../Gráficos/17_espectro_multiescala_NVDA.png>]
 <../Gráficos/15a_ising_preco.png, id=50, 623.2083pt x 406.1574pt>
 File: ../Gráficos/15a_ising_preco.png Graphic file (type png)
 <use ../Gráficos/15a_ising_preco.png>
-Package pdftex.def Info: ../Gráficos/15a_ising_preco.png  used on input line 186.
-(pdftex.def)             Requested size: 194.05792pt x 126.47145pt.
+Package pdftex.def Info: ../Gráficos/15a_ising_preco.png  used on input line 181.
+(pdftex.def)             Requested size: 182.96048pt x 119.23903pt.
 <../Gráficos/15b_ising_capital.png, id=51, 641.9985pt x 405.9165pt>
 File: ../Gráficos/15b_ising_capital.png Graphic file (type png)
 <use ../Gráficos/15b_ising_capital.png>
-Package pdftex.def Info: ../Gráficos/15b_ising_capital.png  used on input line 195.
-(pdftex.def)             Requested size: 200.02647pt x 126.47076pt.
+Package pdftex.def Info: ../Gráficos/15b_ising_capital.png  used on input line 202.
+(pdftex.def)             Requested size: 188.59442pt x 119.24263pt.
 
 
 ** Conference Paper **
@@ -387,17 +380,17 @@ L3 programming layer <2026-09-09>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 5443 strings out of 467310
- 94938 string characters out of 5402813
- 522710 words of memory out of 5000000
- 34803 multiletter control sequences out of 15000+600000
+ 5370 strings out of 467310
+ 93798 string characters out of 5402813
+ 522386 words of memory out of 5000000
+ 34734 multiletter control sequences out of 15000+600000
  741731 words of font info for 164 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 57i,11n,65p,1319b,273s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi5.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi6.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi9.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr9.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy6.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy9.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msam10.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrb8a.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrr8a.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on Termodinamica_do_DayTrading.pdf (4 pages, 4065326 bytes).
+ 57i,11n,65p,1325b,272s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi5.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi6.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi9.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr5.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr9.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy6.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy9.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msam10.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrb8a.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrr8a.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/tbinf/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
+Output written on Termodinamica_do_DayTrading.pdf (4 pages, 4087848 bytes).
 PDF statistics:
- 160 PDF objects out of 1000 (max. 8388607)
+ 165 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
  46 words of extra memory for PDF output out of 10000 (max. 10000000)
 

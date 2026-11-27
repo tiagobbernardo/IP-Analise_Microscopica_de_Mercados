@@ -2,7 +2,7 @@ import numpy as np
 import yfinance as yf
 
 
-def calcular_termodinamica_mercado(ticker="E500.DE", periodo="5y"):
+def calcular_termodinamica_mercado(ticker="VWCE.DE", periodo="5y"):
     """Extrai preços do Yahoo Finance e devolve drift e volatilidade anualizados."""
     dados = yf.download(ticker, period=periodo, progress=False)
     if dados.empty or 'Close' not in dados:

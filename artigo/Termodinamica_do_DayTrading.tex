@@ -12,11 +12,11 @@
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
 \usepackage{cite}
-\usepackage{float}
 
-\renewcommand{\IEEEkeywordsname}{Palavras-chave}
+% Rótulo de figura conforme o estilo IEEE (Sec. IV-C)
+\addto\captionsportuguese{\renewcommand{\figurename}{Fig.}}
 
-% Controlo equilibrado de floats no topo e na base das colunas (Sec. IV.C)
+% Controlo equilibrado de floats no topo e na base das colunas (Sec. IV-C)
 \setcounter{topnumber}{2}
 \setcounter{bottomnumber}{2}
 \setcounter{totalnumber}{4}
@@ -24,6 +24,8 @@
 \renewcommand{\bottomfraction}{0.85}
 \renewcommand{\textfraction}{0.10}
 \renewcommand{\floatpagefraction}{0.75}
+\setlength{\textfloatsep}{8pt plus 2pt minus 1pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
 
 \pagestyle{empty}
 
@@ -31,61 +33,61 @@
 
 \title{A Termodinâmica do Day Trading à Escala Microscópica: Limites Informacionais, Fricção de Landauer e Dinâmica Coletiva}
 
-\author{Tiago~B.~Bernardo%
-\thanks{Tiago~B.~Bernardo frequenta a Licenciatura em Engenharia Física Aplicada no Departamento de Física, Instituto Superior de Engenharia de Lisboa (ISEL), Lisboa, Portugal (e-mail: a53117@alunos.isel.pt).}}
+\author{T.~Bernardo%
+\thanks{T.~Bernardo frequenta a Licenciatura em Engenharia Física Aplicada no Departamento de Física, Instituto Superior de Engenharia de Lisboa (ISEL), Lisboa, Portugal (e-mail: a53117@alunos.isel.pt).}}
 
 \maketitle
 \thispagestyle{empty}
 
 \begin{abstract}
-Este artigo aplica a Mecânica Estatística, a Termodinâmica de Não Equilíbrio e a Teoria da Informação para demonstrar a inviabilidade física da extração sistemática de capital no \textit{day trading}. Partindo de uma linha de base de difusão normal calibrada no fundo \texttt{VWCE.\@DE} que opõe deriva determinística e agitação térmica, analisa-se o limite microscópico ($\Delta t \to 0$) via simulações de Monte Carlo e séries ao minuto da NVIDIA (\texttt{NVDA}). Demonstra-se que a captura de flutuações térmicas atua como um Demónio de Maxwell sujeito a dissipação irreversível análoga ao Princípio de Landauer. Pela termodinâmica da informação em ciclos discretos, fixa-se o limiar crítico ($p^{\ast} = 71.3\%$, exigindo $5.8\times$ mais informação mútua do que a memória empírica disponível), provando quebra de ergodicidade sob alavancagem mesmo acima de $p^{\ast}$. Por fim, um modelo de Ising 2D assíncrono confirma que, mesmo sob bolhas endógenas, a rotação drena o capital coletivo para um perfil tipo Gamma com cauda exponencial.
+Este artigo aplica a Mecânica Estatística, a Termodinâmica de Não Equilíbrio e a Teoria da Informação para demonstrar a inviabilidade física da extração sistemática de capital no \textit{day trading}. Partindo de uma linha de base de difusão normal calibrada no fundo \texttt{VWCE.\@DE} que opõe deriva determinística e agitação térmica, analisa-se o limite microscópico ($\Delta t \to 0$) via simulações de Monte Carlo e séries ao minuto da NVIDIA (\texttt{NVDA}). Demonstra-se que a captura de flutuações térmicas atua como um Demónio de Maxwell sujeito a dissipação irreversível análoga ao Princípio de Landauer. Pela termodinâmica da informação em ciclos discretos, fixa-se o limiar crítico ($p^{\ast} \approx 71.3\%$, exigindo $5.8\times$ mais informação mútua do que a memória empírica disponível), provando quebra de ergodicidade sob alavancagem mesmo acima de $p^{\ast}$. Por fim, um modelo de Ising 2D assíncrono confirma que, mesmo sob bolhas endógenas, a rotação drena o capital coletivo para um perfil tipo Gamma com cauda exponencial.
 \end{abstract}
 
 \section{Introdução}
-A modelação financeira neoclássica assenta na eficiência informacional e representa os preços como passeios aleatórios de Markov sem memória~\cite{fiedor2014}. Contudo, a Econofísica mostra que os mercados são sistemas abertos fora do equilíbrio termodinâmico, exibindo agregação de volatilidade e caudas pesadas~\cite{bornholdt2001}, bem como distribuições estacionárias de riqueza com leis de Pareto no topo e perfis exponenciais de Boltzmann-Gibbs na maioria da população~\cite{yakovenko2009}. Paralelamente, a análise em alta frequência revela que a previsibilidade aparente depende da frequência de amostragem e não se traduz linearmente em rentabilidade líquida~\cite{fiedor2014}.
+A modelação financeira neoclássica assenta na hipótese dos mercados eficientes (EMH), representando as variações de preço como processos puramente aleatórios e independentes sem memória~\cite{fiedor2014}. Contudo, a Econofísica mostra que os mercados são sistemas abertos fora do equilíbrio termodinâmico, exibindo agregação de volatilidade e caudas pesadas~\cite{bornholdt2001}, bem como distribuições empíricas de riqueza em duas classes, combinando um corpo inferior estacionário exponencial de Boltzmann--Gibbs com uma cauda superior dinâmica em lei de potência de Pareto~\cite{yakovenko2009}. Paralelamente, a análise em alta frequência revela que a previsibilidade aparente depende da frequência de amostragem e não se traduz linearmente em rentabilidade~\cite{fiedor2014}.
 
-Este trabalho investiga os limites físicos da negociação intradiária (\textit{day trading}). Enquanto o investimento de longo prazo beneficia da advecção determinística do crescimento económico, a compressão da janela de decisão ($\Delta t \to 0$) submerge o sinal estrutural na agitação térmica do livro de ordens. Nesta escala, o operador atua como um Demónio de Maxwell~\cite{parrondo2015}, observando flutuações locais para extrair lucro.
+Este trabalho investiga os limites físicos da negociação intradiária (\textit{day trading}). Enquanto o investimento de longo prazo beneficia da advecção determinística do crescimento económico, a compressão da janela de decisão ($\Delta t \to 0$) submerge o sinal estrutural na agitação térmica das flutuações de preço. Nesta escala, o operador atua como um Demónio de Maxwell~\cite{parrondo2015}, observando flutuações locais para extrair lucro.
 
-Articula-se uma linha de base macroscópica de difusão normal no ETF \texttt{VWCE.\@DE} (Secção~II) com três provas microscópicas: dissipação irreversível de Landauer na \texttt{NVDA} ao minuto e quebra de ergodicidade sob alavancagem (Secções~III-A e~III-B), défice informacional no espectro simbólico (Secção~III-C) e bolhas endógenas num reticulado de Ising 2D (Secção~IV).
+Sintetizando os modelos estocásticos, informacionais e multiagente da literatura, liga-se uma linha de base macroscópica de difusão normal no fundo cotado (ETF, do inglês \textit{Exchange-Traded Fund}) \texttt{VWCE.\@DE} (Secção~II) a três provas microscópicas: dissipação de Landauer na ação NVIDIA (\texttt{NVDA}) ao minuto e quebra de ergodicidade sob alavancagem (Secções~III-A e~III-B), défice informacional simbólico (Secção~III-C) e bolhas endógenas num reticulado de Ising bidimensional (2D) (Secção~IV).
 
 \section{Enquadramento Macroscópico: Difusão Normal e Tempo Crítico}
-Para estabelecer a linha de base termodinâmica num ativo representativo do mercado global, calibraram-se os parâmetros históricos do fundo cotado Vanguard FTSE All-World (\texttt{VWCE.\@DE}, série diária obtida via biblioteca Python \texttt{yfinance} sobre dados do Yahoo!\ Finance), modelando o preço $S_t$ no instante $t$ pela Equação Diferencial Estocástica multiplicativa do Movimento Browniano Geométrico (GBM), extensão financeira da dinâmica de Langevin~\cite{patricio2026,peters2013}:
+Para estabelecer a linha de base termodinâmica global, calibraram-se os parâmetros do ETF Vanguard FTSE All-World (\texttt{VWCE.\@DE}, série diária de $5\text{ anos}$ via \texttt{yfinance} / Yahoo!\ Finance), modelando o preço $S_t$ no instante $t$ como extensão multiplicativa da dinâmica de Langevin~\cite{patricio2026} pelo Movimento Browniano Geométrico (GBM)~\cite{peters2013}:
 \begin{equation}
 dS_t = \mu S_t\,dt + \sigma S_t\,dW_t,
 \label{eq:langevin_gbm}
 \end{equation}
-onde $\mu = 0.111338\text{ ano}^{-1}$ é o coeficiente de advecção (\textit{drift}), $\sigma = 0.137911\text{ ano}^{-1/2}$ é a volatilidade estocástica (associada à difusão $D = \sigma^2/2$ e à temperatura efetiva do banho térmico) e $dW_t$ é o incremento do processo de Wiener padrão $W_t$ ($\mathbb{E}[(dW_t)^2] = dt$). Aplicando o cálculo estocástico de Itô a $\ln S_t$, obtém-se a solução analítica exata de (\ref{eq:langevin_gbm})~\cite{peters2013}:
+onde $\mu = 0.1113\text{ ano}^{-1}$ é o coeficiente de advecção (\textit{drift}), $\sigma = 0.1379\text{ ano}^{-1/2}$ é a volatilidade estocástica (associada à difusão normal $D = \sigma^2/2$ em $\ln S_t$ e à temperatura efetiva do banho térmico~\cite{patricio2026}) e $dW_t$ é o incremento do processo de Wiener padrão $W_t$ ($\mathbb{E}[(dW_t)^2] = dt$). Aplicando o cálculo estocástico de Itô a $\ln S_t$, obtém-se a solução analítica exata de (\ref{eq:langevin_gbm})~\cite{peters2013}:
 \begin{equation}
 S_t = S_0 \exp\left[\left(\mu - \frac{1}{2}\sigma^2\right)t + \sigma W_t\right],
 \label{eq:solucao_gbm}
 \end{equation}
-partindo da cotação inicial $S_0 = 171.32$. A correção estocástica $-\frac{1}{2}\sigma^2 t$ distingue o crescimento da média do \textit{ensemble} ($\mathbb{E}[S_t] = S_0 e^{\mu t}$) da taxa logarítmica típica de uma realização individual, manifestação da quebra de ergodicidade em processos multiplicativos~\cite{peters2013}. Recorrendo à amostragem estocástica de Monte Carlo~\cite{patricio2026}, simularam-se $N = 5000$ trajetórias independentes em $T = 1.0\text{ ano}$ ($252$ sessões diárias), representando-se as primeiras $500$ na Fig.~\ref{fig:01_trajetorias} para evidenciar a dispersão estocástica.
+partindo de $S_0 = 171.32\text{ EUR}$. O termo $-\frac{1}{2}\sigma^2 t$ distingue a taxa da média do \textit{ensemble} ($\langle g \rangle = \mu$, $\mathbb{E}[S_t] = S_0 e^{\mu t}$) da taxa temporal típica individual ($\bar{g} = \mu - \frac{1}{2}\sigma^2$), manifestando quebra de ergodicidade multiplicativa~\cite{peters2013}. Por amostragem de Monte Carlo~\cite{patricio2026}, simularam-se $N = 5000$ trajetórias em $T = 1.0\text{ ano}$ ($252$ sessões), exibindo as primeiras $500$ na Fig.~\ref{fig:01_trajetorias}.
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.82\columnwidth,height=1.75in,keepaspectratio]{../Gráficos/01_trajetorias_mercado.png}
-\caption{Simulação de Monte Carlo do GBM ($500$ primeiras trajetórias de $N = 5000$, $T = 1.0\text{ ano}$, $252$ sessões) calibrada no \texttt{VWCE.\@DE}.}
-\label{fig:01_trajetorias}
-\end{figure}
-
-Definindo a deriva efetiva típica $a = \lvert \mu - \sigma^2/2 \rvert$, a igualdade entre deslocação advectiva acumulada e envelope de ruído difusivo define o tempo crítico $t^{\ast}$:
+No espaço logarítmico $\ln(S_t/S_0)$, definindo a deriva efetiva típica $a = \lvert \mu - \sigma^2/2 \rvert \approx 0.1018\text{ ano}^{-1}$, a igualdade entre deslocação advectiva acumulada ($a t$) e envelope difusivo de um desvio padrão ($\sigma\sqrt{t}$) define o tempo crítico $t^{\ast}$:
 \begin{equation}
 a t^{\ast} = \sigma \sqrt{t^{\ast}} \implies t^{\ast} = \left(\frac{\sigma}{a}\right)^{2}.
 \label{eq:tempo_critico}
 \end{equation}
-Na Fig.~\ref{fig:06_sinal_ruido}, para horizontes inferiores a $t^{\ast} = 1.8\text{ anos}$, o envelope estocástico $\sigma \sqrt{t}$ domina integralmente a componente determinística $a t$. Logo, qualquer estratégia em escalas muito inferiores a $t^{\ast}$ opera num regime governado pelas flutuações térmicas, onde o sinal advectivo é indiscernível do ruído.
+Na Fig.~\ref{fig:06_sinal_ruido}, para horizontes inferiores a $t^{\ast} \approx 1.8\text{ anos}$, o envelope estocástico $\sigma \sqrt{t}$ domina integralmente a componente determinística $a t$. Logo, qualquer estratégia em escalas muito inferiores a $t^{\ast}$ opera num regime governado pelas flutuações térmicas, onde o sinal advectivo é indiscernível do ruído.
 
-\begin{figure}[htbp]
+\begin{figure}[t]
 \centering
-\includegraphics[width=0.82\columnwidth,height=1.75in,keepaspectratio]{../Gráficos/06_sinal_vs_ruido.png}
-\caption{Comparação log-log entre sinal advectivo ($a t$) e ruído difusivo ($\sigma\sqrt{t}$), evidenciando o regime térmico abaixo de $t^{\ast} = 1.8\text{ anos}$.}
+\includegraphics[width=0.80\columnwidth,height=1.65in,keepaspectratio]{../Gráficos/01_trajetorias_mercado.png}
+\caption{Simulação de Monte Carlo do GBM ($500$ primeiras trajetórias de $N = 5000$, $T = 1.0\text{ ano}$, $252$ sessões) calibrada no \texttt{VWCE.\@DE}.}
+\label{fig:01_trajetorias}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.80\columnwidth,height=1.65in,keepaspectratio]{../Gráficos/06_sinal_vs_ruido.png}
+\caption{Comparação log-log no \texttt{VWCE.\@DE} entre sinal advectivo ($a t$) e ruído difusivo ($\sigma\sqrt{t}$), evidenciando o regime térmico abaixo de $t^{\ast} \approx 1.8\text{ anos}$.}
 \label{fig:06_sinal_ruido}
 \end{figure}
 
 \section{Microestrutura de Alta Frequência e Termodinâmica da Informação}
 
 \subsection{Colapso Sinal-Ruído e Fricção de Landauer}
-Transitando para a escala intradiária ao minuto ($\Delta t = 1\text{ min}$, $dt_{\text{hf}} = 1/(252 \times 390)\text{ anos}$) na ação NVIDIA (\texttt{NVDA}, série ao minuto obtida via \texttt{yfinance}), ativo de elevada liquidez e volatilidade, a razão entre deriva efetiva $a$ e ruído térmico $\sigma$ anula-se segundo $\sqrt{\Delta t}$:
+Transitando para a escala intradiária ao minuto ($\Delta t = 1\text{ min}$, em sessões de $390\text{ min}$) na ação \texttt{NVDA} (série ao minuto obtida via \texttt{yfinance}), ativo de elevada liquidez e volatilidade, a razão entre a deslocação advectiva ($a\Delta t$) e a amplitude difusiva ($\sigma\sqrt{\Delta t}$) anula-se segundo $\sqrt{\Delta t}$:
 \begin{equation}
 \lim_{\Delta t \to 0} \frac{\text{Sinal}}{\text{Ruído}} = \lim_{\Delta t \to 0} \frac{a \Delta t}{\sigma \sqrt{\Delta t}} = \lim_{\Delta t \to 0} \frac{a}{\sigma}\sqrt{\Delta t} = 0.
 \label{eq:colapso_hf}
@@ -96,124 +98,132 @@ C_{t+\Delta t} = C_t \left[1 + L\left(R_t - \gamma_L\right)\right].
 \label{eq:capital_landauer}
 \end{equation}
 
+\newpage
 \subsection{Limite Informacional e Quebra de Ergodicidade}
-Simulando $5000$ agentes com capital inicial $E_0 = 1000$ ($L = 1$) em dois cenários paramétricos de fricção típicos de mercados líquidos — $5\text{ dias úteis}$ sintéticos ($1949$ passos ao minuto, $\gamma_L = 0.015\%$, Fig.~\ref{fig:13_landauer_sint}) e microestados intradiários reais de uma semana útil da \texttt{NVDA} ($N_{\text{emp}} = 1845$ passos após filtragem de saltos noturnos $> 1.5\%$, $\gamma_L = 0.040\%$, Fig.~\ref{fig:14_landauer_nvda}) —, observa-se forte drenagem energética. Na \texttt{NVDA}, a maior fricção $\gamma_L$ amplifica a dissipação e destrói $522.7$ unidades em média ($1000 \to 477.3$), face a $253.4$ ($1000 \to 746.6$) no caso sintético.
+Simulando $5000$ agentes sem vantagem informacional ($p = 0.50$, $E_0 = 1000$, $L = 1$) com fricção realista em ações líquidas ($\gamma_L = 0.040\%$) durante $5\text{ dias úteis}$ ($N_{\text{emp}} = 1845$ passos ao minuto após filtragem de saltos noturnos $\lvert r \rvert > 1.5\%$), confrontou-se um mercado sintético GBM calibrado na deriva e volatilidade intradiárias da \texttt{NVDA} (Fig.~\ref{fig:13_landauer_sint}) com os microestados empíricos reais da \texttt{NVDA} (Fig.~\ref{fig:14_landauer_nvda}). A concordância quantitativa valida o modelo dissipativo: o caso sintético drena $522.2$ unidades em média ($1000 \to 477.8$), praticamente idêntico à perda empírica de $522.7$ unidades ($1000 \to 477.3$).
 
-\begin{figure}[htbp]
+\begin{figure}[b]
 \centering
-\includegraphics[width=0.82\columnwidth,height=1.75in,keepaspectratio]{../Gráficos/13_termodinamica_day_trading.png}
-\caption{Distribuição final de capital ($5000$ agentes, $E_0 = 1000$, $L = 1$) em $5\text{ dias úteis}$ sintéticos ($1949$ passos, $\gamma_L = 0.015\%$, dissipação média de $253.4$).}
+\includegraphics[width=0.80\columnwidth,height=1.65in,keepaspectratio]{../Gráficos/13_termodinamica_day_trading.png}
+\caption{Distribuição final de capital ($5000$ agentes, $E_0 = 1000$, $L = 1$, $p = 0.50$) no GBM sintético calibrado na \texttt{NVDA} ($N_{\text{emp}} = 1845$, $\gamma_L = 0.040\%$, dissipação média de $522.2$).}
 \label{fig:13_landauer_sint}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[b]
 \centering
-\includegraphics[width=0.82\columnwidth,height=1.75in,keepaspectratio]{../Gráficos/14_prova_empirica_NVDA.png}
+\includegraphics[width=0.80\columnwidth,height=1.65in,keepaspectratio]{../Gráficos/14_prova_empirica_NVDA.png}
 \caption{Dissipação empírica de Landauer na ação \texttt{NVDA} em $5\text{ dias úteis}$ ($N_{\text{emp}} = 1845$, $L = 1$, $\gamma_L = 0.040\%$), reduzindo o capital médio para $477.3$ (perda de $522.7$).}
 \label{fig:14_landauer_nvda}
 \end{figure}
 
-Para testar se um Demónio com vantagem preditiva ($p > 0.50$) supera este atrito, recorre-se à Segunda Lei para ciclos discretos de retroalimentação de Parrondo \textit{et al.}~\cite{parrondo2015}, segundo a qual o trabalho médio extraível é limitado pela informação mútua adquirida ($-W \le k_B T\,I(X;M)$, com $I(U;V) = \mathcal{H}(U) - \mathcal{H}(U \mid V)$). No modelo (\ref{eq:capital_landauer}), prever o sinal $\hat{s}_t = \operatorname{sgn}(r_{\Delta t})$ com probabilidade $p$ gera ganho bruto esperado $(2p - 1)\mathbb{E}[\lvert r_{\Delta t} \rvert]$ por unidade nocional. Como retorno e $\gamma_L$ incidem igualmente sobre a exposição nocional $L\,C_t$, $L$ cancela-se na condição algébrica de equilíbrio esperado, fixando o limiar crítico invariante $p^{\ast}(\Delta t)$:
+Para testar se um Demónio com vantagem preditiva ($p > 0.50$) supera este atrito, recorre-se à Segunda Lei para ciclos discretos de retroalimentação de Parrondo \textit{et al.}~\cite{parrondo2015}, segundo a qual o trabalho médio extraível é limitado pela informação mútua adquirida ($-W \le k_B T\,I(X;M)$, com $I(U;V) = \mathcal{H}(U) - \mathcal{H}(U \mid V)$). No modelo (\ref{eq:capital_landauer}), prever o sinal $\hat{s}_t = \operatorname{sgn}(r_{\Delta t})$ com probabilidade $p$ (assumindo acerto independente da magnitude $\lvert r_{\Delta t} \rvert$) gera ganho bruto esperado $(2p - 1)\mathbb{E}[\lvert r_{\Delta t} \rvert]$ por unidade nocional. Como retorno e $\gamma_L$ incidem igualmente sobre a exposição nocional $L\,C_t$, $L$ cancela-se na condição algébrica de equilíbrio esperado, fixando o limiar crítico invariante $p^{\ast}(\Delta t)$:
 \begin{equation}
 (2p - 1)\,\mathbb{E}[\lvert r_{\Delta t} \rvert] > \gamma_L \implies p^{\ast}(\Delta t) = \frac{1}{2} + \frac{\gamma_L}{2\,\mathbb{E}[\lvert r_{\Delta t} \rvert]}.
 \label{eq:limiar_critico_p}
 \end{equation}
 
-Aplicando (\ref{eq:limiar_critico_p}) aos dados da \texttt{NVDA} a $1\text{ min}$ ($\mathbb{E}[\lvert r_{1\text{min}} \rvert] = 0.094\%$), obtém-se $p^{\ast} = 71.3\%$. Particularizando a informação mútua~\cite{parrondo2015} (em \textit{bits}~\cite{fiedor2014}) para uma previsão binária simétrica de acerto $p^{\ast}$, este limiar exige $I(p^{\ast}) = 1 + p^{\ast}\log_2 p^{\ast} + (1 - p^{\ast})\log_2(1 - p^{\ast}) = 0.135\text{ bits/min}$. Simulando agentes sob alavancagem CFD sobre ações ($L = 5\times$) para $p \in \{0.50, 0.60, 0.70, 0.75\}$ em escala logarítmica (Fig.~\ref{fig:16a_demonio_derrota}), todos os operadores abaixo de $p^{\ast}$ decaem: $p = 50\%$ colapsa para $\approx 24$, $p = 60\%$ cai para $\approx 135$, e mesmo $p = 70\%$ encerra abaixo de $E_0$ ($\approx 770$).
+\newpage
+Aplicando (\ref{eq:limiar_critico_p}) aos dados da \texttt{NVDA} a $1\text{ min}$ ($\mathbb{E}[\lvert r_{1\text{min}} \rvert] = 0.094\%$), obtém-se $p^{\ast} \approx 71.3\%$. Particularizando a informação mútua~\cite{parrondo2015} (em \textit{bits}~\cite{fiedor2014}) para uma previsão binária simétrica de acerto $p^{\ast}$, este limiar exige $I(p^{\ast}) = 1 + p^{\ast}\log_2 p^{\ast} + (1 - p^{\ast})\log_2(1 - p^{\ast}) \approx 0.135\text{ bits/min}$. Simulando agentes sob alavancagem típica de contratos por diferença (CFD, do inglês \textit{Contract for Difference}) sobre ações ($L = 5\times$) para $p \in \{0.50, 0.60, 0.70, 0.75\}$ em escala logarítmica (Fig.~\ref{fig:16a_demonio_derrota}), todos os operadores abaixo de $p^{\ast}$ decaem: $p = 50\%$ colapsa para $\approx 24$, $p = 60\%$ cai para $\approx 135$, e mesmo $p = 70\%$ encerra abaixo de $E_0$ ($\approx 770$).
 
-\begin{figure}[htbp]
+Mesmo acima do limiar ($p = 75\%$, Fig.~\ref{fig:16b_quebra_ergodicidade}), a dinâmica multiplicativa induz quebra de ergodicidade~\cite{peters2013}: o arrasto geométrico da variância ($\frac{1}{2}L^2\sigma_{\text{hf}}^2 t$, com $t$ em minutos e $\sigma_{\text{hf}}^2 = \operatorname{Var}(R_t)$ a variância por minuto dos retornos capturados) penaliza o crescimento temporal típico face à média do \textit{ensemble}. Durante mais de três sessões ($t \lesssim 1250\text{ min}$), o agente permanece em perda (recuando para $\approx 710$, percentil $10\%$ em $\approx 600$), recuperando no final para uma média de $\approx 1880$ contra uma mediana de $\approx 1830$ ($\sim 2.7\%$ abaixo, pois $\frac{1}{2}L^2\sigma_{\text{hf}}^2 t \approx 0.033$ numa semana, divergindo a razão média/mediana exponencialmente como $\exp(\frac{1}{2}L^2\sigma_{\text{hf}}^2 t)$ a prazo).
+
+\begin{figure}[b]
 \centering
-\includegraphics[width=0.82\columnwidth,height=1.75in,keepaspectratio]{../Gráficos/16a_demonio_derrota.png}
-\caption{Evolução do capital mediano na \texttt{NVDA} sob alavancagem CFD ($5:1$) para vários níveis de acerto $p$, confirmando a ruína abaixo do limiar $p^{\ast} = 71.3\%$.}
+\includegraphics[width=0.80\columnwidth,height=1.65in,keepaspectratio]{../Gráficos/16a_demonio_derrota.png}
+\caption{Evolução do capital mediano na \texttt{NVDA} sob alavancagem CFD ($5:1$) para vários níveis de acerto $p$, confirmando a ruína abaixo do limiar $p^{\ast} \approx 71.3\%$.}
 \label{fig:16a_demonio_derrota}
 \end{figure}
 
-Mesmo acima do limiar ($p = 75\%$, Fig.~\ref{fig:16b_quebra_ergodicidade}), a dinâmica multiplicativa induz quebra de ergodicidade~\cite{peters2013}: o arrasto geométrico da variância ($\frac{1}{2}L^2\sigma_{\text{hf}}^2 t$, com $\sigma_{\text{hf}}^2 = \operatorname{Var}(R_t)$ a variância por minuto dos retornos capturados) penaliza o crescimento temporal típico face à média do \textit{ensemble}. Durante mais de três sessões ($t \lesssim 1250\text{ min}$), o agente permanece em perda (recuando para $\approx 710$, percentil $10\%$ em $\approx 600$), recuperando no final para uma média de $\approx 1880$ contra uma mediana de $\approx 1830$ ($\sim 2.7\%$ abaixo, pois $\frac{1}{2}L^2\sigma_{\text{hf}}^2 t \approx 0.033$ numa semana, divergindo exponencialmente como $\exp(\frac{1}{2}L^2\sigma_{\text{hf}}^2 t)$ a prazo).
-
-\begin{figure}[htbp]
+\begin{figure}[b]
 \centering
-\includegraphics[width=0.82\columnwidth,height=1.75in,keepaspectratio]{../Gráficos/16b_quebra_ergodicidade.png}
+\includegraphics[width=0.80\columnwidth,height=1.65in,keepaspectratio]{../Gráficos/16b_quebra_ergodicidade.png}
 \caption{Quebra de ergodicidade na \texttt{NVDA} para $p = 75\%$ (CFD $5:1$): divergência entre média do \textit{ensemble} ($\approx 1880$), mediana ($\approx 1830$) e banda $10\%$--$90\%$.}
 \label{fig:16b_quebra_ergodicidade}
 \end{figure}
 
+\newpage
 \subsection{Espectro Multiescala Simbólico}
-Adotando a partição em quartis equiprováveis proposta por Fiedor~\cite{fiedor2014}, discretizou-se a mesma série intradiária da \texttt{NVDA} ($N_{\text{emp}} = 1845$, retornos $< 1.5\%$) para $\Delta t \in [1, 60]\text{ min}$ numa sequência simbólica $X_t \in \{1, \dots, K\}$ com $K = 4$, eliminando o enviesamento de caudas pesadas. Em alternativa aos estimadores baseados em compressores universais de~\cite{fiedor2014}, estima-se a previsibilidade mediante aproximação markoviana de primeira ordem pela taxa de entropia condicional normalizada:
-\begin{equation}
-\frac{h(\Delta t)}{H_{\max}} = \frac{\mathcal{H}(X_t \mid X_{t-1})}{\log_2 K} = \frac{\mathcal{H}(X_t, X_{t-1}) - \mathcal{H}(X_{t-1})}{\log_2 K},
-\label{eq:entropia_simbolica}
-\end{equation}
-onde $\mathcal{H}$ é a entropia de Shannon em \textit{bits} definida em~\cite{fiedor2014} e $H_{\max} = \log_2 K = 2\text{ bits}$. A Fig.~\ref{fig:17_multiescala} confronta $h(\Delta t)/H_{\max}$ com $p^{\ast}(\Delta t)$. À escala de $1\text{ min}$, obtém-se $p^{\ast} = 71.3\%$ (em exata consonância com a Secção~III-B) e $h/H_{\max} = 0.988$, equivalendo pela definição de informação mútua~\cite{parrondo2015} a $I_{\text{emp}} = H_{\max}(1 - h/H_{\max}) = 0.023\text{ bits/min}$ — cerca de $5.8\times$ inferior aos $0.135\text{ bits/min}$ exigidos. Entre $1$ e $10\text{ min}$, $h/H_{\max} \in [0.974, 0.991]$ ($p^{\ast} \to 56.7\%$); até aos $30\text{ min}$ ($p^{\ast} = 53.9\%$, $h/H_{\max} = 0.942$), a entropia mantém-se acima de $0.93$, descendo para $0.909$ aos $60\text{ min}$ ($p^{\ast} = 52.4\%$) devido à subamostragem dos estimadores \textit{plug-in} em séries curtas~\cite{fiedor2014}, onde restam apenas $N_{\text{bl}} = 30$ transições para $K^2 = 16$ células.
-
-\begin{figure}[htbp]
+\begin{figure}[t]
 \centering
-\includegraphics[width=0.82\columnwidth,height=1.75in,keepaspectratio]{../Gráficos/17_espectro_multiescala_NVDA.png}
+\includegraphics[width=0.80\columnwidth,height=1.65in,keepaspectratio]{../Gráficos/17_espectro_multiescala_NVDA.png}
 \caption{Espectro multiescala da \texttt{NVDA} ($1$ a $60\text{ min}$, $N_{\text{emp}} = 1845$): entropia simbólica $h(\Delta t)/H_{\max}$ ($K = 4$) versus limiar crítico $p^{\ast}(\Delta t)$.}
 \label{fig:17_multiescala}
 \end{figure}
 
+Seguindo a partição em $K = 4$ quartis equiprováveis de Fiedor~\cite{fiedor2014} (eliminando o enviesamento de caudas pesadas), discretizou-se a série da \texttt{NVDA} ($N_{\text{emp}} = 1845$, $\lvert r \rvert < 1.5\%$) para $\Delta t \in [1, 60]\text{ min}$ em $X_t \in \{1, \dots, K\}$. Em alternativa aos compressores universais~\cite{fiedor2014}, estima-se a previsibilidade por cadeia de Markov de primeira ordem via taxa de entropia condicional normalizada:
+\begin{equation}
+\frac{h(\Delta t)}{H_{\max}} = \frac{\mathcal{H}(X_t \mid X_{t-1})}{\log_2 K} = \frac{\mathcal{H}(X_t, X_{t-1}) - \mathcal{H}(X_{t-1})}{\log_2 K},
+\label{eq:entropia_simbolica}
+\end{equation}
+onde $\mathcal{H}$ é a entropia de Shannon em \textit{bits}~\cite{fiedor2014} e $H_{\max} = \log_2 K = 2\text{ bits}$. A Fig.~\ref{fig:17_multiescala} confronta $h(\Delta t)/H_{\max}$ com $p^{\ast}(\Delta t)$. A $1\text{ min}$, tem-se $p^{\ast} \approx 71.3\%$ e $h/H_{\max} \approx 0.988$, equivalendo~\cite{parrondo2015} (com $\mathcal{H}(X_t) = H_{\max}$) a $I_{\text{emp}} = H_{\max}(1 - h/H_{\max}) \approx 0.023\text{ bits/min}$ — cota superior conservadora para a memória direcional binária, $5.8\times$ abaixo dos $0.135\text{ bits/min}$ exigidos. Entre $1$ e $10\text{ min}$, $h/H_{\max} \in [0.974, 0.991]$ ($p^{\ast} \to 56.7\%$); até $30\text{ min}$ ($p^{\ast} \approx 53.9\%$, $h/H_{\max} \approx 0.942$) mantém-se acima de $0.93$, caindo para $0.909$ aos $60\text{ min}$ ($p^{\ast} \approx 52.4\%$) por subamostragem \textit{plug-in}~\cite{fiedor2014} ($N_{\text{bl}} = 30$ blocos, $29$ transições para $K^2 = 16$ células).
+
 \section{Dinâmica Coletiva de Agentes: Modelo de Ising Bidimensional de Bornholdt}
-Para testar se bolhas especulativas endógenas e comportamento de manada contornam os limites individuais da Secção~III, implementou-se o modelo de espinhos de Bornholdt~\cite{bornholdt2001} — enquadrado nas redes de Ising e nos jogos minoritários frustrados~\cite{patricio2026} — numa rede quadrada periódica $70 \times 70$ ($N = 4900$ agentes) durante $1000$ passos. Cada agente $(i,j)$ detém estado $S_{i,j}(t) \in \{-1, +1\}$ (venda ou compra) e capital inicial $C_{i,j}(0) = E_0 = 1000$, atualizando-se assincronamente $30\%$ da rede por passo segundo a dinâmica de banho térmico (\textit{heat-bath} / Glauber)~\cite{bornholdt2001}:
+Para testar se bolhas endógenas e comportamento de manada contornam os limites individuais da Secção~III, implementou-se o modelo de \textit{spins} de Bornholdt~\cite{bornholdt2001} — enquadrado nas redes de Ising e nos jogos minoritários frustrados~\cite{patricio2026} — numa rede quadrada periódica $70 \times 70$ ($N = 4900$ agentes) durante $1000$ passos. Cada agente $(i,j)$ detém estado $S_{i,j}(t) \in \{-1, +1\}$ (venda ou compra) e capital inicial $C_{i,j}(0) = E_0 = 1000$, atualizando-se estocasticamente $30\%$ da rede por passo (atualização assíncrona parcial) segundo a dinâmica de banho térmico (\textit{heat-bath} / Glauber)~\cite{bornholdt2001}:
 \begin{equation}
 P(S_{i,j} \to +1) = \frac{1}{1 + \exp\left(-2\beta h_{i,j}(t)\right)},
 \label{eq:glauber}
 \end{equation}
-em regime subcrítico ($\beta = 0.54 > \beta_c \approx 0.4407$, i.e., $T < T_c \approx 2.269$)~\cite{bornholdt2001,patricio2026}. O campo local $h_{i,j}(t)$ opõe o acoplamento ferromagnético com os quatro vizinhos $\langle k,l \rangle$ ($J = 1.0$, imitação) ao acoplamento antiferromagnético global ($\alpha = 10.0$, aversão a bolhas)~\cite{bornholdt2001}:
+em regime subcrítico ($\beta = 0.54 > \beta_c \approx 0.4407$, i.e., $T < T_c \approx 2.269$ no Ising 2D puro, $\alpha = 0$, $J = 1$, $k_B = 1$)~\cite{bornholdt2001,patricio2026}. O campo local $h_{i,j}(t)$ opõe o acoplamento ferromagnético com os quatro vizinhos $\langle k,l \rangle$ ($J = 1.0$, imitação) ao acoplamento antiferromagnético global ($\alpha = 10.0$, aversão a bolhas)~\cite{bornholdt2001}:
 \begin{equation}
 h_{i,j}(t) = J \sum_{\langle k,l \rangle} S_{k,l}(t) - \alpha S_{i,j}(t)\,\lvert M_t \rvert,
 \label{eq:campo_bornholdt}
 \end{equation}
-sendo $M_t = \frac{1}{N}\sum_{i,j} S_{i,j}(t)$ a magnetização instantânea. Em contraste com a definição logarítmica de Bornholdt~\cite{bornholdt2001} ($r_t = \ln M_t - \ln M_{t-1}$), propõe-se uma formulação linearizada em $\Delta M_{t+1} = M_{t+1} - M_t$ (sensibilidade $\kappa = 1.15$) com ruído exógeno gaussiano $\varepsilon_{t+1} \sim \mathcal{N}(0,1)$ ($\sigma_{\text{exo}} = 0.004$):
+sendo $M_t = \frac{1}{N}\sum_{i,j} S_{i,j}(t)$ a magnetização instantânea. Em contraste com a forma logarítmica de Bornholdt~\cite{bornholdt2001} ($r_t = \ln M_t - \ln M_{t-1}$), para evitar indefinições com $M_t \le 0$, usa-se a forma linearizada em $\Delta M_{t+1} = M_{t+1} - M_t$ ($\kappa = 1.15$) com ruído exógeno $\varepsilon_{t+1} \sim \mathcal{N}(0,1)$ ($\sigma_{\text{exo}} = 0.004$):
 \begin{equation}
-r_{t+1} = \kappa \Delta M_{t+1} + \sigma_{\text{exo}}\varepsilon_{t+1}.
+r_{t+1} = \kappa \Delta M_{t+1} + \sigma_{\text{exo}}\varepsilon_{t+1},
 \label{eq:retorno_ising}
 \end{equation}
+evoluindo o preço sintético segundo $P_{t+1} = P_t e^{r_{t+1}}$ a partir de $P_0 = S_0 = 171.32$.
 
-Estes parâmetros subcríticos metaestáveis geram nucleação intermitente de aglomerados e oscilações endógenas entre $162.2$ e $219.3$ (Fig.~\ref{fig:15a_ising_preco}). Adota-se alavancagem $L_{\text{Ising}} = 3\times$, mantendo positividade para $\rho_{i,j}(t+1) > -1/3$ e truncando a zero saldos não positivos. Inspirando-se na conservação monetária em sistemas fechados~\cite{yakovenko2009}, constrói-se uma câmara de compensação de soma nula ponderada pelo capital via $\bar{r}_{t+1}$, com fricção dinâmica $\gamma(t) = \gamma_0(1 + 3\lvert M_t \rvert)$ ($\gamma_0 = 0.03\%$) apenas nas inversões ($\Delta S_{i,j}(t) = S_{i,j}(t+1) - S_{i,j}(t) \neq 0$):
-\begin{equation}
-\begin{aligned}
-\bar{r}_{t+1} &= r_{t+1}\,
-\frac{\sum_{i,j}C_{i,j}(t)S_{i,j}(t)}{\sum_{i,j}C_{i,j}(t)},\\
-C_{i,j}(t+1) &= C_{i,j}(t)\left[1+L_{\text{Ising}}\rho_{i,j}(t+1)\right],\\
-\rho_{i,j}(t+1) &= S_{i,j}(t)r_{t+1}-\bar{r}_{t+1}
--\gamma(t)\,\mathbb{I}_{\Delta S_{i,j}(t)\neq 0}.
-\end{aligned}
-\label{eq:capital_ising}
-\end{equation}
-
-\begin{figure}[htbp]
+\begin{figure}[b]
 \centering
-\includegraphics[width=0.82\columnwidth,height=1.75in,keepaspectratio]{../Gráficos/15a_ising_preco.png}
+\includegraphics[width=0.80\columnwidth,height=1.65in,keepaspectratio]{../Gráficos/15a_ising_preco.png}
 \caption{Preço sintético no modelo de Ising 2D de Bornholdt ($70 \times 70$, $\beta = 0.54$, $J = 1.0$, $\alpha = 10.0$), oscilando entre $162.2$ e $219.3$.}
 \label{fig:15a_ising_preco}
 \end{figure}
 
-O indicador $\mathbb{I}_{\Delta S_{i,j}(t)\neq 0} \in \{0,1\}$ vale $1$ nas inversões de spin e $0$ caso contrário. Como nenhum dos $4900$ agentes sofreu truncamento a zero ($0$ ruínas), verifica-se exatamente $\sum_{i,j} C_{i,j}(t)[S_{i,j}(t)r_{t+1} - \bar{r}_{t+1}] = 0$ em todos os passos, garantindo conservação pré-custos. Logo, a dissipação média de $62.6$ unidades ($1000 \to 937.4$) resulta exclusivamente do atrito na rotação. Na Fig.~\ref{fig:15b_ising_capital}, o capital relaxa para uma distribuição assimétrica tipo Gamma com cauda exponencial — conforme modelos cinéticos de troca proporcional~\cite{yakovenko2009} — com mediana $749.0$ e $66.8\%$ dos agentes em perda ($< E_0$), mesmo sob padrões coletivos endógenos.
+Este regime subcrítico gera aglomerados metaestáveis e oscilações endógenas entre $162.2$ e $219.3$ (Fig.~\ref{fig:15a_ising_preco}). Adota-se alavancagem $L_{\text{Ising}} = 3\times$, mantendo positividade para $\rho_{i,j}(t+1) > -1/3$ e truncando a zero saldos não positivos. Inspirando-se na conservação monetária em sistemas fechados~\cite{yakovenko2009}, define-se uma câmara de compensação de soma nula ponderada pelo capital via $\bar{r}_{t+1}$, com fricção dinâmica $\gamma(t) = \gamma_0(1 + 3\lvert M_t \rvert)$ ($\gamma_0 = 0.03\%$) apenas nas inversões ($\Delta S_{i,j}(t) = S_{i,j}(t+1) - S_{i,j}(t) \neq 0$):
+\begin{equation}
+\begin{aligned}
+C_{i,j}(t+1) &= C_{i,j}(t)\left[1+L_{\text{Ising}}\rho_{i,j}(t+1)\right],\\[3pt]
+\rho_{i,j}(t+1) &= S_{i,j}(t)r_{t+1}-\bar{r}_{t+1}
+-\gamma(t)\,\mathbb{I}_{\Delta S_{i,j}(t)\neq 0},\\[4pt]
+\bar{r}_{t+1} &= r_{t+1}\,
+\frac{\sum_{i,j}C_{i,j}(t)S_{i,j}(t)}{\sum_{i,j}C_{i,j}(t)}.
+\end{aligned}
+\label{eq:capital_ising}
+\end{equation}
 
-\begin{figure}[H]
+O indicador $\mathbb{I}_{\Delta S_{i,j}(t)\neq 0} \in \{0,1\}$ vale $1$ nas inversões de \textit{spin} e $0$ caso contrário. Sem qualquer truncamento a zero ($0$ ruínas em $4900$ agentes), verifica-se exatamente $\sum_{i,j} C_{i,j}(t)[S_{i,j}(t)r_{t+1} - \bar{r}_{t+1}] = 0$ em todos os passos, garantindo conservação pré-custos. Logo, a dissipação média de $62.6$ unidades ($1000 \to 937.4$) decorre exclusivamente do atrito na rotação. Na Fig.~\ref{fig:15b_ising_capital}, o capital relaxa para uma distribuição assimétrica tipo Gamma com cauda exponencial — conforme modelos cinéticos de troca proporcional~\cite{yakovenko2009} — com mediana $749.0$ e $66.8\%$ dos agentes em perda ($< E_0$), mesmo sob padrões coletivos endógenos.
+
+\begin{figure}[t]
 \centering
-\includegraphics[width=0.82\columnwidth,height=1.75in,keepaspectratio]{../Gráficos/15b_ising_capital.png}
+\includegraphics[width=0.80\columnwidth,height=1.65in,keepaspectratio]{../Gráficos/15b_ising_capital.png}
 \caption{Distribuição final de capital no modelo de Ising 2D ($L_{\text{Ising}} = 3\times$, $\gamma_0 = 0.03\%$), convergindo para um perfil tipo Gamma (dissipação $62.6$, mediana $749.0$, $66.8\%$ em perda).}
 \label{fig:15b_ising_capital}
 \end{figure}
 
 \section{Conclusão}
-A articulação entre difusão estocástica, termodinâmica da informação e modelos de agentes demonstra que a inviabilidade da extração sistemática de capital no \textit{day trading} decorre de leis físicas e estatísticas estruturais. Abaixo do tempo crítico $t^{\ast}$ ($1.8\text{ anos}$ no \texttt{VWCE.\@DE}), o sistema opera no banho térmico, onde o ruído difusivo domina a advecção determinística e a razão sinal-ruído colapsa segundo $\sqrt{\Delta t}$.
+A articulação entre difusão estocástica, termodinâmica da informação e modelos de agentes demonstra que a inviabilidade da extração sistemática de capital no \textit{day trading} decorre de leis físicas e estatísticas estruturais. Abaixo de $t^{\ast} \approx 1.8\text{ anos}$ no \texttt{VWCE.\@DE}, o sistema opera no banho térmico, onde o ruído difusivo domina a advecção e a razão sinal-ruído colapsa segundo $\sqrt{\Delta t}$.
 
-Na microestrutura intradiária, a fricção $\gamma_L$ e o balanço informacional de Parrondo \textit{et al.}~\cite{parrondo2015} impõem uma barreira severa ($p^{\ast} = 71.3\%$ na \texttt{NVDA} ao minuto, exigindo $0.135\text{ bits/min}$), num regime onde a entropia simbólica ($h/H_{\max} = 0.988$, $I_{\text{emp}} = 0.023\text{ bits/min}$) expõe um défice informacional de $5.8\times$. Além disso, a não-ergodicidade dos processos multiplicativos alavancados faz divergir a média do \textit{ensemble} da trajetória típica, enquanto o modelo de Ising confirma que a rotação em bolhas endógenas dissipa $62.6$ unidades em média ($66.8\%$ em perda, mediana $749.0$), relaxando para uma distribuição assimétrica com moda deficitária.
+Na microestrutura intradiária, a fricção $\gamma_L$ e o balanço informacional de Parrondo \textit{et al.}~\cite{parrondo2015} impõem uma barreira severa ($p^{\ast} \approx 71.3\%$ na \texttt{NVDA} ao minuto, exigindo $\approx 0.135\text{ bits/min}$), enquanto a entropia simbólica ($h/H_{\max} \approx 0.988$, $I_{\text{emp}} \approx 0.023\text{ bits/min}$) expõe um défice de $5.8\times$. Além disso, a não-ergodicidade sob alavancagem faz divergir a média do \textit{ensemble} da trajetória típica, e o modelo de Ising 2D confirma que a rotação em bolhas endógenas dissipa $62.6$ unidades ($66.8\%$ em perda, mediana $749.0$), relaxando para uma distribuição assimétrica tipo Gamma com cauda exponencial e moda inferior a $E_0$~\cite{yakovenko2009}.
 
-Como limitações, assinalam-se o uso de fricções efetivas sem livro de ordens limite (\textit{limit order book}) explícito e a análise simbólica restrita a cadeias de Markov de primeira ordem. Trabalhos futuros poderão incorporar estimadores universais de entropia~\cite{fiedor2014}, custos \textit{overnight} e alocação ótima para $t > t^{\ast}$.
+Como limitações, assinalam-se o uso de fricções efetivas sem livro de ordens limite (\textit{limit order book}) explícito e cadeias de Markov de primeira ordem. Trabalhos futuros poderão incorporar estimadores universais de entropia~\cite{fiedor2014}, custos \textit{overnight} e alocação ótima para $t > t^{\ast}$.
+
+\section*{Uso de Inteligência Artificial}
+{\footnotesize Ferramentas de inteligência artificial auxiliaram no código computacional, na formatação \LaTeX{} e na revisão semântica; toda a validação numérica, verificação bibliográfica e responsabilidade científica cabem ao autor.\par}
 
 \begin{thebibliography}{6}
+\setlength{\itemsep}{0pt}
 
 \bibitem{fiedor2014}
 P.~Fiedor, ``Frequency effects on predictability of stock returns,'' in \emph{Proc. IEEE Conf. Comput. Intell. Financial Eng. Econ. (CIFEr)}, London, U.K., Mar. 2014, pp.~247--254.
 
 \bibitem{bornholdt2001}
-S.~Bornholdt, ``Expectation bubbles in a spin model of markets: Intermittency from frustration across scales,'' \emph{Int. J. Mod. Phys. C}, vol.~12, no.~5, pp.~667--674, Aug. 2001 (arXiv:cond-mat/0105224v2, accessed Oct.~2026).
+S.~Bornholdt, ``Expectation bubbles in a spin model of markets: Intermittency from frustration across scales,'' \emph{Int. J. Mod. Phys. C}, vol.~12, no.~5, pp.~667--674, Aug. 2001 (arXiv:cond-mat/0105224v2, acedido out.~2026).
 
 \bibitem{yakovenko2009}
-V.~M. Yakovenko and J.~B. Rosser, Jr., ``Colloquium: Statistical mechanics of money, wealth, and income,'' \emph{Rev. Mod. Phys.}, vol.~81, no.~4, pp.~1703--1725, Dec. 2009 (arXiv:0905.1518v2, accessed Oct.~2026).
+V.~M. Yakovenko and J.~B. Rosser, Jr., ``Colloquium: Statistical mechanics of money, wealth, and income,'' \emph{Rev. Mod. Phys.}, vol.~81, no.~4, pp.~1703--1725, Dec. 2009 (arXiv:0905.1518v2, acedido out.~2026).
 
 \bibitem{parrondo2015}
 J.~M.~R. Parrondo, J.~M. Horowitz, and T.~Sagawa, ``Thermodynamics of information,'' \emph{Nature Phys.}, vol.~11, no.~2, pp.~131--139, Feb. 2015.
@@ -222,7 +232,7 @@ J.~M.~R. Parrondo, J.~M. Horowitz, and T.~Sagawa, ``Thermodynamics of informatio
 P.~Patrício, \emph{Física Estatística Computacional} (Apontamentos da Unidade Curricular, não publicado). Lisboa: ISEL, 2026.
 
 \bibitem{peters2013}
-O.~Peters and W.~Klein, ``Ergodicity breaking in geometric Brownian motion,'' \emph{Phys. Rev. Lett.}, vol.~110, no.~10, p.~100603, Mar. 2013.
+O.~Peters and W.~Klein, ``Ergodicity breaking in geometric Brownian motion,'' \emph{Phys. Rev. Lett.}, vol.~110, no.~10, Art.~no.~100603, Mar. 2013.
 
 \end{thebibliography}
 
