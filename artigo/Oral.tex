@@ -11,6 +11,13 @@
 \usepackage{booktabs}
 \usepackage{xcolor}
 \usepackage{tikz}
+
+\newcounter{slidefig}
+\newcommand{\figcap}[1]{%
+  \refstepcounter{slidefig}%
+  \par\vspace{0.06cm}%
+  {\scriptsize\color{cinzaTexto}\textbf{\color{escuro}Fig.~\theslidefig.} #1\par}%
+}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric}
 
 % ==========================================
@@ -190,7 +197,7 @@
     \begin{column}{0.57\textwidth}
       \centering
       \includegraphics[width=\linewidth]{../Gráficos/01_trajetorias_mercado.png}
-      {\scriptsize\color{cinzaTexto} Monte Carlo ($500$ primeiras de $N = 5000$ trajetórias, $T = 1.0\text{ ano}$, $252$ sessões) no \texttt{VWCE.DE}.}
+      \figcap{Monte Carlo ($500$ primeiras de $N = 5000$ trajetórias, $T = 1.0\text{ ano}$, $252$ sessões) no \texttt{VWCE.DE}.}
     \end{column}
   \end{columns}
 \end{frame}
@@ -218,7 +225,7 @@
     \begin{column}{0.57\textwidth}
       \centering
       \includegraphics[width=\linewidth]{../Gráficos/06_sinal_vs_ruido.png}
-      {\scriptsize\color{cinzaTexto} Escala log-log (\texttt{VWCE.DE}): regime térmico abaixo de $t^* \approx 1.8\text{ anos}$.}
+      \figcap{Escala log-log (\texttt{VWCE.DE}): regime térmico abaixo de $t^* \approx 1.8\text{ anos}$.}
     \end{column}
   \end{columns}
 \end{frame}
@@ -245,7 +252,7 @@
     \begin{column}{0.57\textwidth}
       \centering
       \includegraphics[width=\linewidth]{../Gráficos/13_termodinamica_day_trading.png}
-      {\scriptsize\color{cinzaTexto} Distribuição final no GBM calibrado na \texttt{NVDA} ($5000$ agentes, $E_0 = 1000$, $\gamma_L = 0.040\%$).}
+      \figcap{Distribuição final no GBM calibrado na \texttt{NVDA} ($5000$ agentes, $E_0 = 1000$, $\gamma_L = 0.040\%$).}
     \end{column}
   \end{columns}
 \end{frame}
@@ -271,7 +278,7 @@
     \begin{column}{0.57\textwidth}
       \centering
       \includegraphics[width=\linewidth]{../Gráficos/14_prova_empirica_NVDA.png}
-      {\scriptsize\color{cinzaTexto} Dissipação empírica na \texttt{NVDA} ($N_{\text{emp}} = 1845$, $L=1$, $\gamma_L = 0.040\%$).}
+      \figcap{Dissipação empírica na \texttt{NVDA} ($N_{\text{emp}} = 1845$, $L=1$, $\gamma_L = 0.040\%$).}
     \end{column}
   \end{columns}
 \end{frame}
@@ -298,7 +305,7 @@
     \begin{column}{0.57\textwidth}
       \centering
       \includegraphics[width=\linewidth]{../Gráficos/16a_demonio_derrota.png}
-      {\scriptsize\color{cinzaTexto} Capital mediano na \texttt{NVDA} (CFD $5:1$) face ao limiar $p^* \approx 71.3\%$.}
+      \figcap{Capital mediano na \texttt{NVDA} (CFD $5:1$) face ao limiar $p^* \approx 71.3\%$.}
     \end{column}
   \end{columns}
 \end{frame}
@@ -324,7 +331,7 @@
     \begin{column}{0.57\textwidth}
       \centering
       \includegraphics[width=\linewidth]{../Gráficos/16b_quebra_ergodicidade.png}
-      {\scriptsize\color{cinzaTexto} Média do \textit{ensemble} vs.\ mediana e banda $10\%\text{--}90\%$ ($p=75\%$, CFD $5:1$).}
+      \figcap{Média do \textit{ensemble} vs.\ mediana e banda $10\%\text{--}90\%$ ($p=75\%$, CFD $5:1$).}
     \end{column}
   \end{columns}
 \end{frame}
@@ -350,7 +357,7 @@
     \begin{column}{0.57\textwidth}
       \centering
       \includegraphics[width=\linewidth]{../Gráficos/17_espectro_multiescala_NVDA.png}
-      {\scriptsize\color{cinzaTexto} Entropia simbólica $h(\Delta t)/H_{\max}$ vs.\ limiar crítico $p^*(\Delta t)$ ($N_{\text{emp}}=1845$).}
+      \figcap{Entropia simbólica $h(\Delta t)/H_{\max}$ vs.\ limiar crítico $p^*(\Delta t)$ ($N_{\text{emp}}=1845$).}
     \end{column}
   \end{columns}
 \end{frame}
@@ -376,7 +383,7 @@
     \begin{column}{0.57\textwidth}
       \centering
       \includegraphics[width=\linewidth]{../Gráficos/15a_ising_preco.png}
-      {\scriptsize\color{cinzaTexto} Preço sintético $P_{t+1} = P_t e^{r_{t+1}}$ ($P_0 = 171.32$, bolhas em $162.2\text{--}219.3$, $1000$ passos).}
+      \figcap{Preço sintético $P_{t+1} = P_t e^{r_{t+1}}$ ($P_0 = 171.32$, bolhas em $162.2\text{--}219.3$, $1000$ passos).}
     \end{column}
   \end{columns}
 \end{frame}
@@ -403,7 +410,7 @@
     \begin{column}{0.57\textwidth}
       \centering
       \includegraphics[width=\linewidth]{../Gráficos/15b_ising_capital.png}
-      {\scriptsize\color{cinzaTexto} Perfil tipo Gamma com cauda exponencial (dissipação $62.6$, $66.8\%$ em perda).}
+      \figcap{Perfil tipo Gamma com cauda exponencial (dissipação $62.6$, $66.8\%$ em perda).}
     \end{column}
   \end{columns}
 \end{frame}
@@ -429,9 +436,9 @@
 % SLIDE 13: REFERÊNCIAS BIBLIOGRÁFICAS
 % ==========================================
 \begin{frame}{Referências Bibliográficas}
-  \vspace{0.1cm}
+  \vspace{0.05cm}
   \footnotesize
-  \begin{enumerate}\setlength\itemsep{0.65em}
+  \begin{enumerate}\setlength\itemsep{0.32em}
     \item[{\color{escuro!70}[1]}] P.~Fiedor, ``Frequency effects on predictability of stock returns,'' in \emph{Proc.\ IEEE Conf.\ Comput.\ Intell.\ Financial Eng.\ Econ.\ (CIFEr)}, London, U.K., Mar.\ 2014, pp.~247--254.
     \item[{\color{escuro!70}[2]}] S.~Bornholdt, ``Expectation bubbles in a spin model of markets: Intermittency from frustration across scales,'' \emph{Int.\ J.\ Mod.\ Phys.\ C}, vol.~12, no.~5, pp.~667--674, Aug.\ 2001 (arXiv:cond-mat/0105224v2, acedido out.~2026).
     \item[{\color{escuro!70}[3]}] V.~M. Yakovenko and J.~B. Rosser, Jr., ``Colloquium: Statistical mechanics of money, wealth, and income,'' \emph{Rev.\ Mod.\ Phys.}, vol.~81, no.~4, pp.~1703--1725, Dec.\ 2009 (arXiv:0905.1518v2, acedido out.~2026).
@@ -439,6 +446,20 @@
     \item[{\color{escuro!70}[5]}] P.~Patrício, \emph{Física Estatística Computacional} (Apontamentos da Unidade Curricular, não publicado). Lisboa: ISEL, 2026.
     \item[{\color{escuro!70}[6]}] O.~Peters and W.~Klein, ``Ergodicity breaking in geometric Brownian motion,'' \emph{Phys.\ Rev.\ Lett.}, vol.~110, no.~10, Art.~no.~100603, Mar.\ 2013.
   \end{enumerate}
+
+  \vspace{0.1cm}
+  \noindent\fcolorbox{base!70}{cinzaSuave}{%
+    \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+      \vspace{0.03cm}
+      {\scriptsize\textbf{\color{escuro}Material de Apoio}}\\[2pt]
+      {\scriptsize\color{cinzaTexto}%
+        \textbf{Dados e Código Aberto:} Séries históricas (\texttt{VWCE.DE} e \texttt{NVDA}) do Yahoo!\ Finance, recolhidas via biblioteca \texttt{yfinance} (Ran Aroussi, \texttt{github.com/ranaroussi/yfinance}).\\[1.5pt]
+        \textbf{Enquadramento Regulatório:} Documentação pública da ESMA (\emph{European Securities and Markets Authority}) sobre limites de alavancagem em CFDs ($5:1$ em ações individuais).\\[1.5pt]
+        \textbf{Repositório:} Código-fonte e simulações disponíveis em \texttt{github.com/tiagobbernardo/NOME-DO-REPO}.%
+      }
+      \vspace{0.03cm}
+    \end{minipage}%
+  }
 \end{frame}
 
 \end{document}
