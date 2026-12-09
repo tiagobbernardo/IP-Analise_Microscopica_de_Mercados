@@ -146,30 +146,30 @@
 
     \begin{column}{0.49\textwidth}
       \centering
-      \begin{tikzpicture}[scale=0.90, every node/.style={font=\footnotesize}]
+      \begin{tikzpicture}[every node/.style={font=\footnotesize}]
         % Bloco Macroscópico
-        \node[draw=escuro, fill=branco, rounded corners=4pt, thick, text width=6.2cm, align=center, inner sep=7pt] (macro) at (0,3.2) {
+        \node[draw=escuro, fill=branco, rounded corners=4pt, thick, text width=6.15cm, align=center, inner sep=6pt] (macro) {
           \textbf{\color{escuro}Escala Macroscópica ($t > t^*$)}\\[2pt]
           Advecção determinística ($a t$) supera o ruído ($\sigma\sqrt{t}$)\\
           \textit{Calibração: ETF global \texttt{VWCE.DE}}
         };
 
-        % Seta transição
-        \draw[-{Stealth[length=3mm]}, ultra thick, base] (macro.south) -- node[right, font=\scriptsize\bfseries, color=escuro] {Compressão $\Delta t \to 0$} (0,1.65);
-
-        % Bloco Microscópico
-        \node[draw=base, fill=cinzaSuave, rounded corners=4pt, thick, text width=6.2cm, align=center, inner sep=7pt] (micro) at (0,0.6) {
+        % Bloco Microscópico (posicionado relativamente abaixo de macro)
+        \node[draw=base, fill=cinzaSuave, rounded corners=4pt, thick, text width=6.15cm, align=center, inner sep=6pt, below=0.70cm of macro] (micro) {
           \textbf{\color{escuro}Microestrutura Intradiária ($\Delta t = 1\text{ min}$)}\\[2pt]
           Colapso Sinal/Ruído $\propto \sqrt{\Delta t} \to 0$\\
           Fricção de Landauer ($\gamma_L$) + Quebra de Ergodicidade\\
           \textit{Validação: \texttt{NVDA} ao minuto + Modelo de Ising 2D}
         };
 
-        % Bloco Conclusão
-        \draw[-{Stealth[length=3mm]}, ultra thick, escuro] (micro.south) -- (0,-1.05);
-        \node[draw=negro, fill=escuro, text=white, rounded corners=4pt, text width=6.2cm, align=center, inner sep=6pt] at (0,-1.7) {
-          \textbf{Inviabilidade Física da Extração Sistemática}
+        % Bloco Conclusão (posicionado relativamente abaixo de micro)
+        \node[draw=negro, fill=escuro, text=white, rounded corners=4pt, text width=6.15cm, align=center, inner sep=5.5pt, below=0.55cm of micro] (concl) {
+          \textbf{Inviabilidade Física}
         };
+
+        % Setas de transição (desenhadas entre as bordas reais dos blocos)
+        \draw[-{Stealth[length=3mm]}, ultra thick, base] (macro.south) -- node[right=4pt, font=\scriptsize\bfseries, color=escuro] {Compressão $\Delta t \to 0$} (micro.north);
+        \draw[-{Stealth[length=3mm]}, ultra thick, escuro] (micro.south) -- (concl.north);
       \end{tikzpicture}
     \end{column}
   \end{columns}

@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.11.15)  5 DEC 2026 10:21
+This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.11.15)  9 DEC 2026 18:10
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1264,12 +1264,12 @@ Package rerunfilecheck Info: File `Oral.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 27222 strings out of 402429
- 536978 string characters out of 5433152
+ 27227 strings out of 402429
+ 537053 string characters out of 5433152
  947104 words of memory out of 5000000
- 55980 multiletter control sequences out of 15000+600000
+ 55985 multiletter control sequences out of 15000+600000
  724331 words of font info for 125 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 128i,15n,123p,552b,1117s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 128i,15n,123p,552b,1111s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on Oral.pdf (13 pages).
